@@ -1,94 +1,262 @@
+/* =========================
+   RESET GENERAL
+========================= */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-body {
-  font-family: "Segoe UI", Arial, sans-serif;
-  background: #f4f4f9;
-  color: #333;
-  line-height: 1.6;
+/* =========================
+   VARIABLES
+========================= */
+:root {
+  --bg-main: #f5f7fb;
+  --bg-dark: #111827;
+  --bg-card: #ffffff;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --text-main: #1f2937;
+  --text-muted: #6b7280;
+  --border-soft: #e5e7eb;
+  --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --radius: 16px;
 }
 
+/* =========================
+   BODY
+========================= */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.7;
+}
+
+/* =========================
+   HEADER / HERO
+========================= */
 header {
-  background: #222;
-  color: #fff;
-  padding: 1.5rem;
+  background: linear-gradient(135deg, #111827, #1e3a8a);
+  color: #ffffff;
+  padding: 3.5rem 1.5rem 2.5rem;
   text-align: center;
 }
 
 header h1 {
-  margin-bottom: 0.3rem;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  margin-bottom: 0.6rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
 }
 
 header .subtitle {
-  font-size: 0.95rem;
-  margin-bottom: 0.8rem;
-  color: #ddd;
+  font-size: 1.05rem;
+  margin-bottom: 1.5rem;
+  color: #dbeafe;
+}
+
+/* =========================
+   NAV
+========================= */
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1rem;
 }
 
 nav a {
-  color: #fff;
-  margin: 0 1rem;
+  color: #ffffff;
   text-decoration: none;
-  font-weight: bold;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  transition: all 0.25s ease;
 }
 
 nav a:hover {
-  text-decoration: underline;
+  background: #ffffff;
+  color: #1e3a8a;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   MAIN / SECTIONS
+========================= */
+main {
+  width: 100%;
 }
 
 section {
-  padding: 2rem;
-  max-width: 900px;
+  padding: 3rem 1.5rem;
+  max-width: 1050px;
   margin: auto;
 }
 
-h2 {
-  margin-bottom: 1rem;
-  color: #444;
+section h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--bg-dark);
+  position: relative;
 }
 
-.experiencia,
-.proyecto {
-  background: #fff;
-  padding: 1.2rem;
-  margin-bottom: 1rem;
-  border-radius: 10px;
-  box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
-  transition: transform 0.2s;
-}
-
-.experiencia:hover,
-.proyecto:hover {
-  transform: scale(1.02);
-}
-
-ul {
-  margin-left: 1.5rem;
+section h2::after {
+  content: "";
+  display: block;
+  width: 65px;
+  height: 4px;
+  background: var(--primary);
+  border-radius: 999px;
   margin-top: 0.5rem;
 }
 
-footer {
-  text-align: center;
-  padding: 1rem;
-  background: #222;
-  color: #fff;
-  margin-top: 2rem;
+/* =========================
+   TEXTOS
+========================= */
+p {
+  margin-bottom: 1rem;
+  color: var(--text-main);
+}
+
+strong {
+  color: var(--bg-dark);
+}
+
+em {
+  color: var(--text-muted);
+}
+
+/* =========================
+   CARDS
+========================= */
+.experiencia,
+.proyecto,
+.skills-group {
+  background: var(--bg-card);
+  padding: 1.6rem;
+  margin-bottom: 1.4rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.experiencia:hover,
+.proyecto:hover,
+.skills-group:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+}
+
+.experiencia h3,
+.proyecto h3,
+.skills-group h3 {
+  color: var(--bg-dark);
+  font-size: 1.25rem;
+  margin-bottom: 0.7rem;
+}
+
+/* =========================
+   LISTAS
+========================= */
+ul {
+  margin-left: 1.3rem;
+  margin-top: 0.7rem;
+}
+
+li {
+  margin-bottom: 0.5rem;
+  color: var(--text-main);
+}
+
+li::marker {
+  color: var(--primary);
+}
+
+/* =========================
+   HABILIDADES
+========================= */
+#habilidades {
+  max-width: 1050px;
 }
 
 #habilidades .skills-group {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.2rem;
 }
 
 #habilidades .skills-group h3 {
-  margin-bottom: 0.4rem;
-  color: #444;
-  font-size: 1rem;
+  font-size: 1.15rem;
+  color: var(--primary-dark);
 }
 
-#habilidades ul {
-  margin-left: 1.5rem;
-  list-style: disc;
+/* =========================
+   EDUCACIÓN / IDIOMAS / CONTACTO
+========================= */
+#educacion,
+#idiomas,
+#contacto {
+  background: transparent;
+}
+
+#contacto a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+#contacto a:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  background: var(--bg-dark);
+  color: #ffffff;
+  margin-top: 2rem;
+}
+
+footer p {
+  color: #d1d5db;
+  margin: 0;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  header {
+    padding: 2.5rem 1rem 2rem;
+  }
+
+  section {
+    padding: 2.2rem 1rem;
+  }
+
+  nav {
+    gap: 0.5rem;
+  }
+
+  nav a {
+    font-size: 0.85rem;
+    padding: 0.45rem 0.75rem;
+  }
+
+  .experiencia,
+  .proyecto,
+  .skills-group {
+    padding: 1.2rem;
+  }
+
+  section h2 {
+    font-size: 1.6rem;
+  }
 }
