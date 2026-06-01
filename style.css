@@ -37,10 +37,97 @@ body {
    HEADER / HERO
 ========================= */
 header {
-  background: linear-gradient(135deg, #111827, #1e3a8a);
-  color: #ffffff;
+  background: linear-gradient(
+    135deg,
+    #0f172a,
+    #0d266a,
+    #003fc8,
+    #111827
+  );
+  background-size: 500% 500%;
+  animation: gradientMove 20s ease-in-out infinite;
+  color: #ffffffae;
   padding: 3.5rem 1.5rem 2.5rem;
   text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  background: rgba(96, 165, 250, 0.18);
+  border-radius: 50%;
+  top: -160px;
+  left: -120px;
+  filter: blur(20px);
+animation: lightFloat 22s ease-in-out infinite alternate;}
+
+header::after {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  background: rgba(37, 99, 235, 0.16);
+  border-radius: 50%;
+  bottom: -160px;
+  right: -100px;
+  filter: blur(25px);
+animation: lightFloatReverse 26s ease-in-out infinite alternate;}
+
+header h1,
+header .subtitle,
+header nav {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes lightFloat {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate(90px, 60px) scale(1.2);
+  }
+}
+
+@keyframes lightFloatReverse {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate(-80px, -50px) scale(1.15);
+  }
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  20% {
+    background-position: 50% 30%;
+  }
+
+  40% {
+    background-position: 100% 50%;
+  }
+
+  60% {
+    background-position: 70% 80%;
+  }
+
+  80% {
+    background-position: 20% 70%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 header h1 {
@@ -259,4 +346,78 @@ footer p {
   section h2 {
     font-size: 1.6rem;
   }
+}
+
+/* =========================
+   SCROLL SUAVE
+========================= */
+html {
+  scroll-behavior: smooth;
+}
+
+/* =========================
+   ANIMACIONES AL HACER SCROLL
+========================= */
+/* =========================
+   EFECTO DE SECCIONES FLUIDAS
+========================= */
+.fade-section {
+  opacity: 0;
+  transform: translateY(45px) scale(0.98);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s ease,
+    filter 0.9s ease;
+  filter: blur(3px);
+}
+
+.fade-section.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* Cuando una sección ya quedó arriba */
+.fade-section.faded-up {
+  opacity: 0.22;
+  transform: translateY(-35px) scale(0.97);
+  filter: blur(2px);
+}
+
+/* Cuando una sección todavía está abajo */
+.fade-section.faded-down {
+  opacity: 0;
+  transform: translateY(45px) scale(0.98);
+  filter: blur(3px);
+}
+
+/* Cards internas con entrada más sutil */
+.fade-item {
+  opacity: 0;
+  transform: translateY(35px) scale(0.98);
+  filter: blur(3px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease,
+    filter 0.8s ease;
+}
+
+.fade-item.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* Cuando el bloque ya quedó arriba */
+.fade-item.faded-up {
+  opacity: 0.18;
+  transform: translateY(-25px) scale(0.97);
+  filter: blur(2px);
+}
+
+/* Cuando el bloque todavía viene desde abajo */
+.fade-item.faded-down {
+  opacity: 0;
+  transform: translateY(35px) scale(0.98);
+  filter: blur(3px);
 }
