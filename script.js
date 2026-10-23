@@ -102,3 +102,107 @@ function animateOnScroll() {
 window.addEventListener("scroll", animateOnScroll);
 window.addEventListener("load", animateOnScroll);
 window.addEventListener("resize", animateOnScroll);
+
+// =========================
+// MODALES DE PROYECTOS
+// =========================
+document.querySelectorAll(".project-details-btn").forEach((button) => {
+  button.addEventListener("click", () => {
+    const modalId = button.getAttribute("data-modal-target");
+    const modal = document.getElementById(modalId);
+
+    if (modal && typeof modal.showModal === "function") {
+      modal.showModal();
+    }
+  });
+});
+
+document.querySelectorAll(".project-modal").forEach((modal) => {
+  const closeButton = modal.querySelector(".modal-close");
+
+  closeButton?.addEventListener("click", () => {
+    modal.close();
+  });
+
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+      modal.close();
+    }
+  });
+});
+
+
+// =========================
+// LIGHTBOX / CARRUSEL DE EVIDENCIA
+// =========================
+const galleryButtons = Array.from(document.querySelectorAll(".evidence-slide[data-src]"));
+const lightbox = document.getElementById("image-lightbox");
+const lightboxImage = document.getElementById("lightbox-image");
+const lightboxTitle = document.getElementById("lightbox-title");
+const lightboxDescription = document.getElementById("lightbox-description");
+const lightboxClose = lightbox?.querySelector(".lightbox-close");
+const lightboxPrev = lightbox?.querySelector(".lightbox-prev");
+const lightboxNext = lightbox?.querySelector(".lightbox-next");
+
+let currentGalleryIndex = 0;
+
+function updateLightbox(index) {
+  if (!galleryButtons.length || !lightboxImage || !lightboxTitle || !lightboxDescription) {
+    return;
+  }
+
+  currentGalleryIndex = (index + galleryButtons.length) % galleryButtons.length;
+  const currentButton = galleryButtons[currentGalleryIndex];
+
+  lightboxImage.src = currentButton.dataset.src || "";
+  lightboxImage.alt = currentButton.querySelector("img")?.alt || "";
+  lightboxTitle.textContent = currentButton.dataset.title || "";
+  lightboxDescription.textContent = currentButton.dataset.description || "";
+}
+
+galleryButtons.forEach((button, index) => {
+  button.addEventListener("click", () => {
+    if (!lightbox || typeof lightbox.showModal !== "function") {
+      return;
+    }
+
+    updateLightbox(index);
+    lightbox.showModal();
+  });
+});
+
+lightboxClose?.addEventListener("click", () => {
+  lightbox?.close();
+});
+
+lightboxPrev?.addEventListener("click", () => {
+  updateLightbox(currentGalleryIndex - 1);
+});
+
+lightboxNext?.addEventListener("click", () => {
+  updateLightbox(currentGalleryIndex + 1);
+});
+
+lightbox?.addEventListener("click", (event) => {
+  if (event.target === lightbox) {
+    lightbox.close();
+  }
+});
+
+window.addEventListener("keydown", (event) => {
+  if (!lightbox || !lightbox.open) {
+    return;
+  }
+
+  if (event.key === "ArrowLeft") {
+    updateLightbox(currentGalleryIndex - 1);
+  }
+
+  if (event.key === "ArrowRight") {
+    updateLightbox(currentGalleryIndex + 1);
+  }
+
+  if (event.key === "Escape") {
+    lightbox.close();
+  }
+});
