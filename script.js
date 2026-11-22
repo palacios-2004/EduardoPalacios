@@ -113,6 +113,7 @@ document.querySelectorAll(".project-details-btn").forEach((button) => {
 
     if (modal && typeof modal.showModal === "function") {
       modal.showModal();
+      modal.querySelector(".modal-close")?.focus();
     }
   });
 });
@@ -135,7 +136,7 @@ document.querySelectorAll(".project-modal").forEach((modal) => {
 // =========================
 // LIGHTBOX / CARRUSEL DE EVIDENCIA
 // =========================
-const galleryButtons = Array.from(document.querySelectorAll(".evidence-slide[data-src]"));
+const galleryButtons = Array.from(document.querySelectorAll(".evidence-slide[data-src][data-gallery]"));
 const lightbox = document.getElementById("image-lightbox");
 const lightboxImage = document.getElementById("lightbox-image");
 const lightboxTitle = document.getElementById("lightbox-title");
@@ -144,15 +145,16 @@ const lightboxClose = lightbox?.querySelector(".lightbox-close");
 const lightboxPrev = lightbox?.querySelector(".lightbox-prev");
 const lightboxNext = lightbox?.querySelector(".lightbox-next");
 
+let currentGallery = [];
 let currentGalleryIndex = 0;
 
 function updateLightbox(index) {
-  if (!galleryButtons.length || !lightboxImage || !lightboxTitle || !lightboxDescription) {
+  if (!currentGallery.length || !lightboxImage || !lightboxTitle || !lightboxDescription) {
     return;
   }
 
-  currentGalleryIndex = (index + galleryButtons.length) % galleryButtons.length;
-  const currentButton = galleryButtons[currentGalleryIndex];
+  currentGalleryIndex = (index + currentGallery.length) % currentGallery.length;
+  const currentButton = currentGallery[currentGalleryIndex];
 
   lightboxImage.src = currentButton.dataset.src || "";
   lightboxImage.alt = currentButton.querySelector("img")?.alt || "";
@@ -160,14 +162,26 @@ function updateLightbox(index) {
   lightboxDescription.textContent = currentButton.dataset.description || "";
 }
 
-galleryButtons.forEach((button, index) => {
+galleryButtons.forEach((button) => {
   button.addEventListener("click", () => {
     if (!lightbox || typeof lightbox.showModal !== "function") {
       return;
     }
 
+    const galleryId = button.dataset.gallery;
+    if (!galleryId || !button.dataset.src) {
+      return;
+    }
+
+    currentGallery = galleryButtons.filter((item) => item.dataset.gallery === galleryId && item.dataset.src);
+    const index = currentGallery.indexOf(button);
+    if (index < 0) {
+      return;
+    }
+
     updateLightbox(index);
     lightbox.showModal();
+    lightboxClose?.focus();
   });
 });
 
@@ -189,9 +203,24 @@ lightbox?.addEventListener("click", (event) => {
   }
 });
 
-window.addEventListener("keydown", (event) => {
+lightbox?.addEventListener("keydown", (event) => {
   if (!lightbox || !lightbox.open) {
     return;
+  }
+
+  if (event.key === "Tab") {
+    const controls = [lightboxClose, lightboxPrev, lightboxNext].filter(
+      (control) => control && !control.disabled
+    );
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first?.focus();
+    }
   }
 
   if (event.key === "ArrowLeft") {
@@ -200,9 +229,5 @@ window.addEventListener("keydown", (event) => {
 
   if (event.key === "ArrowRight") {
     updateLightbox(currentGalleryIndex + 1);
-  }
-
-  if (event.key === "Escape") {
-    lightbox.close();
   }
 });
