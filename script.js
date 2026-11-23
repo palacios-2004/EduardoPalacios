@@ -9,7 +9,7 @@ document.querySelectorAll("nav a").forEach((anchor) => {
 
     if (target) {
       target.scrollIntoView({
-        behavior: "smooth",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
         block: "start"
       });
     }
@@ -26,82 +26,42 @@ const fadeItems = document.querySelectorAll(
   "#proyectos .proyecto, #habilidades .skills-group"
 );
 
-// Agregamos clases base
-sections.forEach((section) => {
-  section.classList.add("fade-section");
-});
+// Observa cerca del viewport para mantener legible todo contenido visible.
+const animatedElements = [...sections, ...fadeItems];
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let animationObserver = null;
 
-fadeItems.forEach((item) => {
-  item.classList.add("fade-item");
-});
+function configureScrollAnimations() {
+  animationObserver?.disconnect();
+  animationObserver = null;
 
-// =========================
-// ANIMACIÓN DE SECCIONES
-// =========================
-function animateSections(windowHeight) {
-  sections.forEach((section) => {
-    const rect = section.getBoundingClientRect();
-
-    const sectionTop = rect.top;
-    const sectionBottom = rect.bottom;
-
-    // Ajusta estos valores para controlar cuándo aparece/desaparece la sección
-    const visibleStart = windowHeight * 0.25;
-    const visibleEnd = windowHeight * 0.75;
-
-    section.classList.remove("visible", "faded-up", "faded-down");
-
-    if (sectionBottom < visibleStart) {
-      section.classList.add("faded-up");
-    } else if (sectionTop > visibleEnd) {
-      section.classList.add("faded-down");
-    } else {
-      section.classList.add("visible");
-    }
+  animatedElements.forEach((element) => {
+    element.classList.remove("fade-section", "fade-item", "visible", "offscreen-above", "offscreen-below");
   });
+
+  if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+    return;
+  }
+
+  animationObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const state = entry.isIntersecting
+        ? "visible"
+        : entry.boundingClientRect.bottom < (entry.rootBounds?.top ?? -64) ? "offscreen-above" : "offscreen-below";
+      if (!entry.target.classList.contains(state)) {
+        entry.target.classList.remove("visible", "offscreen-above", "offscreen-below");
+        entry.target.classList.add(state);
+      }
+    });
+  }, { rootMargin: "64px 0px" });
+
+  sections.forEach((section) => section.classList.add("fade-section"));
+  fadeItems.forEach((item) => item.classList.add("fade-item"));
+  animatedElements.forEach((element) => animationObserver.observe(element));
 }
 
-// =========================
-// ANIMACIÓN DE BLOQUES INTERNOS
-// =========================
-function animateFadeItems(windowHeight) {
-  fadeItems.forEach((item) => {
-    const rect = item.getBoundingClientRect();
-
-    const itemTop = rect.top;
-    const itemBottom = rect.bottom;
-
-    const itemVisibleStart = windowHeight * 0.25;
-    const itemVisibleEnd = windowHeight * 0.75;
-
-    item.classList.remove("visible", "faded-up", "faded-down");
-
-    if (itemBottom < itemVisibleStart) {
-      // El bloque ya quedó arriba
-      item.classList.add("faded-up");
-    } else if (itemTop > itemVisibleEnd) {
-      // El bloque todavía viene desde abajo
-      item.classList.add("faded-down");
-    } else {
-      // El bloque está en zona visible
-      item.classList.add("visible");
-    }
-  });
-}
-
-// =========================
-// EJECUTAR ANIMACIONES
-// =========================
-function animateOnScroll() {
-  const windowHeight = window.innerHeight;
-
-  animateSections(windowHeight);
-  animateFadeItems(windowHeight);
-}
-
-window.addEventListener("scroll", animateOnScroll);
-window.addEventListener("load", animateOnScroll);
-window.addEventListener("resize", animateOnScroll);
+configureScrollAnimations();
+reducedMotion.addEventListener("change", configureScrollAnimations);
 
 // =========================
 // MODALES DE PROYECTOS

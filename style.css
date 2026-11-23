@@ -234,11 +234,13 @@ em {
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.experiencia:hover,
-.proyecto:hover,
-.skills-group:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+@media (hover: hover) {
+  .experiencia:hover,
+  .proyecto:hover,
+  .skills-group:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+  }
 }
 
 .experiencia h3,
@@ -363,65 +365,28 @@ html {
 /* =========================
    EFECTO DE SECCIONES FLUIDAS
 ========================= */
-.fade-section {
-  opacity: 0;
-  transform: translateY(45px) scale(0.98);
-  transition:
-    opacity 0.9s ease,
-    transform 0.9s ease,
-    filter 0.9s ease;
-  filter: blur(3px);
-}
-
-.fade-section.visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  filter: blur(0);
-}
-
-/* Cuando una sección ya quedó arriba */
-.fade-section.faded-up {
-  opacity: 0.22;
-  transform: translateY(-35px) scale(0.97);
-  filter: blur(2px);
-}
-
-/* Cuando una sección todavía está abajo */
-.fade-section.faded-down {
-  opacity: 0;
-  transform: translateY(45px) scale(0.98);
-  filter: blur(3px);
-}
-
-/* Cards internas con entrada más sutil */
+.fade-section,
 .fade-item {
-  opacity: 0;
-  transform: translateY(35px) scale(0.98);
-  filter: blur(3px);
-  transition:
-    opacity 0.8s ease,
-    transform 0.8s ease,
-    filter 0.8s ease;
+  transition: translate 0.8s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.fade-item.visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  filter: blur(0);
+.fade-section.visible,
+.fade-item.visible,
+.fade-section.offscreen-above,
+.fade-item.offscreen-above {
+  translate: 0 0;
 }
 
-/* Cuando el bloque ya quedó arriba */
-.fade-item.faded-up {
-  opacity: 0.18;
-  transform: translateY(-25px) scale(0.97);
-  filter: blur(2px);
+/* Debajo del área observada, el desplazamiento aleja el elemento del umbral. */
+.fade-section.offscreen-below,
+.fade-item.offscreen-below {
+  translate: 0 12px;
 }
 
-/* Cuando el bloque todavía viene desde abajo */
-.fade-item.faded-down {
-  opacity: 0;
-  transform: translateY(35px) scale(0.98);
-  filter: blur(3px);
+.fade-section:focus-within,
+.fade-item:focus-within {
+  translate: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 /* =========================
@@ -512,6 +477,32 @@ html {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  header,
+  header::before,
+  header::after {
+    animation: none;
+  }
+
+  .fade-section,
+  .fade-item,
+  .fade-section.visible,
+  .fade-item.visible,
+  .fade-section.offscreen-above,
+  .fade-item.offscreen-above,
+  .fade-section.offscreen-below,
+  .fade-item.offscreen-below {
+    opacity: 1;
+    translate: none;
+    transform: none;
+    filter: none;
+  }
+
+  .experiencia:hover,
+  .proyecto:hover,
+  .skills-group:hover {
+    transform: none;
   }
 
   *,
