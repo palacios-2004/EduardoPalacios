@@ -101,25 +101,74 @@ const lightbox = document.getElementById("image-lightbox");
 const lightboxImage = document.getElementById("lightbox-image");
 const lightboxTitle = document.getElementById("lightbox-title");
 const lightboxDescription = document.getElementById("lightbox-description");
+const lightboxMedia = lightbox?.querySelector(".lightbox-media");
+const lightboxLoading = document.getElementById("lightbox-loading");
+const lightboxError = document.getElementById("lightbox-error");
 const lightboxClose = lightbox?.querySelector(".lightbox-close");
 const lightboxPrev = lightbox?.querySelector(".lightbox-prev");
 const lightboxNext = lightbox?.querySelector(".lightbox-next");
 
 let currentGallery = [];
 let currentGalleryIndex = 0;
+let imageRequestId = 0;
+let cancelImageRequest = () => {};
+const imageLoadTimeout = 15000;
+
+function setImageState(state) {
+  lightboxMedia.setAttribute("aria-busy", String(state === "loading"));
+  lightboxImage.setAttribute("aria-hidden", String(state !== "ready"));
+  lightboxLoading.hidden = state !== "loading";
+  lightboxError.textContent = state === "error" ? "No se pudo cargar la imagen." : "";
+}
 
 function updateLightbox(index) {
-  if (!currentGallery.length || !lightboxImage || !lightboxTitle || !lightboxDescription) {
+  if (!currentGallery.length || !lightboxImage || !lightboxTitle || !lightboxDescription ||
+      !lightboxMedia || !lightboxLoading || !lightboxError) {
     return;
   }
 
   currentGalleryIndex = (index + currentGallery.length) % currentGallery.length;
   const currentButton = currentGallery[currentGalleryIndex];
 
-  lightboxImage.src = currentButton.dataset.src || "";
+  cancelImageRequest();
+  const requestId = ++imageRequestId;
+  const expectedUrl = new URL(currentButton.dataset.src, document.baseURI).href;
+  setImageState("loading");
   lightboxImage.alt = currentButton.querySelector("img")?.alt || "";
   lightboxTitle.textContent = currentButton.dataset.title || "";
   lightboxDescription.textContent = currentButton.dataset.description || "";
+
+  let timeout;
+  function cleanup() {
+    clearTimeout(timeout);
+    lightboxImage.removeEventListener("load", onLoad);
+    lightboxImage.removeEventListener("error", onError);
+  }
+  function onLoad() {
+    if (requestId !== imageRequestId || lightboxImage.currentSrc !== expectedUrl) return;
+    cleanup();
+    setImageState("ready");
+  }
+  function onError() {
+    if (requestId !== imageRequestId || lightboxImage.currentSrc !== expectedUrl) return;
+    cleanup();
+    setImageState("error");
+  }
+  cancelImageRequest = cleanup;
+  lightboxImage.addEventListener("load", onLoad);
+  lightboxImage.addEventListener("error", onError);
+  timeout = setTimeout(() => {
+    if (requestId !== imageRequestId) return;
+    cleanup();
+    imageRequestId++;
+    lightboxImage.removeAttribute("src");
+    setImageState("error");
+  }, imageLoadTimeout);
+  lightboxImage.src = currentButton.dataset.src;
+  if (lightboxImage.complete && lightboxImage.currentSrc === expectedUrl) {
+    if (lightboxImage.naturalWidth > 0) onLoad();
+    else onError();
+  }
 }
 
 galleryButtons.forEach((button) => {
@@ -147,6 +196,16 @@ galleryButtons.forEach((button) => {
 
 lightboxClose?.addEventListener("click", () => {
   lightbox?.close();
+});
+
+lightbox?.addEventListener("close", () => {
+  if (lightbox.open) return;
+  cancelImageRequest();
+  imageRequestId++;
+  lightboxImage?.removeAttribute("src");
+  if (lightboxMedia && lightboxImage && lightboxLoading && lightboxError) {
+    setImageState("idle");
+  }
 });
 
 lightboxPrev?.addEventListener("click", () => {
