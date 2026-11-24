@@ -1,20 +1,7 @@
 // =========================
 // SCROLL SUAVE DEL MENÚ
 // =========================
-document.querySelectorAll("nav a").forEach((anchor) => {
-  anchor.addEventListener("click", function (e) {
-    e.preventDefault();
-
-    const target = document.querySelector(this.getAttribute("href"));
-
-    if (target) {
-      target.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-        block: "start"
-      });
-    }
-  });
-});
+// Los enlaces de fragmento conservan su navegación e historial nativos.
 
 // =========================
 // ELEMENTOS A ANIMAR
@@ -66,12 +53,36 @@ reducedMotion.addEventListener("change", configureScrollAnimations);
 // =========================
 // MODALES DE PROYECTOS
 // =========================
+const dialogOpeners = new WeakMap();
+
+function canRestoreFocus(element) {
+  if (!(element instanceof HTMLElement) || !element.isConnected ||
+      element.matches(":disabled") || element.closest("[inert], [hidden], dialog:not([open])")) return false;
+  const closedDetails = element.closest("details:not([open])");
+  if (closedDetails && !closedDetails.querySelector(":scope > summary")?.contains(element)) return false;
+  return getComputedStyle(element).visibility === "visible" && element.getClientRects().length > 0;
+}
+
+function restoreDialogFocus(dialog) {
+  const { opener, parentDialog } = dialogOpeners.get(dialog) || {};
+  dialogOpeners.delete(dialog);
+  const activeDialog = Array.from(document.querySelectorAll("dialog[open]")).pop();
+  if (activeDialog && activeDialog !== parentDialog) return;
+  const fallback = parentDialog?.open ? parentDialog.querySelector(".modal-close") : document.getElementById("proyectos");
+  for (const candidate of [opener, fallback]) {
+    if (!canRestoreFocus(candidate)) continue;
+    if (document.activeElement !== candidate) candidate.focus({ preventScroll: true });
+    if (document.activeElement === candidate) return;
+  }
+}
+
 document.querySelectorAll(".project-details-btn").forEach((button) => {
   button.addEventListener("click", () => {
     const modalId = button.getAttribute("data-modal-target");
     const modal = document.getElementById(modalId);
 
     if (modal && typeof modal.showModal === "function") {
+      dialogOpeners.set(modal, { opener: button, parentDialog: button.closest("dialog[open]") });
       modal.showModal();
       modal.querySelector(".modal-close")?.focus();
     }
@@ -80,6 +91,9 @@ document.querySelectorAll(".project-details-btn").forEach((button) => {
 
 document.querySelectorAll(".project-modal").forEach((modal) => {
   const closeButton = modal.querySelector(".modal-close");
+  modal.addEventListener("close", () => {
+    if (!modal.open) restoreDialogFocus(modal);
+  });
 
   closeButton?.addEventListener("click", () => {
     modal.close();
@@ -189,6 +203,7 @@ galleryButtons.forEach((button) => {
     }
 
     updateLightbox(index);
+    dialogOpeners.set(lightbox, { opener: button, parentDialog: button.closest("dialog[open]") });
     lightbox.showModal();
     lightboxClose?.focus();
   });
@@ -200,6 +215,7 @@ lightboxClose?.addEventListener("click", () => {
 
 lightbox?.addEventListener("close", () => {
   if (lightbox.open) return;
+  restoreDialogFocus(lightbox);
   cancelImageRequest();
   imageRequestId++;
   lightboxImage?.removeAttribute("src");

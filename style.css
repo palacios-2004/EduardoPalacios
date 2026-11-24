@@ -564,6 +564,7 @@ html {
   position: relative;
   max-height: min(86vh, 900px);
   overflow: auto;
+  scroll-padding-top: 4rem;
   background: #ffffff;
   border-radius: 22px;
   padding: 2rem;
@@ -579,13 +580,20 @@ html {
   color: var(--bg-dark);
   font-size: 1.45rem;
   margin-bottom: 0.8rem;
-  padding-right: 2.5rem;
+}
+
+.modal-toolbar {
+  position: sticky;
+  top: -2rem;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  margin: -2rem -2rem 0;
+  padding: 0.75rem 1rem;
+  background: #ffffff;
 }
 
 .modal-close {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
   width: 38px;
   height: 38px;
   border: 0;
@@ -693,6 +701,12 @@ html {
     padding: 1.4rem;
   }
 
+  .modal-toolbar {
+    top: -1.4rem;
+    margin: -1.4rem -1.4rem 0;
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
   .evidence-grid,
   .evidence-grid-images {
     grid-template-columns: 1fr;
@@ -736,8 +750,22 @@ html {
   border-bottom: 1px solid transparent;
 }
 
+.evidence-module summary:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 3px #1d4ed8;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
 .evidence-module[open] summary {
   border-bottom-color: var(--border-soft);
+}
+
+main section:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: -3px;
 }
 
 .evidence-module summary::-webkit-details-marker {
