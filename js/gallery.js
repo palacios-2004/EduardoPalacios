@@ -1,3 +1,7 @@
+// Project dialogs and evidence lightbox (behaviour preserved from phases 02A–02D).
+// Wrapped in a block scope so its bindings do not leak into the global scope.
+(() => {
+// =========================
 // MODALES DE PROYECTOS
 // =========================
 const dialogOpeners = new WeakMap();
@@ -213,3 +217,4 @@ lightbox?.addEventListener("keydown", (event) => {
     updateLightbox(currentGalleryIndex + 1);
   }
 });
+})();

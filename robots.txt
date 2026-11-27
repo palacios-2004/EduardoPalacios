@@ -1,0 +1,6 @@
+# Note: crawlers only read robots.txt at the domain root (palacios-2004.github.io/robots.txt).
+# This copy documents the intended policy for the project site and points to its sitemap.
+User-agent: *
+Allow: /
+
+Sitemap: https://palacios-2004.github.io/EduardoPalacios/sitemap.xml

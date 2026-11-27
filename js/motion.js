@@ -1,4 +1,5 @@
-
+/* Global motion system: pause control, header/menu, reveals, ambient canvas and scene atmospheres.
+   The pause state is exposed only through the .no-motion class on <html> and a 'motionchange' event. */
 (function () {
   var doc = document.documentElement;
   doc.classList.add('js');
@@ -13,27 +14,31 @@
   function applyMotion() {
     doc.classList.toggle('no-motion', !motionAllowed());
     motionBtn.setAttribute('aria-pressed', String(!motionAllowed()));
-    motionBtn.textContent = reduce.matches ? 'Movimiento reducido' : motionAllowed() ? 'Pausar movimiento' : 'Reanudar movimiento';
+    var label = reduce.matches ? 'Animaciones reducidas por la configuración del sistema' : 'Pausar animaciones';
+    motionBtn.setAttribute('aria-label', label);
+    motionBtn.title = reduce.matches ? label : motionAllowed() ? 'Pausar animaciones' : 'Reanudar animaciones';
     motionBtn.disabled = reduce.matches;
-    if (motionAllowed()) startFlow(); else stopFlow();
+    if (worldReady) { if (motionAllowed()) startFlow(); else stopFlow(); }
     updateRail();
-    window.__motionAllowed = motionAllowed;
     document.dispatchEvent(new CustomEvent('motionchange', { detail: motionAllowed() }));
   }
 
   /* ---------- Process rail + active phase ---------- */
   var phasesEl = document.getElementById('phases');
   var phaseEls = phasesEl.querySelectorAll('.phase');
-  var railTick = false;
+  var railTick = false, railNear = false;
   function updateRail() {
     railTick = false;
     if (!motionAllowed()) { phasesEl.style.setProperty('--p', 1); return; }
+    if (!railNear) return;
     var r = phasesEl.getBoundingClientRect(), vh = window.innerHeight;
     var p = (vh * 0.62 - r.top) / r.height;
     phasesEl.style.setProperty('--p', Math.max(0, Math.min(1, p)).toFixed(3));
   }
-  window.addEventListener('scroll', function () { if (!railTick) { railTick = true; requestAnimationFrame(updateRail); } }, { passive: true });
+  window.addEventListener('scroll', function () { if (railNear && !railTick) { railTick = true; requestAnimationFrame(updateRail); } }, { passive: true });
   if ('IntersectionObserver' in window) {
+    // The rail is only measured while the process section is near the viewport.
+    new IntersectionObserver(function (e) { railNear = e[0].isIntersecting; if (railNear) updateRail(); }, { rootMargin: '200px 0px' }).observe(phasesEl);
     var phIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { phaseEls.forEach(function (p) { p.classList.toggle('active', p === en.target); }); } });
     }, { rootMargin: '-40% 0px -45% 0px' });
@@ -42,13 +47,38 @@
   motionBtn.addEventListener('click', function () { motionOn = !motionOn; applyMotion(); });
   reduce.addEventListener('change', applyMotion);
 
+  /* ---------- Exact fragment navigation with content-visibility ----------
+     Offscreen sections skip rendering until needed (style.css). Anchor jumps need real heights, so
+     skipping is switched off right before the browser scrolls to a fragment. */
+  function exactAnchors() { doc.classList.add('cv-off'); }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute('href').length > 1) exactAnchors();
+  }, true);
+  window.addEventListener('hashchange', function () {
+    if (doc.classList.contains('cv-off')) return;
+    exactAnchors();
+    var t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t) requestAnimationFrame(function () { t.scrollIntoView(); });
+  });
+
   /* ---------- Header ---------- */
   var header = document.getElementById('header');
   function onScroll() { header.classList.toggle('scrolled', window.scrollY > 24); }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   var menuBtn = document.getElementById('menuBtn'), nav = document.getElementById('nav');
-  menuBtn.addEventListener('click', function () { var o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(o)); menuBtn.textContent = o ? 'Cerrar' : 'Menú'; });
-  nav.addEventListener('click', function (e) { if (e.target.closest('a')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.textContent = 'Menú'; } });
+  function setMenu(open, returnFocus) {
+    nav.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.textContent = open ? 'Cerrar' : 'Menú';
+    if (!open && returnFocus) menuBtn.focus();
+  }
+  menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('open'), false); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false, false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { e.preventDefault(); setMenu(false, true); } });
+  // Leaving the menu with Tab (or tapping elsewhere) closes it instead of leaving it open behind the content.
+  header.addEventListener('focusout', function (e) { if (nav.classList.contains('open') && e.relatedTarget && !header.contains(e.relatedTarget)) setMenu(false, false); });
+  document.addEventListener('pointerdown', function (e) { if (nav.classList.contains('open') && !header.contains(e.target)) setMenu(false, false); });
 
   /* ---------- Manifesto words ---------- */
   var big = document.querySelector('[data-words]');
@@ -68,9 +98,9 @@
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
     targets.forEach(function (t) { io.observe(t); });
-  } else { targets.forEach(function (t) { t.classList.add('in'); }); }
+  } else { targets.forEach(function (t) { t.classList.add('in'); }); railNear = true; }
 
   /* ---------- Tilt, magnetic, spotlight ---------- */
   document.querySelectorAll('[data-tilt]').forEach(function (el) {
@@ -101,7 +131,7 @@
   });
 
   /* ---------- Global ambient world (fixed canvas: depth nodes + technical traces) ---------- */
-  var canvas = document.getElementById('world'), ctx = canvas.getContext('2d');
+  var canvas = document.getElementById('world'), ctx = canvas.getContext('2d'), worldReady = false;
   var W = 0, H = 0, dpr = 1, nodes = [], traces = [], raf = 0, t0 = performance.now(), lastFrame = 0, frameGap = 33, linkD = 150;
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function buildTrace(side) {
@@ -202,28 +232,39 @@
   }
   function startFlow() { if (!raf && motionAllowed() && !document.hidden) raf = requestAnimationFrame(frame); }
   function stopFlow() { if (raf) cancelAnimationFrame(raf); raf = 0; if (!motionAllowed()) draw(0, true); }
-  resize();
-  var rzT;
-  window.addEventListener('resize', function () { clearTimeout(rzT); rzT = setTimeout(function () { resize(); if (!raf) draw(0, true); }, 150); });
-  window.addEventListener('scroll', function () { if (!raf) draw(0, true); }, { passive: true });
+  // The canvas starts after the first paint so it never competes with the hero's initial render.
+  function initWorld() {
+    if (worldReady) return;
+    worldReady = true;
+    resize();
+    if (motionAllowed()) startFlow(); else draw(0, true);
+  }
+  var rzT, scrollDrawPending = false;
+  window.addEventListener('resize', function () { if (!worldReady) return; clearTimeout(rzT); rzT = setTimeout(function () { resize(); if (!raf) draw(0, true); }, 150); });
+  window.addEventListener('scroll', function () {
+    if (!worldReady || raf || scrollDrawPending) return;
+    scrollDrawPending = true;
+    requestAnimationFrame(function () { scrollDrawPending = false; if (!raf) draw(0, true); });
+  }, { passive: true });
   document.addEventListener('visibilitychange', function () {
     document.documentElement.classList.toggle('page-hidden', document.hidden);
+    if (!worldReady) return;
     if (document.hidden) stopFlow(); else startFlow();
   });
+  function scheduleWorld() { requestAnimationFrame(function () { setTimeout(initWorld, 0); }); }
+  if (document.readyState === 'complete') scheduleWorld(); else window.addEventListener('load', scheduleWorld, { once: true });
 
   /* ---------- Scene atmosphere: halos follow the section in view ---------- */
-  var scenes = document.querySelectorAll('[data-scene]');
+  var scenes = document.querySelectorAll('[data-scene]'), world = document.querySelector('.world');
   if ('IntersectionObserver' in window) {
     var sIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { var w = document.querySelector('.world'); if (w.getAttribute('data-scene') !== en.target.getAttribute('data-scene')) w.setAttribute('data-scene', en.target.getAttribute('data-scene')); document.body.setAttribute('data-scene', en.target.getAttribute('data-scene')); } });
+      entries.forEach(function (en) { if (en.isIntersecting) { var sc = en.target.getAttribute('data-scene'); if (world.getAttribute('data-scene') !== sc) { world.setAttribute('data-scene', sc); } } });
     }, { rootMargin: '-45% 0px -50% 0px' });
     scenes.forEach(function (s) { sIO.observe(s); });
   }
 
   /* ---------- Living details ---------- */
   document.querySelectorAll('.modules').forEach(function (m) { m.querySelectorAll('span').forEach(function (s, idx) { s.style.setProperty('--i', idx); }); });
-  var pill = document.getElementById('pillText');
-
 
   applyMotion();
 

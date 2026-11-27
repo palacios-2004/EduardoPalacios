@@ -1,10 +1,12 @@
 
-/* ===================== v2.3 · Enfoque diagram + Business system showcase ===================== */
+/* Enfoque diagram (Operación → Reglas → Sistema) and the interactive business-system showcase.
+   Heavy work (DOM rendering and geometry) is deferred until each block approaches the viewport. */
 (function () {
   'use strict';
   var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
-  function motionOK() { return typeof window.__motionAllowed === 'function' ? window.__motionAllowed() : !reduceMQ.matches; }
+  // motion.js owns the global pause: it toggles .no-motion on <html>.
+  function motionOK() { return !reduceMQ.matches && !document.documentElement.classList.contains('no-motion'); }
   var fmt2 = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: 2, maximumFractionDigits: 2 });
   var fmt0 = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 });
   function money(n) { return fmt2.format(n); }
@@ -28,10 +30,12 @@
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     signals = []; links = [];
     var stacked = getComputedStyle(ors).gridTemplateColumns.trim().split(/\s+/).length < 2;
+    var geo = {};
+    Object.keys(nodeEls).forEach(function (id) { if (shown(nodeEls[id])) geo[id] = rel(nodeEls[id]); });
+    var frag = document.createDocumentFragment(), pending = [];
     LINKS.forEach(function (l, idx) {
-      var a = nodeEls[l[0]], b = nodeEls[l[1]];
-      if (!shown(a) || !shown(b)) return;
-      var ra = rel(a), rb = rel(b), d;
+      var ra = geo[l[0]], rb = geo[l[1]], d;
+      if (!ra || !rb) return;
       if (!stacked) {
         var x1 = ra.x + ra.w, y1 = ra.y + ra.h / 2, x2 = rb.x, y2 = rb.y + rb.h / 2, cx = (x2 - x1) * .55;
         d = 'M' + x1 + ' ' + y1 + ' C' + (x1 + cx) + ' ' + y1 + ' ' + (x2 - cx) + ' ' + y2 + ' ' + x2 + ' ' + y2;
@@ -42,11 +46,13 @@
       var p = document.createElementNS(NS, 'path');
       p.setAttribute('d', d);
       if (idx % 3 === 0) { p.classList.add('breath'); p.style.animationDelay = (-idx * .9) + 's'; }
-      svg.appendChild(p);
-      links.push({ from: l[0], to: l[1], el: p, len: p.getTotalLength() });
+      frag.appendChild(p);
+      pending.push({ from: l[0], to: l[1], el: p });
     });
     sigLayer = document.createElementNS(NS, 'g');
-    svg.appendChild(sigLayer);
+    frag.appendChild(sigLayer);
+    svg.appendChild(frag);
+    pending.forEach(function (k) { k.len = k.el.getTotalLength(); links.push(k); });
     if (pinned) relate(pinned);
   }
   function linksFrom(id) { return links.filter(function (l) { return l.from === id; }); }
@@ -82,7 +88,7 @@
   }
   function clearSignals() { signals.forEach(function (s) { s.g.remove(); }); signals = []; links.forEach(function (l) { l.el.classList.remove('live'); }); }
   function orsRun() {
-    var ok = motionOK() && orsInView && !document.hidden;
+    var ok = orsReady && motionOK() && orsInView && !document.hidden;
     if (ok && !oraf) { olast = performance.now(); oraf = requestAnimationFrame(ostep); }
     if (!ok && oraf) { cancelAnimationFrame(oraf); oraf = 0; }
     if (!motionOK()) clearSignals();
@@ -126,9 +132,12 @@
   });
   panel.addEventListener('pointerleave', function () { tiltEl.style.setProperty('--ry', 0); tiltEl.style.setProperty('--rx', 0); });
   if (!fine.matches) { var hint = panel.querySelector('.ors-hint'); if (hint) hint.textContent = 'Toca un nodo para ver sus relaciones.'; }
+  var orsReady = false;
+  function initOrs() { if (orsReady) return; orsReady = true; buildLinks(); orsRun(); }
   if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); initOrs(); } }, { rootMargin: '600px 0px' }).observe(panel);
     new IntersectionObserver(function (e) { orsInView = e[0].isIntersecting; orsRun(); }, { rootMargin: '60px' }).observe(panel);
-  }
+  } else { initOrs(); }
 
   /* ================= BUSINESS SYSTEM SHOWCASE ================= */
   var app = $('app'), biz = $('biz');
@@ -216,21 +225,36 @@
   }
 
   /* ----- CRM ----- */
-  var kanban = $('kanban');
+  var kanban = $('kanban'), kStages = $('kStages'), crmNote = $('crmNote');
+  var narrowCRM = window.matchMedia('(max-width: 759px)');
+  var crmStage = 0, movedId = null, noteT = 0;   // presentation state only; business data lives in S
+  function showStage(i) {
+    crmStage = i;
+    kanban.setAttribute('data-mstage', String(i));
+    kStages.querySelectorAll('[data-stage-btn]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-stage-btn') === i)); });
+  }
+  function renderStages() {
+    kStages.innerHTML = STAGES.map(function (st, i) {
+      var n = S.leads.filter(function (l) { return l.stage === i; }).length;
+      return '<button type="button" data-stage-btn="' + i + '" aria-pressed="' + (crmStage === i) + '">' + st + ' <em>' + n + '</em></button>';
+    }).join('');
+  }
+  kStages.addEventListener('click', function (e) { var b = e.target.closest('[data-stage-btn]'); if (b) showStage(+b.getAttribute('data-stage-btn')); });
   function renderCRM(spotId) {
-    var before = rectsOf(kanban, '.lead');
+    var before = narrowCRM.matches ? {} : rectsOf(kanban, '.lead');
     var html = '';
     STAGES.forEach(function (st, i) {
       var ls = S.leads.filter(function (l) { return l.stage === i; });
       html += '<div class="k-col" data-stage="' + i + '"><div class="k-head"><b>' + st + '</b><span>' + ls.length + ' · ' + moneyK(sum(ls.map(function (l) { return l.val; }))) + '</span></div>';
       ls.forEach(function (l) {
-        html += '<article class="lead' + (l.id === spotId ? ' spot' : '') + '" data-key="' + l.id + '" tabindex="-1"><b>' + l.name + '</b><span class="who">' + l.who + '</span><span class="val">' + money(l.val) + '</span>' +
+        html += '<article class="lead' + (l.id === spotId ? ' spot' : '') + (l.id === movedId ? ' moved' : '') + '" data-key="' + l.id + '" tabindex="-1"><b>' + l.name + '</b><span class="who">' + l.who + '</span><span class="val">' + money(l.val) + '</span>' +
           (l.stage < 3 ? '<span class="next">' + NEXT_ACT[l.stage] + '</span><button type="button" data-adv="' + l.id + '" aria-label="Avanzar ' + l.name + ' a ' + STAGES[l.stage + 1] + '" title="Avanzar a ' + STAGES[l.stage + 1] + '">Avanzar →</button>' : '<span class="won">✓ Ganado</span>') +
           '</article>';
       });
       html += '</div>';
     });
     kanban.innerHTML = html;
+    renderStages(); showStage(crmStage);
     flip(kanban, '.lead', before);
     var active = S.leads.filter(function (l) { return l.stage < 3; }), won = S.leads.filter(function (l) { return l.stage === 3; });
     $('crmKpis').innerHTML = kpi('Pipeline activo', money0(sum(active.map(function (l) { return l.val; })))) + kpi('Ganado', money0(sum(won.map(function (l) { return l.val; })))) + kpi('Oportunidades', String(S.leads.length));
@@ -242,9 +266,25 @@
     if (!l || l.stage >= 3) return;
     l.stage++;
     if (l.stage === 3) { addLog('CRM · ' + l.name + ' marcado como ganado'); renderADM(); }
+    // On narrow screens the visible stage follows the opportunity to its destination.
+    if (narrowCRM.matches) crmStage = l.stage;
+    movedId = auto ? null : id;
     keepFocus(kanban, function () { renderCRM(auto ? id : null); }, '[data-key="' + id + '"]');
+    movedId = null;
+    if (!auto) {
+      var msg = l.name + ' avanzó a ' + STAGES[l.stage] + (narrowCRM.matches ? '. Mostrando la etapa ' + STAGES[l.stage] + '.' : '.');
+      crmNote.textContent = ''; clearTimeout(noteT);
+      noteT = setTimeout(function () { crmNote.textContent = msg; }, 60);
+      var card = kanban.querySelector('[data-key="' + id + '"]');
+      if (card && narrowCRM.matches) card.scrollIntoView({ block: 'nearest', behavior: motionOK() ? 'smooth' : 'auto' });
+    }
   }
-  function spotLead(id) { renderCRM(id); }
+  function spotLead(id) {
+    var l = S.leads.filter(function (x) { return x.id === id; })[0];
+    if (l && narrowCRM.matches) crmStage = l.stage;
+    renderCRM(id);
+  }
+  narrowCRM.addEventListener('change', function () { if (bizReady) renderCRM(); });
   kanban.addEventListener('click', function (e) { var b = e.target.closest('[data-adv]'); if (b) advance(b.getAttribute('data-adv'), false); });
 
   /* ----- POS ----- */
@@ -474,11 +514,15 @@
   function takeover() { if (!auto) return; auto = false; userTook = true; updateAutoBtn(); kanban.querySelectorAll('.spot').forEach(function (n) { n.classList.remove('spot'); }); hlBar(-1); }
   function startAuto() { if (!motionOK()) return; auto = true; userTook = false; resetAll(); vt = 0; stepI = 0; updateAutoBtn(); }
   app.addEventListener('click', function (e) { if (e.target.closest('#appAuto')) return; if (e.target.closest('button')) takeover(); }, true);
+  // Keyboard focus or a pointer inside the simulator pauses the tour; it only resumes from its own control.
+  app.addEventListener('focusin', function (e) { if (!e.target.closest('#appAuto')) takeover(); });
+  app.addEventListener('pointerenter', function () { takeover(); });
   app.addEventListener('keydown', function (e) { if (e.target.closest('#appAuto')) return; if (['Enter', ' ', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].indexOf(e.key) > -1) takeover(); }, true);
   autoBtn.addEventListener('click', function () { if (auto) { auto = false; userTook = true; updateAutoBtn(); } else startAuto(); });
   $('appReset').addEventListener('click', function () { resetAll(); });
   var autoTimer = null;
   function tickAuto() {
+    if (!bizReady) return;
     vt += 100;
     var sc = SCRIPTS[current];
     while (stepI < sc.length && vt >= sc[stepI][0]) { sc[stepI][1](); stepI++; }
@@ -503,7 +547,7 @@
   });
   document.addEventListener('visibilitychange', function () { orsRun(); syncAutoTimer(); });
 
-  /* ----- v2.4 · Portrait parallax (translation only, the photo is never rotated or scaled) ----- */
+  /* ----- Portrait parallax (translation only, the photo is never rotated or scaled) ----- */
   var stageB = $('stageB');
   if (stageB) {
     stageB.addEventListener('pointermove', function (e) {
@@ -520,13 +564,10 @@
   var viewsBox = document.querySelector('.app-views'), maxH = 0;
   function lockHeight() { var h = viewsBox.offsetHeight; if (h > maxH) { maxH = h; viewsBox.style.minHeight = maxH + 'px'; } }
   function resetLock() { maxH = 0; viewsBox.style.minHeight = ''; lockHeight(); }
-  if ('ResizeObserver' in window) {
-    var heightFrame = 0;
-    new ResizeObserver(function () {
-      if (heightFrame) cancelAnimationFrame(heightFrame);
-      heightFrame = requestAnimationFrame(function () { heightFrame = 0; lockHeight(); });
-    }).observe(viewsBox);
-  }
+  var heightRO = 'ResizeObserver' in window ? new ResizeObserver(function () {
+    if (heightFrame) cancelAnimationFrame(heightFrame);
+    heightFrame = requestAnimationFrame(function () { heightFrame = 0; lockHeight(); });
+  }) : null, heightFrame = 0;
 
   /* ----- Pause CSS animations of sections that are offscreen ----- */
   if ('IntersectionObserver' in window) {
@@ -534,12 +575,22 @@
     document.querySelectorAll('main > section, main > .wrap[aria-hidden="true"]').forEach(function (s) { offIO.observe(s); });
   }
 
-  /* ----- Init ----- */
-  renderAll();
+  /* ----- Init: the simulator renders shortly before it approaches the viewport ----- */
+  var bizReady = false;
+  function initShowcase() {
+    if (bizReady) return;
+    bizReady = true;
+    renderAll();
+    placeInd(); resetLock();
+    if (heightRO) heightRO.observe(viewsBox);
+    app.removeAttribute('aria-busy');
+    syncAutoTimer();
+  }
   updateAutoBtn();
-  function layout() { buildLinks(); placeInd(); resetLock(); }
-  layout();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); initShowcase(); } }, { rootMargin: '900px 0px' }).observe(app);
+  } else { initShowcase(); }
+  function layout() { if (orsReady) buildLinks(); if (bizReady) { placeInd(); resetLock(); } }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
   var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(layout, 160); });
-  orsRun();
 })();

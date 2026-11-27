@@ -17,10 +17,11 @@
   --glass: rgba(255, 255, 255, .64);
   --glass-line: rgba(255, 255, 255, .85);
 
-  --f-display: "Segoe UI Variable Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --f-text: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --f-accent: "Sitka Banner", "Sitka Display", Georgia, "Times New Roman", serif;
-  --f-mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+  /* System stacks: Windows → Apple → Android/Linux → generic. No font files are downloaded. */
+  --f-display: "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, "SF Pro Display", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-text: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-accent: "Sitka Banner", "Sitka Display", "Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif", Georgia, serif;
+  --f-mono: "Cascadia Mono", "SF Mono", ui-monospace, Menlo, Consolas, "Roboto Mono", "DejaVu Sans Mono", monospace;
 
   --ease-out: cubic-bezier(.16, 1, .3, 1);
   --ease-io: cubic-bezier(.65, 0, .35, 1);
@@ -455,12 +456,15 @@ em.acc, .acc { font-family: var(--f-accent); font-style: italic; font-weight: 40
 .hero-copy > :nth-child(5) { animation-delay: .36s; }
 .hero-copy > :nth-child(6) { animation-delay: .46s; }
 .hero-visual { animation: rise-v 1.6s var(--ease-out) .25s both; }
-@keyframes rise { from { opacity: 0; transform: translateY(24px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+/* The headline is the LCP element: it is painted from the first frame and only finishes its rise. */
+.hero-copy > h1 { animation-name: rise-h1; }
+@keyframes rise-h1 { from { opacity: .22; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes rise-v { from { opacity: 0; transform: translateY(40px) scale(.97); } to { opacity: 1; transform: none; } }
 .swap { transition: opacity .45s var(--ease-out), transform .45s var(--ease-out), filter .45s; }
 .swap.out { opacity: 0; transform: translateY(10px); filter: blur(6px); }
 
-/* ================= v2.2 · LIVING WORLD ================= */
+/* ================= Living world: ambient background ================= */
 @property --x1 { syntax: '<length-percentage>'; inherits: true; initial-value: 85vw; }
 @property --y1 { syntax: '<length-percentage>'; inherits: true; initial-value: 8vh; }
 @property --x2 { syntax: '<length-percentage>'; inherits: true; initial-value: 8vw; }
@@ -611,7 +615,7 @@ em.acc, .acc { font-family: var(--f-accent); font-style: italic; font-weight: 40
   .spot-sec::before { width: 160vw; aspect-ratio: 1; }
 }
 
-/* ================= v2.3 · ENFOQUE: OPERACIÓN → REGLAS → SISTEMA ================= */
+/* ================= Enfoque: Operación → Reglas → Sistema ================= */
 .enfoque-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 28px; row-gap: 44px; align-items: center; }
 .enfoque-copy { grid-column: 1 / -1; min-width: 0; }
 .ors-panel { grid-column: 1 / -1; min-width: 0; margin: 0; }
@@ -668,7 +672,7 @@ em.acc, .acc { font-family: var(--f-accent); font-style: italic; font-weight: 40
   .ors-legend li { padding: 12px 0; }
 }
 
-/* ================= v2.3 · BUSINESS SYSTEM SHOWCASE ================= */
+/* ================= Business system showcase ================= */
 .bento { grid-template-columns: 1fr; }
 .cap { grid-column: auto !important; grid-row: auto !important; }
 @media (min-width: 600px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bento .cap:last-child { grid-column: 1 / -1 !important; } }
@@ -927,7 +931,7 @@ em.acc, .acc { font-family: var(--f-accent); font-style: italic; font-weight: 40
   .prod { min-height: 84px; padding: 10px; }
 }
 
-/* ---- v2.3 QA fixes: stable heights ---- */
+/* ---- Showcase: stable heights ---- */
 @media (min-width: 760px) { .mov-row { grid-template-columns: 76px minmax(0, 1.3fr) minmax(0, 1fr) 96px 108px 176px; } }
 @media (min-width: 900px) { .kanban { grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; } .lead { padding: 10px; } }
 .acts { flex-wrap: nowrap; }
@@ -950,7 +954,7 @@ em.acc, .acc { font-family: var(--f-accent); font-style: italic; font-weight: 40
   .log li:nth-child(n+4) { display: none; }
   .crm-acts ul { min-height: 52px; }
 }
-/* ---- v2.3 QA fixes: mobile showcase ---- */
+/* ---- Showcase: mobile ---- */
 @media (max-width: 759px) {
   .app-title, .app-dots { display: none; }
   .app-top { flex-wrap: nowrap; padding: 8px 10px; }
@@ -975,7 +979,7 @@ em.acc, .acc { font-family: var(--f-accent); font-style: italic; font-weight: 40
   .view { padding: 12px; }
 }
 
-/* ---- v2.3 perf: pause animations offscreen + composited pulses ---- */
+/* ---- Performance: pause animations offscreen + composited pulses ---- */
 .is-off, .is-off *, .is-off *::before, .is-off *::after { animation-play-state: paused !important; }
 @keyframes ring { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(2.6); opacity: 0; } }
 @keyframes ring2 { 0%, 60%, 100% { transform: scale(1); opacity: 0; } 10% { opacity: .7; } 40% { transform: scale(1.35); opacity: 0; } }
@@ -1002,7 +1006,7 @@ em.acc, .acc { font-family: var(--f-accent); font-style: italic; font-weight: 40
 .show-focus #world { opacity: .35; }
 .show-focus .halo { opacity: .75; }
 
-/* ================= v2.4 · OFFICIAL PORTRAIT ================= */
+/* ================= Official portrait ================= */
 /* The photo's own surround is #000207: the panel is built from that tone so the square edge disappears. No second ring is added. */
 .stage-b .stage-inner { aspect-ratio: auto; padding: 0 2% 6% 6%; transform: none !important; }
 .ph-panel, .ph-mobile { position: relative; margin: 0; overflow: clip; isolation: isolate; color: #E6EEFA;
@@ -1048,7 +1052,7 @@ em.acc, .acc { font-family: var(--f-accent); font-style: italic; font-weight: 40
   .stage-b { max-width: 540px; margin-inline: auto; }
 }
 
-/* ================= v2.5 · PORTRAIT INTEGRATION + FLOATING EDITORIAL LAYER ================= */
+/* ================= Portrait integration + floating editorial layer ================= */
 /* The portrait file now carries its own opacity: the square near-black background is gone,
    only the original ring and its emitted light remain, fading to 0 before the file edge. */
 .ph-img { -webkit-mask-image: none; mask-image: none; }
@@ -1103,15 +1107,11 @@ em.acc, .acc { font-family: var(--f-accent); font-style: italic; font-weight: 40
 .btn .ig { margin-right: 2px; }
 .omnia-note { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #8EA6CC; margin-top: -4px; }
 
-/* Prototype controls (not part of the design) */
-.proto { position: fixed; z-index: 60; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 999px; background: rgba(5,15,36,.88); backdrop-filter: blur(14px); box-shadow: 0 20px 40px -16px rgba(5,15,36,.6); color: #C9D7EE; max-width: calc(100% - 20px); overflow-x: auto; scrollbar-width: none; }
-.proto .lbl { font: 500 10.5px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: #7F95BA; padding: 0 6px 0 10px; white-space: nowrap; }
 .seg { display: flex; background: rgba(255,255,255,.07); border-radius: 999px; padding: 3px; flex: none; }
 .seg button { border: 0; background: transparent; color: #C9D7EE; font: 600 12.5px/1 var(--f-text); padding: 9px 13px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background .3s, color .3s; }
 .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); }
-@media (max-width: 640px) { .proto .lbl { display: none; } }
 
-/* Motion off: prototype toggle and OS preference */
+/* Motion off: site pause control and OS preference */
 .no-motion *, .no-motion *::before, .no-motion *::after { animation: none !important; transition: none !important; }
 .no-motion .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
 .no-motion .manifesto .w { color: var(--ink); }
@@ -1163,7 +1163,6 @@ em.acc, .acc { font-family: var(--f-accent); font-style: italic; font-weight: 40
   .p-rail { left: 8px; }
   .phase .node-dot { left: -34px; }
   .final h2 { font-size: clamp(2.4rem, 11vw, 3.2rem); }
-  .proto .seg button { padding: 8px 11px; font-size: 12px; }
   .chip { padding: 8px 10px 8px 8px; gap: 8px; }
   .chip .ic { width: 24px; height: 24px; border-radius: 7px; }
   .chip small { display: none; }
@@ -1175,11 +1174,113 @@ em.acc, .acc { font-family: var(--f-accent); font-style: italic; font-weight: 40
   .final { border-radius: 28px; }
 }
 
-.motion-control { border: 1px solid #a2b6d9; border-radius: 999px; padding: .65rem .8rem; background: white; color: #0a2350; font: inherit; cursor: pointer; }
+/* ================= Site motion control (compact, part of the header system) ================= */
+.header-actions { display: flex; gap: 10px; align-items: center; }
+.motion-control { flex: none; width: 44px; height: 44px; display: inline-grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--glass-line); background: rgba(255,255,255,.62); backdrop-filter: blur(12px); color: var(--navy); box-shadow: 0 10px 30px -18px rgba(6,19,42,.35); cursor: pointer; transition: background .3s, color .3s, transform .3s var(--ease-out); }
+.motion-control:hover { background: #fff; transform: translateY(-1px); }
+.motion-control svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.motion-control .mi-play { display: none; fill: currentColor; stroke-width: 1.4; }
+.motion-control[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.motion-control[aria-pressed="true"] .mi-pause { display: none; }
+.motion-control[aria-pressed="true"] .mi-play { display: block; }
 .motion-control:focus-visible, .tlink:focus-visible { outline: 3px solid #2456c8; outline-offset: 3px; }
-.motion-control:disabled { opacity: .7; cursor: default; }
+.motion-control:disabled { opacity: .55; cursor: default; transform: none; }
 .tlink.project-details-btn { border: 0; background: transparent; font: inherit; text-align: left; cursor: pointer; }
 .no-motion *, .no-motion *::before, .no-motion *::after { animation-play-state: paused !important; }
 .page-hidden *, .page-hidden *::before, .page-hidden *::after { animation-play-state: paused !important; }
 :root { --text-main: #06132a; --text-muted: #4a5770; --primary: #2456c8; --primary-dark: #0a2350; }
-@media (max-width: 560px) { .motion-control { font-size: .72rem; padding: .55rem; } }
+@media (max-width: 560px) { .header-actions { gap: 8px; } }
+
+/* ================= Responsive portraits: one <picture> per layout ================= */
+.ph-stage picture, .phm-wrap picture { display: contents; }
+
+/* ================= Capabilities ================= */
+.cap-lead { margin-top: 22px; max-width: 64ch; }
+.cap-grid { list-style: none; margin: clamp(32px, 4vw, 48px) 0 clamp(40px, 5vw, 64px); padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.cap-grid li { position: relative; display: grid; gap: 6px; align-content: start; padding: 18px 18px 18px 20px; border-radius: 18px; background: rgba(255,255,255,.66); border: 1px solid var(--glass-line); box-shadow: 0 18px 36px -30px rgba(6,19,42,.45); }
+.cap-grid li::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 3px; background: linear-gradient(var(--blue), var(--sky)); opacity: .7; }
+.cap-grid b { font: 650 15.5px/1.25 var(--f-display); letter-spacing: -0.01em; color: var(--ink); }
+.cap-grid span { font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+@media (max-width: 559px) {
+  .cap-grid { grid-template-columns: 1fr 1fr; grid-auto-flow: dense; gap: 8px; }
+  .cap-grid li { padding: 12px 12px 12px 14px; border-radius: 14px; }
+  .cap-grid li::before { top: 12px; bottom: 12px; }
+  .cap-grid b { font-size: 13.5px; }
+  .cap-grid span { display: none; }
+  /* Multiempresa vs multiservicio keep their one-line definition on mobile */
+  .cap-grid .cap-key { grid-column: 1 / -1; }
+  .cap-grid .cap-key span { display: block; font-size: 12.5px; }
+}
+
+/* ================= Simulator: reserved height (rendered lazily; no layout change on init) ================= */
+.app-views { min-height: 641px; }
+@media (max-width: 1199px) { .app-views { min-height: 701px; } }
+@media (max-width: 999px) { .app-views { min-height: 805px; } }
+@media (max-width: 759px) { .app-views { min-height: 786px; } }
+
+/* ================= Simulator loading state ================= */
+.app[aria-busy="true"] .app-views { position: relative; }
+.app[aria-busy="true"] .app-views::after { content: "Cargando simulación…"; position: absolute; inset: 0; display: grid; place-items: center; font: 500 13px/1 var(--f-mono); letter-spacing: .08em; color: var(--a-mut); }
+
+/* ================= CRM: stage-by-stage view on narrow screens ================= */
+.crm-board { min-width: 0; display: grid; gap: 8px; align-content: start; }
+.k-stages { display: none; }
+.crm-note { margin: 0; min-height: 1.4em; font-size: 12.5px; color: var(--a-mut); }
+.crm-note:empty { min-height: 0; }
+@keyframes movedflash { 0% { box-shadow: 0 0 0 3px rgba(63,123,234,.55); } 100% { box-shadow: 0 0 0 0 rgba(63,123,234,0); } }
+.lead.moved { animation: movedflash 1.4s var(--ease-out) 1; }
+@media (max-width: 759px) {
+  .k-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: #EDF2F9; }
+  .k-stages button { min-height: 44px; padding: 4px 2px; border: 0; border-radius: 9px; background: transparent; color: var(--a-ink); font: 600 11.5px/1.15 var(--f-text); cursor: pointer; display: grid; place-items: center; gap: 2px; }
+  .k-stages button em { font-style: normal; font-weight: 500; font-size: 11px; color: var(--a-mut); font-variant-numeric: tabular-nums; }
+  .k-stages button[aria-pressed="true"] { background: #fff; box-shadow: 0 4px 12px -6px rgba(6,19,42,.35); color: var(--blue); }
+  .k-stages button:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+  .kanban { display: block; overflow: visible; scroll-snap-type: none; padding-bottom: 0; }
+  .kanban .k-col { display: none; min-height: 300px; }
+  .kanban[data-mstage="0"] .k-col[data-stage="0"], .kanban[data-mstage="1"] .k-col[data-stage="1"],
+  .kanban[data-mstage="2"] .k-col[data-stage="2"], .kanban[data-mstage="3"] .k-col[data-stage="3"] { display: flex; }
+  .crm-note { min-height: 1.4em; }
+}
+
+/* ================= Contact e-mail (mailto link wraps the address as one box) ================= */
+.email a { display: inline-flex; max-width: 100%; min-width: 0; text-decoration: none; border-radius: 14px; }
+.email a code { display: block; min-width: 0; }
+.email a:hover code { border-color: rgba(255,255,255,.3); }
+.email a:focus-visible { outline: 3px solid #9EC0F5; outline-offset: 2px; }
+
+/* ================= Footer landmark ================= */
+.site-footer { position: relative; z-index: 1; }
+.site-footer .foot { margin-top: 0; padding-top: 18px; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); color: var(--muted); border-top: 1px solid var(--line); }
+.site-footer .foot a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; margin: -12px -8px; border-radius: 10px; color: var(--navy); }
+.site-footer .foot a:focus-visible { outline: 3px solid #2456c8; outline-offset: 2px; }
+
+/* ================= Rendering cost: skip offscreen sections until they approach the viewport ================= */
+@supports (content-visibility: auto) {
+  /* Intrinsic sizes approximate each section's rendered height per layout, so anchors and the
+     scrollbar stay stable before a section is rendered for the first time ("auto" then remembers it). */
+  .enfoque, #metodo, #casos, #capacidades, #trayectoria, #contacto { content-visibility: auto; }
+  /* Fragment navigation needs exact positions: before any anchor jump the skipping is switched off. */
+  .cv-off .enfoque, .cv-off #metodo, .cv-off #casos, .cv-off #capacidades, .cv-off #trayectoria, .cv-off #contacto { content-visibility: visible; }
+  .enfoque { contain-intrinsic-size: auto 1210px; }
+  #metodo { contain-intrinsic-size: auto 2470px; }
+  #casos { contain-intrinsic-size: auto 4830px; }
+  #capacidades { contain-intrinsic-size: auto 3500px; }
+  #trayectoria { contain-intrinsic-size: auto 850px; }
+  #contacto { contain-intrinsic-size: auto 1380px; }
+  @media (min-width: 560px) {
+    .enfoque { contain-intrinsic-size: auto 940px; }
+    #metodo { contain-intrinsic-size: auto 1900px; }
+    #casos { contain-intrinsic-size: auto 4300px; }
+    #capacidades { contain-intrinsic-size: auto 3150px; }
+    #trayectoria { contain-intrinsic-size: auto 600px; }
+    #contacto { contain-intrinsic-size: auto 1110px; }
+  }
+  @media (min-width: 1000px) {
+    .enfoque { contain-intrinsic-size: auto 720px; }
+    #metodo { contain-intrinsic-size: auto 1780px; }
+    #casos { contain-intrinsic-size: auto 3340px; }
+    #capacidades { contain-intrinsic-size: auto 2600px; }
+    #trayectoria { contain-intrinsic-size: auto 690px; }
+    #contacto { contain-intrinsic-size: auto 1070px; }
+  }
+}
