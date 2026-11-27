@@ -15,6 +15,17 @@ class Document(HTMLParser):
         self.fragments = []
         self.slides = []
         self.headings = Counter()
+        self.meta = {}
+        self.in_ld = False
+        self.ld = ''
+
+    def handle_data(self, data):
+        if self.in_ld:
+            self.ld += data
+
+    def handle_endtag(self, tag):
+        if tag == 'script':
+            self.in_ld = False
 
     def handle_starttag(self, tag, attrs):
         data = dict(attrs)
@@ -30,6 +41,14 @@ class Document(HTMLParser):
                 self.fragments.append(value[1:])
             elif not urlsplit(value).scheme and not value.startswith('//'):
                 self.paths.append(value.split('#')[0].split('?')[0])
+        for cand in data.get('srcset', '').split(','):
+            url = cand.strip().split(' ')[0]
+            if url:
+                self.paths.append(url)
+        if tag == 'meta':
+            self.meta[data.get('property') or data.get('name') or ''] = data.get('content', '')
+        if tag == 'script' and data.get('type') == 'application/ld+json':
+            self.in_ld = True
         if 'evidence-slide' in data.get('class', '').split():
             self.slides.append(data)
 
@@ -46,4 +65,15 @@ assert doc.headings['h1'] == 1, 'Expected one H1'
 assert len(doc.slides) == 25, f'Expected 25 evidence slides, got {len(doc.slides)}'
 assert Counter(slide.get('data-gallery') for slide in doc.slides) == {'posbarber': 12, 'aqer': 13}
 assert all(slide.get('data-src') and slide.get('data-title') for slide in doc.slides)
-print('Static paths, fragments, unique IDs, heading and 25 gallery slides: OK')
+import json
+canonical = 'https://palacios-2004.github.io/EduardoPalacios/'
+assert doc.meta.get('og:url') == canonical
+for key in ('og:image', 'twitter:image'):
+    assert doc.meta[key].startswith(canonical), key
+    local = ROOT / doc.meta[key][len(canonical):]
+    assert local.is_file(), f'{key} file missing: {local}'
+assert doc.meta.get('twitter:card') == 'summary_large_image' and doc.meta.get('og:locale') == 'es_MX'
+person = json.loads(doc.ld)
+assert person['@type'] == 'Person' and person['url'] == canonical
+assert not (ROOT / 'script.js').exists(), 'obsolete script.js should not be shipped'
+print('Static paths (incl. srcset), fragments, unique IDs, heading, 25 gallery slides, social metadata and JSON-LD: OK')
