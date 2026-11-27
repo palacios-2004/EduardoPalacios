@@ -1,156 +1,530 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="es-MX">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portafolio personal de Eduardo Palacios, Software Developer enfocado en soluciones web, APIs REST, PostgreSQL, automatización e IA aplicada para PyMEs y negocios reales.">
-  <title>Eduardo Palacios | Software Developer</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eduardo Palacios | Software, automatización e IA</title>
+<meta name="description" content="Eduardo Palacios desarrolla software, automatización e inteligencia artificial para negocios reales.">
+<link rel="canonical" href="https://palacios-2004.github.io/EduardoPalacios/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Eduardo Palacios | Software, automatización e IA">
+<meta property="og:description" content="Software, automatización e IA para negocios reales.">
+<meta property="og:url" content="https://palacios-2004.github.io/EduardoPalacios/">
+<meta property="og:image" content="https://palacios-2004.github.io/EduardoPalacios/assets/profile/eduardo-palacios-portrait-1120.webp">
+<meta property="og:image:alt" content="Retrato profesional de Eduardo Palacios">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/gallery.css">
 </head>
 <body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="world" aria-hidden="true"><div class="halo h1"></div><div class="halo h2"></div><div class="halo h3"></div><div class="halo h4"></div><div class="w-grid"></div><canvas id="world"></canvas><div class="w-glare"></div></div>
 
-  <header>
-    <h1>Eduardo Guadalupe Palacios García</h1>
-    <p class="subtitle">Software Developer | Web · Backend · APIs REST · PostgreSQL · IA Aplicada</p>
+<div id="root" data-variant="con-foto">
 
-    <p class="hero-description">
-      Construyo soluciones web, paneles administrativos, APIs y sistemas digitales para ayudar a PyMEs y negocios reales a mejorar su operación, automatizar procesos y tomar mejores decisiones.
-    </p>
-
-    <div class="hero-actions" aria-label="Acciones principales">
-      <a class="btn btn-primary" href="#proyectos">Ver proyectos</a>
-      <a class="btn btn-secondary" href="#contacto">Contactar</a>
-    </div>
-
-    <nav>
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#habilidades">Habilidades</a>
-      <a href="#experiencia">Experiencia</a>
-      <a href="#educacion">Educación</a>
+<header class="site-header" id="header">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Eduardo Palacios, inicio">
+      <span class="mark" aria-hidden="true">EP</span>
+      <span><b>Eduardo Palacios</b><small>Software · Automatización · IA</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#metodo">Cómo trabajo</a>
+      <a href="#casos">Casos</a>
+      <a href="#capacidades">Capacidades</a>
       <a href="#contacto">Contacto</a>
     </nav>
-  </header>
+    <div style="display:flex;gap:10px;align-items:center"><button class="motion-control" id="motionBtn" type="button" aria-pressed="false">Pausar movimiento</button>
+      <a class="btn btn-primary btn-sm header-cta" href="#contacto" data-magnetic>Hablemos</a>
+      <button class="btn btn-glass btn-sm menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+    </div>
+  </div>
+</header>
 
-  <main>
-    <section id="sobre-mi" tabindex="-1">
-      <h2>Sobre mí</h2>
-      <p>
-        Soy Ingeniero en Desarrollo y Gestión de Software, enfocado en desarrollar soluciones web, APIs REST, bases de datos y sistemas administrativos para negocios reales.
-      </p>
-      <p>
-        He construido plataformas orientadas a PyMEs, incluyendo landings administrables, sistemas POS, módulos de fidelización, paneles internos, reportes, control de usuarios, automatización de procesos y despliegues en la nube. Trabajo principalmente con JavaScript/TypeScript, Node.js, Next.js, PostgreSQL, Prisma ORM, Firebase, Railway, Render y herramientas de inteligencia artificial aplicadas al desarrollo.
-      </p>
-      <p>
-        Me interesa participar en soluciones que combinen desarrollo web, bases de datos, automatización e inteligencia artificial para ayudar a empresas a mejorar su operación, atención al cliente y toma de decisiones.
-      </p>
+<main id="contenido">
 
-      <div class="highlight-box">
-        <h3>Enfoque profesional</h3>
-        <p>
-          Desarrollo soluciones prácticas para negocios: paneles web, sistemas internos, APIs, bases de datos, flujos administrativos, reportes y automatizaciones apoyadas con IA.
-        </p>
+<!-- ================= HERO ================= -->
+<section class="hero" id="inicio" aria-labelledby="hero-title" data-scene="hero">
+  <div class="hero-atmos" aria-hidden="true">
+    <div class="beam"></div>
+    <div class="orbits"><span class="o1"></span><span class="o2"></span><span class="o3"></span></div>
+    <div class="grain"></div>
+  </div>
+
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="pill"><span class="pulse" aria-hidden="true"></span><span id="pillText" class="pill-text">Casos reales · evidencia autorizada</span></span>
+      <p class="eyebrow mono">Sistemas para PyMEs y operación real</p>
+      <h1 id="hero-title">Software, automatización e IA para <em class="acc">negocios reales.</em></h1>
+      <figure class="ph-mobile">
+        <div class="ph-grid" aria-hidden="true"></div>
+        <div class="ph-amb" aria-hidden="true"><span class="a"></span><span class="b"></span></div>
+        <div class="phm-wrap"><div class="ph-halo" aria-hidden="true"></div><img src="assets/profile/eduardo-palacios-portrait-560.webp" width="560" height="560" decoding="async" alt="Eduardo Palacios, retrato profesional">
+          <span class="phm-tag t1 mono" aria-hidden="true"><i></i>Software</span><span class="phm-tag t2 mono" aria-hidden="true"><i></i>Automatización e IA</span></div>
+        <figcaption><b>Eduardo Palacios</b><span>Ingeniero de software · Fundador de Omnia Dev Systems</span></figcaption>
+      </figure>
+      <p class="lede">Diseño y construyo sistemas empresariales, APIs y automatizaciones con IA aplicada para PyMEs y operaciones reales, desde el proceso del negocio hasta el software desplegado.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#casos" data-magnetic>Ver casos reales <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-glass" href="#contacto" data-magnetic>Oportunidades profesionales</a>
       </div>
-    </section>
+      <div class="audience">
+        <a href="#contacto"><span>Para reclutadores</span><b>Perfil y contacto directo <i aria-hidden="true">↗</i></b></a>
+        <a href="#omnia"><span>Para empresas</span><b>Servicios en Omnia Dev Systems <i aria-hidden="true">↗</i></b></a>
+      </div>
+    </div>
 
-    <section id="proyectos" tabindex="-1">
-      <h2>Proyectos Destacados</h2>
-      <p class="section-intro">
-        Algunos proyectos son comerciales o internos, por lo que el código fuente no se publica. En esos casos se muestran detalles técnicos, alcance funcional y evidencia visual sin exponer propiedad de negocio.
-      </p>
+    <div class="hero-visual">
 
-      <div class="proyecto">
-        <h3>Omnia Business Sites – Plataforma Web para PyMEs</h3>
-        <p class="tech-list"><strong>Tecnologías:</strong> Next.js, TypeScript, Node.js, PostgreSQL, Prisma ORM, Railway, Git/GitHub.</p>
-        <p>
-          Plataforma para crear, administrar y publicar sitios web comerciales para pequeños negocios, con panel administrativo, edición de contenido, configuración de clientes, publicación de versiones y runtime público para landings.
-        </p>
-        <div class="project-actions">
-          <button class="btn btn-outline project-details-btn" type="button" data-modal-target="modal-omnia">Ver detalles y evidencia</button>
+      <!-- Variant B: portrait composition -->
+      <div class="stage stage-b" id="stageB">
+        <div class="stage-inner">
+          <div class="glow-floor"></div>
+          <figure class="ph-panel">
+            <div class="ph-grid" aria-hidden="true"></div>
+            <div class="ph-scan" aria-hidden="true"><i></i></div>
+            <div class="ph-top mono" aria-hidden="true"><span>Perfil profesional</span><span class="live">Santa Catarina, N.L.</span></div>
+            <div class="ph-edge" aria-hidden="true"></div>
+            <div class="ph-stage">
+              <div class="ph-amb" aria-hidden="true"><span class="a"></span><span class="b"></span></div>
+              <div class="ph-halo" aria-hidden="true"></div>
+              <img class="ph-img" src="assets/profile/eduardo-palacios-portrait-1120.webp" width="1120" height="1120" decoding="async" alt="Eduardo Palacios, retrato profesional">
+            </div>
+            <figcaption class="ph-cap"><b>Eduardo Palacios</b><span>Ingeniero en Desarrollo y Gestión de Software · Fundador de Omnia Dev Systems</span></figcaption>
+          </figure>
+          <div class="fl fl-1" aria-hidden="true"><div class="fl-in"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span><b>Desarrollo de software</b><small>Web, APIs y sistemas a la medida</small></span></div></div>
+          <div class="fl fl-2" aria-hidden="true"><div class="fl-in"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg></span><span><b>Automatización e IA</b><small>Aplicadas a procesos reales</small></span></div></div>
+          <div class="fl fl-3" aria-hidden="true"><div class="fl-in"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V8l8-4 8 4v12M9 20v-6h6v6M3 20h18"/></svg></span><span><b>Fundador · Omnia Dev Systems</b><small>Sistemas empresariales</small></span></div></div>
+          <div class="fl fl-tag fl-4 mono" aria-hidden="true"><div class="fl-in"><i></i>operación → reglas → sistema</div></div>
         </div>
-        <ul>
-          <li>Desarrollo de panel administrativo para gestión de sitios, clientes, contenido y configuración comercial.</li>
-          <li>Implementación de landings dinámicas administrables por secciones.</li>
-          <li>Separación entre entorno de administración y sitio público.</li>
-          <li>Manejo de versiones de publicación para controlar cambios antes de mostrarlos al cliente final.</li>
-          <li>Validaciones, pruebas y flujo de despliegue para entornos de desarrollo y producción.</li>
-          <li>Enfoque en pequeñas empresas que necesitan presencia digital rápida, administrable y escalable.</li>
-        </ul>
       </div>
+    </div>
+  </div>
 
-      <div class="proyecto">
-        <h3>Club Palacios Barber – Plataforma de Fidelización</h3>
-        <p class="tech-list"><strong>Tecnologías:</strong> Next.js, TypeScript, Node.js, PostgreSQL, Prisma ORM, Firebase Auth, Railway.</p>
-        <p>
-          Plataforma web para clientes de barbería con registro, perfil, QR personal, puntos, recompensas, promociones y estados operativos conectados a reglas reales del negocio.
-        </p>
-        <div class="project-actions">
-          <button class="btn btn-outline project-details-btn" type="button" data-modal-target="modal-club">Ver detalles y evidencia</button>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Sistemas empresariales</span><span>Automatización de procesos</span><span>IA aplicada</span><span>APIs REST</span><span>PostgreSQL · Prisma</span><span>Next.js · TypeScript</span><span>Android · Java</span><span>Operación real</span>
+      <span>Sistemas empresariales</span><span>Automatización de procesos</span><span>IA aplicada</span><span>APIs REST</span><span>PostgreSQL · Prisma</span><span>Next.js · TypeScript</span><span>Android · Java</span><span>Operación real</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MANIFESTO ================= -->
+<section class="section spot-sec enfoque" aria-labelledby="man-title" data-scene="hero">
+  <span id="sobre-mi" tabindex="-1"></span>
+  <div class="wrap enfoque-grid">
+    <div class="enfoque-copy">
+      <p class="kicker mono reveal" id="man-title">Enfoque</p>
+      <div class="manifesto" id="manifesto" style="margin-top:28px">
+        <p class="big" data-words>Cada negocio opera con reglas propias: cómo se cobra, quién autoriza, cuándo se cierra el día. Convierto esas reglas en [sistemas confiables,] trazables y fáciles de operar.</p>
+      </div>
+      <ol class="ors-legend reveal" style="--rd:1">
+        <li><b>Operación</b><span>Lo que el negocio hace cada día.</span></li>
+        <li><b>Reglas</b><span>Cómo decide, calcula y autoriza.</span></li>
+        <li><b>Sistema</b><span>Dónde esas reglas se ejecutan y se registran.</span></li>
+      </ol>
+    </div>
+
+    <figure class="ors-panel reveal" style="--rd:2" aria-labelledby="ors-cap">
+      <div class="ors-tilt" id="orsTilt">
+        <div class="ors" id="ors">
+          <svg class="ors-links" id="orsLinks" aria-hidden="true"></svg>
+          <div class="ors-col" data-col="0">
+            <p class="ors-h mono"><b>01</b>Operación</p>
+            <button type="button" class="ors-node" data-id="ventas"><i></i>Ventas</button>
+            <button type="button" class="ors-node" data-id="caja"><i></i>Caja</button>
+            <button type="button" class="ors-node" data-id="clientes"><i></i>Clientes</button>
+            <button type="button" class="ors-node" data-id="pagos" data-m="hide"><i></i>Pagos</button>
+          </div>
+          <div class="ors-col" data-col="1">
+            <p class="ors-h mono"><b>02</b>Reglas</p>
+            <button type="button" class="ors-node" data-id="permisos"><i></i>Permisos</button>
+            <button type="button" class="ors-node" data-id="calculos"><i></i>Cálculos</button>
+            <button type="button" class="ors-node" data-id="validaciones"><i></i>Validaciones</button>
+            <button type="button" class="ors-node" data-id="aprobaciones" data-m="hide"><i></i>Aprobaciones</button>
+          </div>
+          <div class="ors-col" data-col="2">
+            <p class="ors-h mono"><b>03</b>Sistema</p>
+            <button type="button" class="ors-node" data-id="api"><i></i>API REST</button>
+            <button type="button" class="ors-node" data-id="bd"><i></i>Base de datos</button>
+            <button type="button" class="ors-node" data-id="reportes"><i></i>Reportes</button>
+            <button type="button" class="ors-node" data-id="bitacora" data-m="hide"><i></i>Bitácora</button>
+          </div>
         </div>
-        <ul>
-          <li>Implementación de flujo de registro, perfil de cliente y consulta de puntos.</li>
-          <li>Generación y validación de QR para participación en programa de fidelización.</li>
-          <li>Manejo de reglas de acumulación, canje, recompensas y promociones.</li>
-          <li>Separación entre mensajes públicos e información interna del sistema.</li>
-          <li>Validación de estados operativos como horario, día abierto/cerrado y disponibilidad de recompensas.</li>
-          <li>Enfoque en experiencia del cliente, operación diaria y control administrativo.</li>
-        </ul>
       </div>
+      <figcaption id="ors-cap" class="ors-cap"><span class="mono">Representación conceptual</span><span class="ors-hint">Selecciona un nodo para ver sus relaciones.</span></figcaption>
+    </figure>
+  </div>
+</section>
 
-      <div class="proyecto">
-        <h3>Sistema POS Palacios Barber – Sistema Interno de Control Operativo</h3>
-        <p class="tech-list"><strong>Tecnologías:</strong> Android Studio, Java, Node.js, Express, PostgreSQL, Prisma ORM, Firebase Auth, Render/Railway.</p>
-        <p>
-          Sistema interno para controlar ventas, caja, usuarios, roles, reportes, auditoría de movimientos y operación diaria de una barbería.
-        </p>
-        <div class="project-actions">
-          <button class="btn btn-outline project-details-btn" type="button" data-modal-target="modal-pos">Ver detalles y evidencia</button>
+<!-- ================= PROCESS ================= -->
+<div class="wrap" aria-hidden="true"><div class="divider"><span></span><i></i></div></div>
+<section class="section process band" id="metodo" aria-labelledby="proc-title" data-scene="proceso">
+  <div class="scan" aria-hidden="true"><i></i></div>
+  <div class="wrap process-grid">
+    <div class="process-intro">
+      <p class="kicker mono reveal">Cómo trabajo</p>
+      <h2 class="h2 reveal" id="proc-title" style="--rd:1">De la operación real <em class="acc">al sistema que la sostiene.</em></h2>
+      <p class="sub reveal" style="--rd:2">Tres fases que se repiten en cada proyecto. El orden importa: primero se entiende cómo opera el negocio, después se escribe código.</p>
+    </div>
+
+    <div class="phases" id="phases">
+      <div class="p-rail" aria-hidden="true"><i></i></div>
+
+      <article class="phase reveal" aria-labelledby="ph1">
+        <span class="node-dot" aria-hidden="true"></span>
+        <span class="ph-num" aria-hidden="true">01</span>
+        <p class="ph-label mono">Fase 01 · Problema</p>
+        <h3 id="ph1">Entender el problema y la operación.</h3>
+        <p>Sesiones con quien opera el negocio para levantar procesos, reglas, excepciones y riesgos antes de proponer pantallas.</p>
+        <div class="artifact">
+          <div class="questions">
+            <div class="q"><span>Cobro</span>¿Cómo se cobra hoy?</div>
+            <div class="q"><span>Control</span>¿Quién autoriza una excepción?</div>
+            <div class="q"><span>Cierre</span>¿Cuándo se cierra el día?</div>
+            <div class="q"><span>Auditoría</span>¿Qué debe quedar registrado?</div>
+          </div>
+          <p class="artifact-note mono">Levantamiento · casos de uso · reglas de negocio</p>
         </div>
-        <ul>
-          <li>Desarrollo de API REST para ventas, servicios, usuarios, caja y reportes.</li>
-          <li>Implementación de roles y permisos para operación administrativa.</li>
-          <li>Registro de ventas con métodos de pago, folios y trazabilidad.</li>
-          <li>Control de caja con apertura, turnos, cierre y monitoreo administrativo.</li>
-          <li>Módulos de auditoría para ventas corregidas, reemplazadas o revisadas.</li>
-          <li>Reportes operativos por fecha, barbero, servicio y método de pago.</li>
-        </ul>
-      </div>
+      </article>
 
-      <div class="proyecto">
-        <h3>Sistema de Préstamos Personales / AQER</h3>
-        <p class="tech-list"><strong>Tecnologías:</strong> Next.js, TypeScript, PostgreSQL, Prisma ORM, Render, Git/GitHub.</p>
-        <p>
-          Sistema administrativo adaptado a la operación real del negocio para gestionar clientes, préstamos, pagos, calendario de cobranza, evidencias y control de cartera con cálculo automático de interés y pagos.
-        </p>
-        <div class="project-actions">
-          <button class="btn btn-outline project-details-btn" type="button" data-modal-target="modal-aqer">Ver detalles y evidencia</button>
+      <article class="phase reveal" aria-labelledby="ph2">
+        <span class="node-dot" aria-hidden="true"></span>
+        <span class="ph-num" aria-hidden="true">02</span>
+        <p class="ph-label mono">Fase 02 · Diseño</p>
+        <h3 id="ph2">Diseñar reglas y soluciones.</h3>
+        <p>Entidades, estados, permisos y cálculos se definen antes de la interfaz, para que el sistema refleje cómo decide el negocio.</p>
+        <div class="artifact">
+          <div class="rules">
+            <div class="rules-bar mono"><span>Reglas de negocio</span><span>Ejemplos de casos reales</span></div>
+            <div class="rule"><span class="t">Cierre de cajón · Palacios Barber System</span><span class="k">cuando</span><span class="v">el barbero declara su cierre</span><span class="k">entonces</span><span class="v"><b>revisión administrativa</b> antes de cerrar el día</span></div>
+            <div class="rule"><span class="t">Solicitud de préstamo · AQER</span><span class="k">calcula</span><span class="v">interés, total a pagar y parcialidades</span><span class="k">decide</span><span class="v"><b>aprobación manual</b> con expediente y límite</span></div>
+          </div>
         </div>
-        <ul>
-          <li>Registro de clientes, evidencias, solicitudes y expediente operativo.</li>
-          <li>Cálculo automático de interés, total a pagar y pagos semanales según reglas del negocio.</li>
-          <li>Control de préstamos activos, historial, límites sugeridos y puntualidad del cliente.</li>
-          <li>Calendario de cobranza con filtros por rango de fechas y estado: pendiente hoy, por vencer, vencido y pagado.</li>
-          <li>Panel administrativo para aprobación manual, revisión documental y seguimiento de cartera.</li>
-          <li>Despliegue en entorno cloud con base de datos PostgreSQL.</li>
-        </ul>
+      </article>
+
+      <article class="phase reveal" aria-labelledby="ph3">
+        <span class="node-dot" aria-hidden="true"></span>
+        <span class="ph-num" aria-hidden="true">03</span>
+        <p class="ph-label mono">Fase 03 · Entrega</p>
+        <h3 id="ph3">Construir, verificar y mejorar.</h3>
+        <p>Entregas pequeñas que se prueban con flujos reales y se ajustan con el uso diario del negocio.</p>
+        <div class="artifact loop">
+          <div class="ring" aria-hidden="true">
+            <svg viewBox="0 0 164 164"><circle cx="82" cy="82" r="67" fill="none" stroke="#C9D7EE" stroke-width="1.5" stroke-dasharray="3 6"/><circle cx="82" cy="82" r="48" fill="#FFFFFF" stroke="#E2E9F4"/></svg>
+            <span class="orbit"></span>
+            <span class="center">Construir<br>Verificar<br>Mejorar</span>
+          </div>
+          <ul>
+            <li><span><b>Entregas pequeñas</b> con alcance claro y revisables por el negocio.</span></li>
+            <li><span><b>Pruebas con flujos reales</b>: ventas, cierres, pagos y aprobaciones.</span></li>
+            <li><span><b>Ajustes por uso real</b> y documentación de cada cambio.</span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CASES ================= -->
+<div class="wrap" aria-hidden="true"><div class="divider"><span></span><i></i></div></div>
+<section class="section" id="casos" tabindex="-1" aria-labelledby="casos-title" data-scene="casos">
+  <span id="proyectos" tabindex="-1"></span>
+  <div class="wrap">
+    <div class="cases-head">
+      <div>
+        <p class="kicker mono reveal">Casos de estudio</p>
+        <h2 class="h2 reveal" id="casos-title" style="--rd:1">Sistemas reales. <em class="acc">Operación real.</em></h2>
+      </div>
+      <p class="sub reveal" style="--rd:2;max-width:44ch">Varios proyectos son comerciales o internos y su código no se publica. Cada caso muestra alcance, participación técnica y evidencia visual autorizada.</p>
+    </div>
+
+    <!-- Case 1 -->
+    <article class="case spot reveal" aria-labelledby="c1">
+      <div class="case-grid">
+        <div class="case-copy">
+          <div class="case-index"><span class="n">01</span><span class="line"></span><span class="mono">Operación interna</span></div>
+          <h3 id="c1">Palacios Barber System</h3>
+          <p class="problem">Una barbería donde cada barbero administra su caja, ventas y cierre de turno. El sistema concentra la operación diaria con control administrativo y trazabilidad completa.</p>
+          <div class="modules"><span>Día operativo</span><span>Cajones</span><span>Terminal de venta</span><span>Portal del barbero</span><span>Reportes</span><span>Bitácora</span><span>Incidencias</span></div>
+          <dl class="spec">
+            <div><dt>Rol</dt><dd>Diseño y desarrollo full stack</dd></div>
+            <div><dt>Stack</dt><dd>Node.js · Express · PostgreSQL · Prisma · Android</dd></div>
+            <div><dt>Código</dt><dd>Privado · proyecto comercial</dd></div>
+
+          </dl>
+          <button class="tlink project-details-btn" type="button" data-modal-target="modal-pos">Explorar el caso <i aria-hidden="true">→</i></button>
+        </div>
+        <div class="case-visual">
+          <div class="stage stage-pos" data-tilt>
+            <div class="stage-inner">
+              <div class="glow-floor"></div>
+              <figure class="layer l-back">
+                <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Portal del barbero · Inicio</span></div>
+                <div class="shot"><img loading="lazy" src="assets/projects/posbarber-barbero-dashboard.png" alt="Portal del barbero con turno activo, efectivo esperado, comisión y propinas." width="1440" height="1000"></div>
+              </figure>
+              <figure class="layer l-front">
+                <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Administración · Día operativo</span></div>
+                <div class="shot"><img loading="lazy" src="assets/projects/posbarber-admin-operacion.png" alt="Panel administrativo con día operativo activo, cajones por estación y cierre del día." width="1425" height="1311"></div>
+              </figure>
+              <div class="chip c1"><span class="float-a" style="display:flex;gap:10px;align-items:center"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></span><span><b>Caja por barbero</b><small>Fondo, efectivo y comisión</small></span></span></div>
+              <div class="chip c2"><span class="float-b" style="display:flex;gap:10px;align-items:center"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4h6l1 3H8l1-3z"/><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 12h8M8 16h5"/></svg></span><span><b>Bitácora auditable</b><small>Usuario, evento y fecha</small></span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Case 2 -->
+    <article class="case rev spot reveal" aria-labelledby="c2">
+      <div class="case-grid">
+        <div class="case-copy">
+          <div class="case-index"><span class="n">02</span><span class="line"></span><span class="mono">Préstamos personales</span></div>
+          <h3 id="c2">AQER</h3>
+          <p class="problem">Clientes, préstamos, pagos y cobranza adaptados a la operación real del negocio, con cálculo automático de interés y parcialidades, y un portal móvil para el cliente.</p>
+          <div class="modules"><span>Expediente</span><span>Aprobación manual</span><span>Cobranza filtrable</span><span>Registro de pagos</span><span>Portal cliente</span></div>
+          <dl class="spec">
+            <div><dt>Rol</dt><dd>Diseño y desarrollo full stack</dd></div>
+            <div><dt>Stack</dt><dd>Next.js · TypeScript · PostgreSQL · Prisma</dd></div>
+            <div><dt>Código</dt><dd>Privado · proyecto comercial</dd></div>
+
+          </dl>
+          <button class="tlink project-details-btn" type="button" data-modal-target="modal-aqer">Explorar el caso <i aria-hidden="true">→</i></button>
+        </div>
+        <div class="case-visual">
+          <div class="stage stage-aqer" data-tilt>
+            <div class="stage-inner">
+              <div class="glow-floor"></div>
+              <figure class="layer l-back">
+                <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Agenda de cobranza</span></div>
+                <div class="shot"><img loading="lazy" src="assets/projects/aqer-cobranza.png" alt="Módulo de cobranza AQER con filtros por fecha y estado." width="1400" height="674"></div>
+              </figure>
+              <figure class="layer l-front">
+                <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Cartera · Clientes</span></div>
+                <div class="shot"><img loading="lazy" src="assets/projects/aqer-clientes.png" alt="Listado administrativo AQER con límite, expediente, saldo y estado." width="1400" height="676"></div>
+              </figure>
+              <div class="chip c1"><span class="float-c" style="display:flex;gap:10px;align-items:center"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M12 5v14"/><circle cx="12" cy="12" r="9"/></svg></span><span><b>Cálculo automático</b><small>Interés, total y parcialidades</small></span></span></div>
+            </div>
+          </div>
+          <div class="mobile-row">
+            <div class="screen-note"><span class="mono">Portal cliente</span><b>Experiencia móvil para el cliente final</b><span>Límite disponible, solicitud con cálculo previo, expediente y notificaciones.</span></div>
+            <figure class="screen"><img loading="lazy" src="assets/projects/aqer-cliente-home.png" alt="Portal cliente AQER con límite disponible e historial." width="358" height="802"></figure>
+            <figure class="screen lift"><img loading="lazy" src="assets/projects/aqer-solicitar.png" alt="Pantalla de solicitud con cálculo automático de interés y pagos." width="360" height="797"></figure>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Case 3 -->
+    <article class="case dark reveal" aria-labelledby="c3" id="omnia-case">
+      <div class="case-grid">
+        <div class="case-copy">
+          <div class="case-index"><span class="n">03</span><span class="line"></span><span class="mono">Plataforma para PyMEs</span></div>
+          <h3 id="c3">Omnia Business Sites</h3>
+          <p class="problem">Crear, administrar y publicar sitios comerciales para pequeños negocios, con control de versiones antes de que el cliente final vea los cambios.</p>
+          <div class="modules"><span>Panel de clientes</span><span>Editor por secciones</span><span>Versiones</span><span>Runtime público</span></div>
+          <dl class="spec">
+            <div><dt>Rol</dt><dd>Arquitectura y desarrollo</dd></div>
+            <div><dt>Stack</dt><dd>Next.js · TypeScript · PostgreSQL · Railway</dd></div>
+            <div><dt>Código</dt><dd>Privado · producto de Omnia</dd></div>
+
+          </dl>
+          <button class="tlink project-details-btn" type="button" data-modal-target="modal-omnia">Explorar el caso <i aria-hidden="true">→</i></button>
+        </div>
+        <div class="case-visual">
+          <div class="pipeline">
+            <div class="pipe-head"><span class="mono">Flujo de publicación</span><span class="mono">Admin → Público</span></div>
+            <div class="nodes">
+              <div class="rail" aria-hidden="true"></div>
+              <div class="node" style="--d:0"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></span><b>Panel</b><span>Clientes, sitios y configuración comercial</span></div>
+              <div class="node" style="--d:1"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg></span><b>Editor</b><span>Contenido administrable por secciones</span></div>
+              <div class="node" style="--d:2"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 8.5v7M8.3 7l7.4 4M8.3 17l7.4-4"/></svg></span><b>Versión</b><span>Cambios revisados antes de publicarse</span></div>
+              <div class="node" style="--d:3"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></span><b>Runtime</b><span>Landing pública separada del panel</span></div>
+            </div>
+            <p class="pipe-note">Las capturas de este caso están pendientes de aprobación; el flujo animado representa la arquitectura sin mostrar datos.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="others">
+      <article class="other spot reveal" style="--rd:0"><span class="mono">Fidelización</span><h4>Club Palacios Barber</h4><p>Registro, perfil, QR personal, puntos, recompensas y promociones conectados a reglas reales del negocio.</p><span class="mono" style="color:var(--muted)">Next.js · Prisma · Firebase Auth</span><p><button class="tlink project-details-btn" type="button" data-modal-target="modal-club">Explorar el caso <i aria-hidden="true">→</i></button></p></article>
+      <article class="other spot reveal" style="--rd:1"><span class="mono">Comercio electrónico · simulación</span><h4>Tienda web</h4><p>Catálogo dinámico, carrito, autenticación y pago simulado con MercadoPago Sandbox.</p><span class="mono" style="color:var(--muted)">JavaScript · Firebase</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAPABILITIES ================= -->
+<div class="wrap" aria-hidden="true"><div class="divider"><span></span><i></i></div></div>
+<section class="section band band-cap" id="capacidades" aria-labelledby="cap-title" data-scene="capacidades">
+  <span id="habilidades" tabindex="-1"></span>
+  <div class="wrap">
+    <p class="kicker mono reveal">Capacidades</p>
+    <h2 class="h2 reveal" id="cap-title" style="--rd:1">Del proceso del negocio <em class="acc">al sistema en uso.</em></h2>
+    <!-- ===== Interactive business system showcase ===== -->
+    <div class="biz reveal" id="biz">
+      <div class="biz-glow" aria-hidden="true"></div>
+      <div class="biz-intro">
+        <div>
+          <span class="biz-kicker mono">Sistemas empresariales a la medida</span>
+          <h3>Así se ve un sistema diseñado alrededor de la operación.</h3>
+        </div>
+        <div>
+          <p>Clientes, ventas, reportes y control administrativo conectados en una sola interfaz, con estados, cálculos y trazabilidad. Esta simulación muestra cómo diseño esos flujos; cada acción actualiza el resto del sistema.</p>
+          <div class="biz-tech"><span>Next.js</span><span>TypeScript</span><span>Node.js</span><span>PostgreSQL</span><span>Prisma</span></div>
+        </div>
       </div>
 
-      <div class="proyecto">
-        <h3>Tienda Web tipo E-commerce</h3>
-        <p class="tech-list"><strong>Tecnologías:</strong> HTML, CSS, JavaScript, Firebase, MercadoPago Sandbox.</p>
-        <p>
-          Aplicación web desarrollada para simular un flujo completo de comercio electrónico, incluyendo autenticación, catálogo dinámico, carrito de compras, simulación de pago y registro de órdenes.
-        </p>
-        <ul>
-          <li>Implementación de autenticación con Firebase y acceso como invitado.</li>
-          <li>Visualización dinámica de productos desde base de datos.</li>
-          <li>Desarrollo de carrito de compras con cálculo de cantidades, subtotal y total.</li>
-          <li>Integración con MercadoPago Sandbox para simulación de pagos.</li>
-          <li>Registro de órdenes con usuario, productos, total y fecha.</li>
-        </ul>
-      </div>
+      <div class="app" id="app" role="region" aria-label="Simulación de sistema empresarial con datos ficticios">
+        <div class="app-top">
+          <div class="app-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="app-title">Sistema de operación <em>· demo</em></span>
+          <span class="app-badge">Datos ficticios</span>
+          <div class="app-top-actions">
+            <button class="app-btn" id="appReset" type="button" aria-label="Restablecer datos de la demo"><span aria-hidden="true">↺</span><span class="rs-txt">Restablecer</span></button>
+            <button class="app-btn app-auto" id="appAuto" type="button" aria-pressed="true"><span class="ap-ico" aria-hidden="true"></span><span class="ap-txt">Recorrido automático</span></button>
+          </div>
+        </div>
+        <div class="app-progress" aria-hidden="true"><i id="appProg"></i></div>
+        <div class="app-body">
+          <div class="app-tabs" role="tablist" aria-label="Módulos del sistema" id="appTabs">
+            <span class="tab-ind" id="tabInd" aria-hidden="true"></span>
+            <button role="tab" id="tab-crm" aria-controls="view-crm" aria-selected="true" tabindex="0" data-mod="crm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5M16 6.5a3 3 0 010 5.8M18 14.5c1.4.7 2.3 2.2 2.6 4.5"/></svg><span><b>CRM</b><small>Clientes</small></span></button>
+            <button role="tab" id="tab-pos" aria-controls="view-pos" aria-selected="false" tabindex="-1" data-mod="pos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4M15 15h1"/></svg><span><b>Punto de venta</b><small>Ticket</small></span></button>
+            <button role="tab" id="tab-rep" aria-controls="view-rep" aria-selected="false" tabindex="-1" data-mod="rep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20V4M4 20h16"/><rect x="7" y="12" width="3" height="5" rx=".5"/><rect x="12" y="8" width="3" height="9" rx=".5"/><rect x="17" y="5" width="3" height="12" rx=".5"/></svg><span><b>Reportes</b><small>Indicadores</small></span></button>
+            <button role="tab" id="tab-adm" aria-controls="view-adm" aria-selected="false" tabindex="-1" data-mod="adm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Administración</b><small>Revisión</small></span></button>
+          </div>
 
-    <dialog class="project-modal" id="modal-omnia" aria-labelledby="modal-omnia-title">
+          <div class="app-views">
+            <!-- CRM -->
+            <section class="view is-active" id="view-crm" role="tabpanel" aria-labelledby="tab-crm">
+              <div class="v-head">
+                <div><h4>Pipeline comercial</h4><p>Oportunidades por etapa · avanza un registro para ver cómo cambia el pipeline</p></div>
+                <div class="v-kpis" id="crmKpis"></div>
+              </div>
+              <div class="crm-grid">
+                <div class="kanban" id="kanban"></div>
+                <aside class="crm-acts"><h5>Actividades pendientes</h5><ul id="crmActs"></ul></aside>
+              </div>
+            </section>
+
+            <!-- POS -->
+            <section class="view" id="view-pos" role="tabpanel" aria-labelledby="tab-pos" inert>
+              <div class="v-head">
+                <div><h4>Punto de venta</h4><p>Catálogo de ejemplo · agrega, ajusta cantidades y cobra</p></div>
+                <div class="chips" id="posCats" role="group" aria-label="Categoría"></div>
+              </div>
+              <div class="pos-grid">
+                <div class="catalog" id="catalog"></div>
+                <div class="ticket" id="ticket">
+                  <div class="t-head"><b>Ticket actual</b><span id="ticketCount">0 artículos</span></div>
+                  <ul class="t-lines" id="tLines"></ul>
+                  <dl class="t-sum"><div><dt>Subtotal</dt><dd id="tSub">$0.00</dd></div><div><dt>IVA 16%</dt><dd id="tTax">$0.00</dd></div><div class="t-total"><dt>Total</dt><dd id="tTotal">$0.00</dd></div></dl>
+                  <div class="pay" role="radiogroup" aria-label="Método de pago" id="payGroup"></div>
+                  <button class="charge" id="charge" type="button" disabled>Cobrar</button>
+                  <p class="t-status" id="tStatus" role="status" aria-live="polite"></p>
+                </div>
+              </div>
+            </section>
+
+            <!-- REPORTS -->
+            <section class="view" id="view-rep" role="tabpanel" aria-labelledby="tab-rep" inert>
+              <div class="v-head">
+                <div><h4>Reporte de operación</h4><p>Indicadores ficticios con fines demostrativos</p></div>
+                <div class="seg-in" id="repPeriods" role="group" aria-label="Periodo"></div>
+              </div>
+              <div class="rep-kpis" id="repKpis"></div>
+              <div class="rep-grid">
+                <figure class="chart" aria-labelledby="chartCap">
+                  <figcaption id="chartCap"><b>Ventas por periodo</b><span id="chartUnit">MXN · por día</span></figcaption>
+                  <div class="chart-area" id="chartArea"><div class="gridl" id="gridl" aria-hidden="true"></div><div class="bars" id="bars"></div></div>
+                </figure>
+                <figure class="donut-card" aria-labelledby="donutCap">
+                  <figcaption id="donutCap"><b>Movimientos por método</b><span>% de tickets</span></figcaption>
+                  <div class="donut-wrap"><div class="donut" id="donut"><span id="donutCenter"></span></div><ul class="legend" id="legend"></ul></div>
+                </figure>
+              </div>
+            </section>
+
+            <!-- ADMIN -->
+            <section class="view" id="view-adm" role="tabpanel" aria-labelledby="tab-adm" inert>
+              <div class="v-head">
+                <div><h4>Movimientos y revisiones</h4><p>Cada movimiento pasa por revisión antes de cerrarse</p></div>
+                <div class="v-kpis" id="admKpis"></div>
+              </div>
+              <div class="chips chips-scroll" id="admFilters" role="group" aria-label="Filtrar por estado"></div>
+              <div class="adm-grid">
+                <div class="mov-table" role="table" aria-label="Movimientos">
+                  <div class="mov-row mov-headrow" role="row"><span role="columnheader">Folio</span><span role="columnheader">Tipo</span><span role="columnheader">Responsable</span><span role="columnheader">Monto</span><span role="columnheader">Estado</span><span role="columnheader">Acción</span></div>
+                  <div id="movBody"></div>
+                </div>
+                <aside class="log"><h5>Registro de actividad</h5><ol id="logList"></ol></aside>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+      <p class="biz-disclaimer mono">Simulación interactiva con datos ficticios · no representa un producto desplegado ni información de clientes reales</p>
+    </div>
+
+    <div class="bento">
+      <div class="cap spot reveal" style="--rd:1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13 5l-2 14"/></svg></span><h3>APIs y backend</h3><p>APIs REST con Node.js y Express, validación, manejo de errores y autenticación con Firebase.</p><div class="tags"><span>Express</span><span>REST</span></div></div>
+      <div class="cap spot reveal" style="--rd:2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><h3>Datos y nube</h3><p>Modelado en PostgreSQL con Prisma y despliegue en Railway y Render.</p><div class="tags"><span>PostgreSQL</span><span>Prisma</span></div></div>
+      <div class="cap spot reveal" style="--rd:1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9L18 15z"/></svg></span><h3>IA aplicada</h3><p>Automatización de pruebas, documentación y resúmenes, siempre con validación humana.</p><div class="tags"><span>Automatización</span></div></div>
+      <div class="cap spot reveal" style="--rd:2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><h3>Móvil</h3><p>Android con Java para módulos de ventas, caja y reportes conectados a APIs.</p><div class="tags"><span>Android</span><span>Java</span></div></div>
+      <div class="cap spot reveal" style="--rd:3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 4h6M5 8h14M7 12h10M9 16h6M11 20h2"/></svg></span><h3>Análisis y gestión</h3><p>Requerimientos, casos de uso, reglas de negocio, minutas y seguimiento de riesgos.</p><div class="tags"><span>Discovery</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= METHOD ================= -->
+<div class="wrap" aria-hidden="true"><div class="divider"><span></span><i></i></div></div>
+<section class="section band band-tra" id="trayectoria" aria-labelledby="tra-title" data-scene="trayectoria">
+  <span id="experiencia" tabindex="-1"></span><span id="educacion" tabindex="-1"></span>
+  <div class="wrap">
+    <p class="kicker mono reveal">Trayectoria</p>
+    <h2 class="h2 reveal" id="tra-title" style="--rd:1">Formación y <em class="acc">experiencia.</em></h2>
+    <div class="journey" style="margin-top:clamp(40px,5vw,64px)"><span class="tl-run" aria-hidden="true"></span>
+      <div class="reveal" style="--rd:0"><span class="mono">08/2025 – 12/2025</span><b>Project Management Intern · OMS</b><span>Farmacias del Ahorro · Discovery, requerimientos y trazabilidad</span></div>
+      <div class="reveal" style="--rd:1"><span class="mono">2024 – 2026</span><b>Ingeniería en Desarrollo y Gestión de Software</b><span>Universidad Tecnológica Santa Catarina</span></div>
+      <div class="reveal" style="--rd:2"><span class="mono">2022 – 2024</span><b>TSU en Tecnologías de la Información</b><span>Desarrollo de Software Multiplataforma · UTSC</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="final" id="contacto" aria-labelledby="final-title" data-scene="contacto">
+  <div class="ambient" aria-hidden="true"><div class="aurora a1"></div><div class="aurora a2"></div><div class="gridlines"></div><div class="stars"></div><div class="stars s2"></div><div class="final-glow"></div></div>
+  <div class="wrap">
+    <p class="kicker mono reveal">Contacto</p>
+    <h2 class="reveal" id="final-title" style="--rd:1">Construyamos sistemas que <em class="acc">operen.</em></h2>
+    <div class="paths">
+      <div class="path pro reveal" style="--rd:0">
+        <span class="mono">Oportunidades profesionales</span>
+        <h3>Roles de desarrollo, sistemas y producto.</h3>
+        <p>Para posiciones y colaboraciones técnicas, escríbeme directamente.</p>
+        <div class="email"><a href="mailto:palacios.eduardo.2004@gmail.com"><code id="email">palacios.eduardo.2004@gmail.com</code></a><button id="copyBtn" type="button">Copiar correo</button></div>
+        <span id="copyMsg" role="status" aria-live="polite"></span>
+        <div class="socials">
+          <a href="https://linkedin.com/in/eduardo-palacios04" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Eduardo Palacios (abre en una pestaña nueva)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.3-2.6S16 11.2 16 13v3"/></svg>LinkedIn</a>
+          <a href="https://github.com/palacios-2004" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Eduardo Palacios (abre en una pestaña nueva)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.5 2.6 5.5 2.9 5.5 2.9a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.3c0 4.7 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"/></svg>GitHub</a>
+          <a href="https://www.instagram.com/epalaciosmx" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Eduardo Palacios, @epalaciosmx (abre en una pestaña nueva)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+          <a class="cv" href="assets/docs/CV_Eduardo_Palacios_FullStack_Developer.pdf" target="_blank" rel="noopener" type="application/pdf" aria-label="Ver CV de Eduardo Palacios en PDF (abre en una pestaña nueva)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Ver CV · PDF</a>
+        </div>
+        <div class="contact-person"><span class="avatar avatar-photo" aria-hidden="true"></span><p><b>Eduardo Palacios</b><br>Respondo personalmente cada mensaje.</p></div>
+      </div>
+      <aside class="path omnia reveal" style="--rd:1" id="omnia" aria-labelledby="omnia-t">
+        <div class="omnia-name"><b id="omnia-t">OMNIA DEV SYSTEMS</b><span class="mono">Empresa</span></div>
+        <p class="quote">«Tecnología que trabaja para tu negocio.»</p>
+        <p>Omnia es la empresa que fundé para proyectos de software empresarial. Si buscas una solución para tu negocio, la contratación se hace a través de Omnia.</p>
+        <a class="btn btn-line btn-sm" href="https://www.instagram.com/omniadevsystems" target="_blank" rel="noopener noreferrer" aria-label="Ver Omnia Dev Systems en Instagram, @omniadevsystems (abre en una pestaña nueva)" data-magnetic><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="ig" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>Ver Omnia en Instagram <span class="arr" aria-hidden="true">↗</span></a>
+        <p class="omnia-note mono">Canal oficial · @omniadevsystems</p>
+      </aside>
+    </div>
+    <div class="foot mono"><span>© 2026 Eduardo Palacios</span><a href="https://www.instagram.com/epalaciosmx" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Eduardo Palacios, @epalaciosmx (abre en una pestaña nueva)">@epalaciosmx</a></div>
+  </div>
+</section>
+
+<dialog class="project-modal" id="modal-omnia" aria-labelledby="modal-omnia-title">
       <div class="modal-card">
         <div class="modal-toolbar"><button class="modal-close" type="button" aria-label="Cerrar ventana">×</button></div>
         <h3 id="modal-omnia-title">Omnia Business Sites – Evidencia y detalles</h3>
@@ -168,8 +542,7 @@
         </div>
       </div>
     </dialog>
-
-    <dialog class="project-modal" id="modal-club" aria-labelledby="modal-club-title">
+<dialog class="project-modal" id="modal-club" aria-labelledby="modal-club-title">
       <div class="modal-card">
         <div class="modal-toolbar"><button class="modal-close" type="button" aria-label="Cerrar ventana">×</button></div>
         <h3 id="modal-club-title">Club Palacios Barber – Evidencia y detalles</h3>
@@ -187,8 +560,7 @@
         </div>
       </div>
     </dialog>
-
-    <dialog class="project-modal" id="modal-pos" aria-labelledby="modal-pos-title">
+<dialog class="project-modal" id="modal-pos" aria-labelledby="modal-pos-title">
       <div class="modal-card modal-card-wide">
         <div class="modal-toolbar"><button class="modal-close" type="button" aria-label="Cerrar ventana">×</button></div>
         <h3 id="modal-pos-title">Sistema POS Palacios Barber – Evidencia y detalles</h3>
@@ -299,8 +671,7 @@
         </div>
       </div>
     </dialog>
-
-    <dialog class="project-modal" id="modal-aqer" aria-labelledby="modal-aqer-title">
+<dialog class="project-modal" id="modal-aqer" aria-labelledby="modal-aqer-title">
       <div class="modal-card modal-card-wide">
         <div class="modal-toolbar"><button class="modal-close" type="button" aria-label="Cerrar ventana">×</button></div>
         <h3 id="modal-aqer-title">Sistema de Préstamos Personales / AQER – Evidencia y detalles</h3>
@@ -407,8 +778,7 @@
         </div>
       </div>
     </dialog>
-
-    <dialog class="image-lightbox" id="image-lightbox" aria-labelledby="lightbox-title">
+<dialog class="image-lightbox" id="image-lightbox" aria-labelledby="lightbox-title">
       <div class="lightbox-card">
         <button class="lightbox-close" type="button" aria-label="Cerrar imagen">×</button>
         <button class="lightbox-nav lightbox-prev" type="button" aria-label="Imagen anterior">‹</button>
@@ -426,137 +796,10 @@
         <button class="lightbox-nav lightbox-next" type="button" aria-label="Imagen siguiente">›</button>
       </div>
     </dialog>
-
-    </section>
-
-    <section id="habilidades" tabindex="-1">
-      <h2>Habilidades Técnicas</h2>
-
-      <div class="skills-group">
-        <h3>Lenguajes y Web</h3>
-        <ul>
-          <li>JavaScript, TypeScript, HTML5 y CSS3.</li>
-          <li>Next.js para aplicaciones web, paneles administrativos y landings dinámicas.</li>
-          <li>Interfaces responsivas, formularios, dashboards y consumo de APIs.</li>
-        </ul>
-      </div>
-
-      <div class="skills-group">
-        <h3>Backend y APIs</h3>
-        <ul>
-          <li>Node.js y Express para desarrollo de APIs REST.</li>
-          <li>Diseño de endpoints, validación de datos, manejo de errores y estructura modular.</li>
-          <li>Autenticación con Firebase Auth y validación de tokens desde backend.</li>
-          <li>Integración con servicios externos mediante APIs y flujos preparados para automatización.</li>
-        </ul>
-      </div>
-
-      <div class="skills-group">
-        <h3>Bases de Datos y Cloud</h3>
-        <ul>
-          <li>PostgreSQL, SQL y Prisma ORM para modelado, consultas y persistencia de datos.</li>
-          <li>Firebase Realtime Database para proyectos con sincronización en tiempo real.</li>
-          <li>Railway y Render para despliegue de aplicaciones y APIs.</li>
-          <li>Diseño de modelos para usuarios, roles, ventas, clientes, métricas, reportes y trazabilidad.</li>
-        </ul>
-      </div>
-
-      <div class="skills-group">
-        <h3>Inteligencia Artificial Aplicada</h3>
-        <ul>
-          <li>Uso de herramientas de IA y asistentes de código para análisis técnico, documentación, generación de propuestas y definición de soluciones.</li>
-          <li>Apoyo con IA en revisión de código, depuración, estructuración de soluciones, refactorización y mejora de productividad.</li>
-          <li>Automatización de tareas como transcripción, resumen de reuniones, organización de información y seguimiento de pendientes.</li>
-          <li>Apoyo con IA en automatización de pruebas, generación de escenarios, validación de flujos y documentación de resultados.</li>
-          <li>Uso responsable de IA como herramienta de apoyo, manteniendo criterio técnico, validación y control humano sobre las soluciones.</li>
-        </ul>
-      </div>
-
-      <div class="skills-group">
-        <h3>Desarrollo Móvil</h3>
-        <ul>
-          <li>Android Studio con Java.</li>
-          <li>Consumo de APIs REST, manejo de sesiones e integración con Firebase.</li>
-          <li>Construcción de módulos móviles para ventas, caja, reportes y operación interna.</li>
-        </ul>
-      </div>
-
-      <div class="skills-group">
-        <h3>Gestión y Análisis</h3>
-        <ul>
-          <li>Levantamiento y documentación de requerimientos funcionales y no funcionales.</li>
-          <li>Definición de casos de uso, reglas de negocio y flujos de proceso.</li>
-          <li>Seguimiento de acuerdos, minutas, riesgos y pendientes.</li>
-          <li>Comunicación con perfiles técnicos, operativos y de negocio.</li>
-        </ul>
-      </div>
-
-      <div class="skills-group">
-        <h3>Herramientas</h3>
-        <ul>
-          <li>Git y GitHub para control de versiones, ramas, commits y seguimiento de cambios.</li>
-          <li>Terminal / CMD / PowerShell para ejecutar scripts, automatizar tareas, aplicar correcciones y validar proyectos.</li>
-          <li>VS Code y Android Studio como entornos principales de desarrollo.</li>
-          <li>Postman para pruebas de APIs REST.</li>
-          <li>Ollama, ChatGPT, Copilot y asistentes de IA para análisis técnico, documentación, depuración, automatización de pruebas, generación de ideas y desarrollo asistido.</li>
-          <li>Google Workspace y Microsoft Office para documentación, minutas, reportes y gestión de información.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="experiencia" tabindex="-1">
-      <h2>Experiencia Laboral</h2>
-
-      <div class="experiencia">
-        <h3>Project Management Intern – Implementación de OMS</h3>
-        <p><strong>Farmacias del Ahorro – Proyecto de Order Management System</strong></p>
-        <p><em>08/2025 – 12/2025 · Contrato por proyecto</em></p>
-        <ul>
-          <li>Participación desde la fase de Discovery para comprender el modelo actual de operación y el modelo objetivo con integración de dropship y marketplace.</li>
-          <li>Apoyo en sesiones con equipos internos y externos, incluyendo negocio, TI, proveedores e implementadores.</li>
-          <li>Levantamiento y documentación de requerimientos funcionales y no funcionales, casos de uso, reglas de negocio y flujos de proceso.</li>
-          <li>Elaboración de minutas, matrices de riesgo, listas de cambios, acuerdos y pendientes.</li>
-          <li>Seguimiento de decisiones clave y trazabilidad de requerimientos durante el proyecto.</li>
-          <li>Uso de herramientas de IA para automatizar transcripciones y resúmenes de reuniones, reduciendo tiempos de documentación y mejorando la gestión del conocimiento.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="educacion" tabindex="-1">
-      <h2>Educación</h2>
-      <ul>
-        <li>
-          <strong>Ingeniería en Desarrollo y Gestión de Software</strong> (2024 - 2026)<br>
-          Universidad Tecnológica Santa Catarina · Carrera finalizada.
-        </li>
-        <li>
-          <strong>Técnico Superior Universitario en Tecnologías de la Información – Área Desarrollo de Software Multiplataforma</strong> (2022 - 2024)<br>
-          Universidad Tecnológica Santa Catarina.
-        </li>
-      </ul>
-    </section>
-
-    <section id="idiomas">
-      <h2>Idiomas</h2>
-      <ul>
-        <li>Español: Nativo</li>
-        <li>Inglés: Intermedio, con lectura técnica y comprensión de documentación.</li>
-      </ul>
-    </section>
-
-    <section id="contacto" tabindex="-1">
-      <h2>Contacto</h2>
-      <p><strong>Email:</strong> <a href="mailto:palacios.eduardo.2004@gmail.com">palacios.eduardo.2004@gmail.com</a></p>
-      <p><strong>Ubicación:</strong> Santa Catarina, N.L., México</p>
-      <p><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/eduardo-palacios04" target="_blank" rel="noopener noreferrer">linkedin.com/in/eduardo-palacios04</a></p>
-      <p><strong>GitHub:</strong> <a href="https://github.com/palacios-2004" target="_blank" rel="noopener noreferrer">github.com/palacios-2004</a></p>
-    </section>
-  </main>
-
-  <footer>
-    <p>© 2026 Eduardo Palacios - Portafolio</p>
-  </footer>
-
-  <script src="script.js"></script>
+</main>
+</div>
+<script defer src="js/motion.js"></script>
+<script defer src="js/showcase.js"></script>
+<script defer src="js/gallery.js"></script>
 </body>
 </html>
