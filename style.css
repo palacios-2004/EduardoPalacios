@@ -1,4 +1,4 @@
-/* V4 · Premium Engineering Editorial: pearl ground, deep navy counterpoint, glass layers in 3D depth.
+/* Cinematic Tech Editorial (V4): pearl-white ground, deep navy counterpoint, glass layers in 3D depth.
    Self-hosted variable fonts (OFL, latin subset, ~75 KB total) give the same identity on every OS;
    unicode-range keeps symbols outside the subset on the system fallback. */
 @font-face { font-family: "Geist"; src: url("assets/fonts/geist-latin-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -1269,23 +1269,23 @@ em.acc, .acc { font-family: var(--f-accent); font-style: italic; font-weight: 40
   .enfoque { contain-intrinsic-size: auto 1210px; }
   #metodo { contain-intrinsic-size: auto 2470px; }
   #casos { contain-intrinsic-size: auto 4830px; }
-  #capacidades { contain-intrinsic-size: auto 3500px; }
-  #trayectoria { contain-intrinsic-size: auto 850px; }
+  #capacidades { contain-intrinsic-size: auto 3750px; }
+  #trayectoria { contain-intrinsic-size: auto 1350px; } /* V4: measured content heights (timeline cards) */
   #contacto { contain-intrinsic-size: auto 1380px; }
   @media (min-width: 560px) {
     .enfoque { contain-intrinsic-size: auto 940px; }
     #metodo { contain-intrinsic-size: auto 1900px; }
     #casos { contain-intrinsic-size: auto 4300px; }
-    #capacidades { contain-intrinsic-size: auto 3150px; }
-    #trayectoria { contain-intrinsic-size: auto 600px; }
+    #capacidades { contain-intrinsic-size: auto 3200px; }
+    #trayectoria { contain-intrinsic-size: auto 900px; }
     #contacto { contain-intrinsic-size: auto 1110px; }
   }
   @media (min-width: 1000px) {
     .enfoque { contain-intrinsic-size: auto 720px; }
     #metodo { contain-intrinsic-size: auto 1780px; }
     #casos { contain-intrinsic-size: auto 3340px; }
-    #capacidades { contain-intrinsic-size: auto 2600px; }
-    #trayectoria { contain-intrinsic-size: auto 690px; }
+    #capacidades { contain-intrinsic-size: auto 2250px; }
+    #trayectoria { contain-intrinsic-size: auto 600px; }
     #contacto { contain-intrinsic-size: auto 1070px; }
   }
 }
