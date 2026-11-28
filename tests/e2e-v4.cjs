@@ -67,6 +67,26 @@ async function run(browserName) {
     check(`${tag} footer navigation + 24px targets + no overflow`, sem.footerNav && sem.small === 0 && sem.overflowX === 0, sem);
     check(`${tag} evidence counts match galleries`, JSON.stringify(sem.counts) === JSON.stringify(['12 capturas', '13 capturas']), sem.counts);
 
+    // Legacy PNG captures: still served at their old URLs, never requested by the page itself.
+    if (w >= 1000) {
+      const pngReq = [];
+      p.on('request', r => { if (/\/assets\/projects\/[^/]+\.png$/.test(r.url())) pngReq.push(r.url()); });
+      await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight * .8) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } });
+      for (const m of ['modal-pos', 'modal-aqer']) {
+        await p.evaluate(id => { const d = document.getElementById(id); d.showModal(); d.querySelectorAll('details').forEach(x => x.open = true); d.querySelectorAll('img').forEach(i => { i.loading = 'eager'; }); }, m);
+        await p.waitForTimeout(900); await p.evaluate(id => document.getElementById(id).close(), m);
+      }
+      await p.evaluate(() => scrollTo(0, 0));
+      const pageRequestedPng = pngReq.length; // counted before the checks below fetch the legacy URLs themselves
+      const legacy = await p.evaluate(async () => {
+        const names = [...document.querySelectorAll('.evidence-slide')].map(b => b.dataset.src.replace(/\.webp$/, '.png'));
+        const res = await Promise.all([...new Set(names)].map(async u => { const r = await fetch(u, { cache: 'no-store' }); const b = await r.arrayBuffer(); const sig = new Uint8Array(b.slice(0, 4)); return { u, ok: r.ok && sig[1] === 0x50 && sig[2] === 0x4E && sig[3] === 0x47 }; }));
+        return { total: res.length, ok: res.filter(r => r.ok).length, bad: res.filter(r => !r.ok).map(r => r.u) };
+      });
+      check(`${tag} page never requests legacy PNGs`, pageRequestedPng === 0, { pngRequests: pageRequestedPng });
+      check(`${tag} 25 legacy PNG URLs still served as PNG`, legacy.total === 25 && legacy.ok === 25, legacy);
+    }
+
     // Lightbox loads the full WebP
     if (w >= 1000) {
       await p.click('[data-modal-target="modal-aqer"]'); await p.waitForTimeout(300);

@@ -97,7 +97,17 @@ assert all(r in ids for r in refs), f'Dangling JSON-LD references: {set(refs) - 
 assert 'worksFor' not in person and 'employee' not in nodes['Organization'], 'founder relation must not be presented as employment'
 # V4: evidence is served as WebP, fonts are self-hosted and preloaded
 assert not [p for p in doc.paths if p.startswith('assets/projects/') and not p.endswith('.webp')], 'project evidence should be WebP'
-assert not list((ROOT / 'assets/projects').glob('*.png')), 'PNG originals should not be published'
+# Legacy PNG captures stay published at their old URLs (compatibility only): one per full-size WebP,
+# never referenced by the page, stylesheets or scripts, so they are never loaded by V4.
+legacy = sorted(p.stem for p in (ROOT / 'assets/projects').glob('*.png'))
+full_webp = sorted(p.stem for p in (ROOT / 'assets/projects').glob('*.webp') if not p.stem.endswith('-760'))
+assert len(legacy) == 25 and legacy == full_webp, f'legacy PNGs must mirror the 25 WebP captures: {legacy}'
+site_code = [ROOT / 'index.html', ROOT / 'style.css', *(ROOT / 'css').glob('*.css'), *(ROOT / 'js').glob('*.js')]
+png_refs = [f.name for f in site_code if __import__('re').search(r'projects/[\w-]+\.png', f.read_text(encoding='utf-8'))]
+assert not png_refs, f'legacy PNGs must not be referenced: {png_refs}'
+# Terminology: OMS is spelled out once, at its first (and only) mention.
+page_text = (ROOT / 'index.html').read_text(encoding='utf-8')
+assert page_text.count('Order Management System (OMS)') == 1 and page_text.count('OMS') == 1, 'OMS must be explained once'
 for font in ('geist-latin-var', 'geist-mono-latin-var', 'instrument-serif-latin-italic'):
     assert (ROOT / f'assets/fonts/{font}.woff2').is_file(), font
 assert (ROOT / 'assets/fonts/OFL.txt').is_file(), 'font license must ship with the fonts'
