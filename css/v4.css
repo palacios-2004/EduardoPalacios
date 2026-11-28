@@ -19,9 +19,16 @@ h1, h2, h3 { font-feature-settings: "ss01", "cv11"; }
 /* ---------- Active section in the main navigation ---------- */
 .nav a[aria-current] { color: var(--ink); background: #fff; box-shadow: 0 6px 16px -10px rgba(6, 19, 42, .45), inset 0 0 0 1px rgba(36, 86, 200, .14); }
 .nav a[aria-current]::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--blue); }
+.nav a, .brand b { white-space: nowrap; }
 @media (min-width: 921px) and (max-width: 1100px) {
   .nav a { padding: 8px 11px; font-size: 14px; }
   .brand small { display: none; }
+}
+@media (min-width: 921px) and (max-width: 1010px) {
+  .site-header .wrap { gap: 12px; }
+  .nav { gap: 2px; }
+  .nav a { padding: 8px 9px; font-size: 13.5px; }
+  .header-cta { padding: 0 16px; }
 }
 @media (max-width: 920px) { .nav.open a[aria-current] { background: var(--ice); box-shadow: none; } .nav.open a[aria-current]::after { left: auto; right: 18px; bottom: 50%; margin: 0 0 -2px; } }
 

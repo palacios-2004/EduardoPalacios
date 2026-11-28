@@ -29,4 +29,16 @@
   addEventListener('resize', schedule, { passive: true });
   addEventListener('hashchange', schedule);
   update();
+
+  // Deep links (/#capacidades): the browser jumps before web fonts and lazy media settle, so the
+  // target drifts. Re-anchor once fonts and the load event are done, unless the visitor already moved.
+  const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target) {
+    let touched = false;
+    const mark = () => { touched = true; };
+    for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(ev, mark, { once: true, passive: true });
+    const settle = () => { if (!touched && Math.abs(target.getBoundingClientRect().top) > 2) target.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+    const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise((r) => addEventListener('load', r, { once: true }));
+    Promise.all([document.fonts ? document.fonts.ready : null, loaded]).then(() => requestAnimationFrame(settle));
+  }
 })();

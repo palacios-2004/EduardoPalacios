@@ -81,6 +81,21 @@ async function run(browserName) {
     log(`${tag} transfer KB`, JSON.stringify({ font: Math.round(bytes.font / 1024), image: Math.round(bytes.image / 1024) }));
     await ctx.close();
   }
+  // Header: five nav links stay on one line at every desktop width the full nav is shown.
+  for (const w of [921, 960, 1024, 1180]) {
+    const ctx = await b.newContext({ viewport: { width: w, height: 700 } }); const p = await ctx.newPage();
+    await p.goto(BASE, { waitUntil: 'load' }); await p.waitForTimeout(400);
+    const r = await p.evaluate(() => { const R = s => document.querySelector(s).getBoundingClientRect();
+      return { linkH: Math.max(...[...document.querySelectorAll('#nav a')].map(a => Math.round(a.getBoundingClientRect().height))),
+        gapBrand: Math.round(R('#nav').left - R('.brand').right), gapActions: Math.round(R('.header-actions').left - R('#nav').right) }; });
+    check(`[${browserName} ${w}px] header fits on one line`, r.linkH < 42 && r.gapBrand >= 8 && r.gapActions >= 8, r);
+    await ctx.close();
+  }
+  // Deep link lands on its section once fonts settle
+  { const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); const p = await ctx.newPage();
+    await p.goto(BASE + '#capacidades', { waitUntil: 'load' }); await p.waitForTimeout(1500);
+    const top = await p.evaluate(() => Math.round(document.getElementById('capacidades').getBoundingClientRect().top));
+    check(`[${browserName} 1440px] deep link #capacidades lands at top`, Math.abs(top) <= 4, { top }); await ctx.close(); }
   await b.close();
 }
 

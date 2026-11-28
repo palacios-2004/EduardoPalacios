@@ -1,6 +1,6 @@
 // Before/after lab comparison: Chromium, 390x844 mobile emulation, DPR 3, CPU 4x, no network throttle.
 const pw = require(process.argv[2]);
-const TARGETS = [['before 78a13a9', 'http://127.0.0.1:8766/EduardoPalacios/'], ['after (working tree)', 'http://127.0.0.1:8765/EduardoPalacios/']];
+const TARGETS = [['before (port 8766)', 'http://127.0.0.1:8766/EduardoPalacios/'], ['after (working tree)', 'http://127.0.0.1:8765/EduardoPalacios/']];
 const RUNS = 7;
 const med = a => a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)];
 (async () => {
