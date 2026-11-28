@@ -30,15 +30,56 @@
   addEventListener('hashchange', schedule);
   update();
 
-  // Deep links (/#capacidades): the browser jumps before web fonts and lazy media settle, so the
-  // target drifts. Re-anchor once fonts and the load event are done, unless the visitor already moved.
-  const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if (target) {
-    let touched = false;
-    const mark = () => { touched = true; };
-    for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(ev, mark, { once: true, passive: true });
-    const settle = () => { if (!touched && Math.abs(target.getBoundingClientRect().top) > 2) target.scrollIntoView({ behavior: 'instant', block: 'start' }); };
-    const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise((r) => addEventListener('load', r, { once: true }));
-    Promise.all([document.fonts ? document.fonts.ready : null, loaded]).then(() => requestAnimationFrame(settle));
+  /* ---------- Deep links (/#capacidades) ----------
+     The browser jumps to the fragment and keeps it anchored while the page loads, but web fonts can
+     still move it once they swap in. After fonts and the load event settle, the target is re-anchored
+     once, unless the visitor already took over (wheel, touch, keyboard, pointer or a scrollbar drag).
+     No script scrolling happens before that point: any script scroll would cancel the browser's own
+     fragment anchoring. Reloads and back/forward navigations are left alone so the browser can restore
+     the visitor's position. */
+  function navigationType() {
+    try {
+      const entry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      if (entry && entry.type) return entry.type;
+      const legacy = performance.navigation && performance.navigation.type; // Safari < 15
+      return legacy === 1 ? 'reload' : legacy === 2 ? 'back_forward' : 'navigate';
+    } catch (e) { return 'navigate'; }
   }
+  const doc = document.documentElement;
+  const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise((r) => addEventListener('load', r, { once: true }));
+  const fonts = document.fonts && document.fonts.ready ? document.fonts.ready.catch(() => {}) : Promise.resolve();
+  const settled = Promise.all([fonts, loaded]).then(() => new Promise((r) => requestAnimationFrame(r)));
+  // The <head> script makes the initial fragment jump instant (CSS smooth scrolling would animate it from
+  // the top and land on a stale position). In-page links get their smooth scrolling back once settled.
+  const restoreSmooth = () => doc.style.removeProperty('scroll-behavior');
+
+  const target = window.EPHash ? window.EPHash.target() : null;
+  if (!target || ['reload', 'back_forward'].includes(navigationType())) { settled.then(restoreSmooth); return; }
+
+  const INPUTS = ['wheel', 'touchstart', 'keydown', 'pointerdown', 'mousedown'];
+  let visitorScrolled = false;
+  const offset = () => target.getBoundingClientRect().top - (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
+  function stopWatching() {
+    for (const ev of INPUTS) removeEventListener(ev, onInput, true);
+    removeEventListener('scroll', onScroll);
+  }
+  function onInput() { visitorScrolled = true; stopWatching(); }
+  // While loading, the browser keeps the fragment at the top; a scroll that leaves it well away from
+  // there was made by the visitor (this covers scrollbar drags, which fire no pointer event in some engines).
+  function onScroll() { if (Math.abs(offset()) > Math.max(64, innerHeight * 0.15)) onInput(); }
+  for (const ev of INPUTS) addEventListener(ev, onInput, { capture: true, passive: true });
+  addEventListener('scroll', onScroll, { passive: true });
+
+  // Instant, engine-neutral jump: no scrollIntoView/scrollTo option dictionaries ('instant' is unknown to
+  // older WebKit); smooth scrolling is still off at this point (see restoreSmooth).
+  function reanchor() {
+    const delta = offset();
+    if (!visitorScrolled && Math.abs(delta) > 2) window.scrollTo(window.scrollX, Math.round(window.scrollY + delta));
+  }
+  settled.then(() => {
+    stopWatching();
+    reanchor();
+    // One late reflow (reveals, decoded images), then smooth in-page scrolling comes back.
+    requestAnimationFrame(() => requestAnimationFrame(() => { reanchor(); restoreSmooth(); }));
+  });
 })();

@@ -10,6 +10,7 @@ node tests/e2e-regression.cjs <playwright> <out> [chromium|firefox|webkit]   # 6
 node tests/e2e-v3.cjs <playwright> <out> [browsers]  # CRM mobile, tour pause, menu, motion control, portraits
 node tests/e2e-anchors-seo.cjs <playwright> [browsers]  # anchors with content-visibility, CLS, CV, SEO
 node tests/e2e-v4.cjs <playwright> [browsers]       # V4: fonts, LCP/CLS, image weight, progress, active nav, footer
+node tests/e2e-nav-restore.cjs <playwright> [browsers]  # hash load, reload/back-forward restore, manual scroll, bad hashes, keyboard, gallery, hover
 node tests/a11y-audit.cjs <playwright>           # accessibility tree + DOM rules (axe-core not bundled)
 node tests/perf-compare.cjs <playwright>         # needs a baseline build served on port 8766
 ```
