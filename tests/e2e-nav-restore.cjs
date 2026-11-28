@@ -110,13 +110,18 @@ async function run(name) {
   }
 
   // 9. Footer brand subtitle stays visible at intermediate widths; header nav keeps one line.
-  for (const w of [921, 1024, 1100, 1280]) {
+  for (const w of [360, 768, 921, 999, 1000, 1024, 1100, 1280, 1920]) {
     const c = await ctx({ viewport: { width: w, height: 800 } }); const p = await c.newPage();
     await p.goto(BASE, { waitUntil: 'load' }); await p.waitForTimeout(300);
     const r = await p.evaluate(() => ({ footSub: getComputedStyle(document.querySelector('.foot-brand .brand small')).display !== 'none',
       navLines: Math.max(...[...document.querySelectorAll('#nav a')].map(a => a.getClientRects().length)),
-      overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
-    check(`${T} ${w}px footer subtitle visible, nav single line`, r.footSub && r.navLines === 1 && r.overflowX === 0, r);
+      overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      // Timeline cards form one row or one column, never a wrapped grid (wrapped nodes overlap cards).
+      timeline: (() => { const r = [...document.querySelectorAll('.journey > li')].map(e => e.getBoundingClientRect());
+        return r.every(x => Math.abs(x.top - r[0].top) < 1) ? 'row' : r.every(x => Math.abs(x.left - r[0].left) < 1) ? 'column' : 'wrapped'; })(),
+      nav: getComputedStyle(document.getElementById('nav')).display !== 'none' }));
+    const navOk = !r.nav || r.navLines === 1;
+    check(`${T} ${w}px footer subtitle visible, nav single line, timeline not wrapped`, r.footSub && navOk && r.overflowX === 0 && r.timeline === (w >= 1000 ? 'row' : 'column'), r);
     await c.close();
   }
   await b.close();

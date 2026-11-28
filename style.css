@@ -1136,7 +1136,7 @@ em.acc, .acc { font-family: var(--f-accent); font-style: italic; font-weight: 40
   .hero { min-height: auto; }
   .hero-visual { max-width: 640px; margin-inline: auto; width: 100%; }
 }
-@media (max-width: 480px) { .brand small { display: none; } }
+@media (max-width: 480px) { .site-header .brand small { display: none; } }
 @media (max-width: 999px) {
   .hero { padding-top: calc(104px + env(safe-area-inset-top, 0px)); }
   .hero-grid { row-gap: 64px; padding-bottom: 88px; }
@@ -1277,7 +1277,7 @@ em.acc, .acc { font-family: var(--f-accent); font-style: italic; font-weight: 40
     #metodo { contain-intrinsic-size: auto 1900px; }
     #casos { contain-intrinsic-size: auto 4300px; }
     #capacidades { contain-intrinsic-size: auto 3200px; }
-    #trayectoria { contain-intrinsic-size: auto 900px; }
+    #trayectoria { contain-intrinsic-size: auto 1080px; }
     #contacto { contain-intrinsic-size: auto 1110px; }
   }
   @media (min-width: 1000px) {

@@ -52,8 +52,11 @@ em.acc, .acc { letter-spacing: -0.01em; }
 .journey > li:first-child .tl-kind::before { background: var(--sky); }
 .journey > li > .mono { margin-top: 6px; }
 .journey::after { pointer-events: none; }
-@media (max-width: 759px) {
-  .journey { padding: 0 0 0 26px; }
+@media (min-width: 1000px) { .journey { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Below 1000px four cards no longer fit on one row: the timeline turns vertical instead of wrapping
+   (a wrapped row would put its nodes on top of the cards above). */
+@media (max-width: 999px) {
+  .journey { grid-template-columns: minmax(0, 1fr); padding: 0 0 0 26px; }
   .journey::before { left: 6px; right: auto; top: 6px; bottom: 6px; width: 1.5px; height: auto; background: linear-gradient(180deg, var(--blue), var(--sky) 65%, rgba(158, 192, 245, .15)); }
   .journey::after { display: none; }
   .journey > li::before, .journey > li::after { top: 28px !important; left: -26px !important; }
@@ -81,4 +84,4 @@ em.acc, .acc { letter-spacing: -0.01em; }
 
 /* ---------- Rhythm: tighten the gap between Capacidades and Trayectoria ---------- */
 #capacidades { padding-bottom: clamp(64px, 8vw, 112px); }
-.foot-brand .brand small { font: 500 12.5px/1.35 var(--f-text); letter-spacing: 0; text-transform: none; }
+.foot-brand .brand small { display: block; font: 500 12.5px/1.35 var(--f-text); letter-spacing: 0; text-transform: none; }
