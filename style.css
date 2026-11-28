@@ -1,4 +1,9 @@
-
+/* V4 · Premium Engineering Editorial: pearl ground, deep navy counterpoint, glass layers in 3D depth.
+   Self-hosted variable fonts (OFL, latin subset, ~75 KB total) give the same identity on every OS;
+   unicode-range keeps symbols outside the subset on the system fallback. */
+@font-face { font-family: "Geist"; src: url("assets/fonts/geist-latin-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geist Mono"; src: url("assets/fonts/geist-mono-latin-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-latin-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 /* Cinematic Tech Editorial: pearl-white ground, deep navy as the cinematic counterpoint, glass layers in real 3D depth, ambient light that breathes. Local fonts only (Windows). */
 :root {
   color-scheme: light;
@@ -17,11 +22,11 @@
   --glass: rgba(255, 255, 255, .64);
   --glass-line: rgba(255, 255, 255, .85);
 
-  /* System stacks: Windows → Apple → Android/Linux → generic. No font files are downloaded. */
-  --f-display: "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, "SF Pro Display", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --f-text: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --f-accent: "Sitka Banner", "Sitka Display", "Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif", Georgia, serif;
-  --f-mono: "Cascadia Mono", "SF Mono", ui-monospace, Menlo, Consolas, "Roboto Mono", "DejaVu Sans Mono", monospace;
+  /* Self-hosted first, then system stacks: Windows → Apple → Android/Linux → generic. */
+  --f-display: "Geist", "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, "SF Pro Display", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-text: "Geist", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-accent: "Instrument Serif", "Sitka Banner", "Sitka Display", "Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif", Georgia, serif;
+  --f-mono: "Geist Mono", "Cascadia Mono", "SF Mono", ui-monospace, Menlo, Consolas, "Roboto Mono", "DejaVu Sans Mono", monospace;
 
   --ease-out: cubic-bezier(.16, 1, .3, 1);
   --ease-io: cubic-bezier(.65, 0, .35, 1);
@@ -400,7 +405,7 @@ em.acc, .acc { font-family: var(--f-accent); font-style: italic; font-weight: 40
 @media (max-width: 480px) { .method { grid-template-columns: 1fr; } }
 
 .journey { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0; margin-top: clamp(64px, 8vw, 104px); border-top: 1px solid var(--line); }
-.journey div { padding: 24px 24px 0 0; display: grid; gap: 6px; }
+.journey > li { padding: 24px 24px 0 0; display: grid; gap: 6px; }
 .journey .mono { color: var(--blue); font-size: 11px; }
 .journey b { font: 600 18px/1.25 var(--f-display); letter-spacing: -0.015em; }
 .journey span { color: var(--muted); font-size: 14.5px; }
@@ -590,11 +595,11 @@ em.acc, .acc { font-family: var(--f-accent); font-style: italic; font-weight: 40
 /* Trajectory: living timeline */
 .journey { position: relative; border-top: 0 !important; }
 .journey::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1.5px; background: linear-gradient(90deg, var(--blue), var(--sky) 65%, rgba(158,192,245,.15)); }
-.tl-run { position: absolute; top: -2px; left: 0; width: 16%; height: 5px; border-radius: 5px; background: linear-gradient(90deg, transparent, var(--blue-2), #fff, transparent); animation: tlrun 7s var(--ease-io) infinite; }
+.journey::after { content: "";  position: absolute; top: -2px; left: 0; width: 16%; height: 5px; border-radius: 5px; background: linear-gradient(90deg, transparent, var(--blue-2), #fff, transparent); animation: tlrun 7s var(--ease-io) infinite; }
 @keyframes tlrun { 0% { transform: translateX(-100%); opacity: 0; } 10% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateX(620%); opacity: 0; } }
-.journey > div { position: relative; padding-top: 34px !important; }
-.journey > div::before { content: ""; position: absolute; left: 0; top: -6px; width: 13px; height: 13px; border-radius: 50%; background: var(--paper); border: 2px solid var(--blue); animation: nodepulse 3.6s ease-in-out infinite; }
-.journey > div:nth-of-type(2)::before { animation-delay: 1.2s; } .journey > div:nth-of-type(3)::before { animation-delay: 2.4s; }
+.journey > li { position: relative; padding-top: 34px !important; }
+.journey > li::before { content: ""; position: absolute; left: 0; top: -6px; width: 13px; height: 13px; border-radius: 50%; background: var(--paper); border: 2px solid var(--blue); animation: nodepulse 3.6s ease-in-out infinite; }
+.journey > li:nth-of-type(2)::before { animation-delay: 1.2s; } .journey > li:nth-of-type(3)::before { animation-delay: 2.4s; }
 
 /* Contact: starfield + breathing glow */
 .final .stars { position: absolute; inset: -400px; opacity: .55; background-image: radial-gradient(1.3px 1.3px at 12% 18%, rgba(255,255,255,.9), transparent 60%), radial-gradient(1px 1px at 38% 72%, rgba(255,255,255,.7), transparent 60%), radial-gradient(1.6px 1.6px at 64% 34%, rgba(158,192,245,.9), transparent 60%), radial-gradient(1px 1px at 82% 82%, rgba(255,255,255,.6), transparent 60%), radial-gradient(1.2px 1.2px at 92% 12%, rgba(255,255,255,.8), transparent 60%), radial-gradient(1px 1px at 22% 52%, rgba(158,192,245,.7), transparent 60%); background-size: 360px 360px; animation: starpan 90s linear infinite; }
@@ -987,9 +992,9 @@ em.acc, .acc { font-family: var(--f-accent); font-style: italic; font-weight: 40
 @keyframes qglow2 { 0%, 20%, 100% { opacity: 0; } 8% { opacity: 1; } }
 .wrap[aria-hidden="true"]::after { animation: none; }
 .wrap[aria-hidden="true"]::before { content: ""; position: absolute; left: 50%; top: -4px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; border: 1.5px solid var(--blue-2); pointer-events: none; animation: ring 3.2s var(--ease-out) infinite; }
-.journey > div::before { animation: none; }
-.journey > div::after { content: ""; position: absolute; left: 0; top: -6px; width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--blue-2); pointer-events: none; animation: ring 3.6s var(--ease-out) infinite; }
-.journey > div:nth-of-type(2)::after { animation-delay: 1.2s; } .journey > div:nth-of-type(3)::after { animation-delay: 2.4s; }
+.journey > li::before { animation: none; }
+.journey > li::after { content: ""; position: absolute; left: 0; top: -6px; width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--blue-2); pointer-events: none; animation: ring 3.6s var(--ease-out) infinite; }
+.journey > li:nth-of-type(2)::after { animation-delay: 1.2s; } .journey > li:nth-of-type(3)::after { animation-delay: 2.4s; }
 .cap .ico { position: relative; animation: none; }
 .cap .ico::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1.5px solid rgba(63,123,234,.5); opacity: 0; pointer-events: none; animation: ring2 6s var(--ease-out) infinite; }
 .cap:nth-child(2) .ico::after { animation-delay: 1.2s; } .cap:nth-child(3) .ico::after { animation-delay: 2.4s; } .cap:nth-child(4) .ico::after { animation-delay: 3.6s; } .cap:nth-child(5) .ico::after { animation-delay: 4.8s; }

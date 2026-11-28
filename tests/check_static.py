@@ -73,7 +73,24 @@ for key in ('og:image', 'twitter:image'):
     local = ROOT / doc.meta[key][len(canonical):]
     assert local.is_file(), f'{key} file missing: {local}'
 assert doc.meta.get('twitter:card') == 'summary_large_image' and doc.meta.get('og:locale') == 'es_MX'
-person = json.loads(doc.ld)
-assert person['@type'] == 'Person' and person['url'] == canonical
+ld = json.loads(doc.ld)
+nodes = {node['@type']: node for node in ld['@graph']}
+assert {'ProfilePage', 'WebSite', 'Person', 'Organization'} <= set(nodes), set(nodes)
+person = nodes['Person']
+assert person['url'] == canonical and nodes['ProfilePage']['mainEntity']['@id'] == person['@id']
+assert nodes['Organization']['founder']['@id'] == person['@id']
+ids = {node['@id'] for node in ld['@graph']}
+refs = [v['@id'] for node in ld['@graph'] for v in node.values() if isinstance(v, dict) and '@id' in v]
+assert all(r in ids for r in refs), f'Dangling JSON-LD references: {set(refs) - ids}'
+# V4: evidence is served as WebP, fonts are self-hosted and preloaded
+assert not [p for p in doc.paths if p.startswith('assets/projects/') and not p.endswith('.webp')], 'project evidence should be WebP'
+assert not list((ROOT / 'assets/projects').glob('*.png')), 'PNG originals should not be published'
+for font in ('geist-latin-var', 'geist-mono-latin-var', 'instrument-serif-latin-italic'):
+    assert (ROOT / f'assets/fonts/{font}.woff2').is_file(), font
+assert (ROOT / 'assets/fonts/OFL.txt').is_file(), 'font license must ship with the fonts'
+css = (ROOT / 'style.css').read_text(encoding='utf-8')
+for url in __import__('re').findall(r'url\("?([^")]+)"?\)', css):
+    if not url.startswith('data:'):
+        assert (ROOT / url).is_file(), f'CSS url missing: {url}'
 assert not (ROOT / 'script.js').exists(), 'obsolete script.js should not be shipped'
-print('Static paths (incl. srcset), fragments, unique IDs, heading, 25 gallery slides, social metadata and JSON-LD: OK')
+print('Static paths (incl. srcset), fragments, unique IDs, heading, 25 gallery slides, social metadata, JSON-LD graph, WebP evidence and fonts: OK')
