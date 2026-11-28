@@ -51,6 +51,15 @@
      Offscreen sections skip rendering until needed (style.css). Anchor jumps need real heights, so
      skipping is switched off right before the browser scrolls to a fragment. */
   function exactAnchors() { doc.classList.add('cv-off'); }
+  /* Fragment lookup that never throws: a malformed escape (#100%, #%E0%A4%A) falls back to the raw text. */
+  window.EPHash = {
+    id: function () {
+      var raw = location.hash.slice(1);
+      if (!raw) return '';
+      try { return decodeURIComponent(raw); } catch (e) { return raw; }
+    },
+    target: function () { var id = this.id(); return id ? document.getElementById(id) : null; }
+  };
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if (a && a.getAttribute('href').length > 1) exactAnchors();
@@ -58,7 +67,7 @@
   window.addEventListener('hashchange', function () {
     if (doc.classList.contains('cv-off')) return;
     exactAnchors();
-    var t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var t = window.EPHash.target();
     if (t) requestAnimationFrame(function () { t.scrollIntoView(); });
   });
 

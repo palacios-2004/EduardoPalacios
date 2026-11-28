@@ -73,7 +73,45 @@ for key in ('og:image', 'twitter:image'):
     local = ROOT / doc.meta[key][len(canonical):]
     assert local.is_file(), f'{key} file missing: {local}'
 assert doc.meta.get('twitter:card') == 'summary_large_image' and doc.meta.get('og:locale') == 'es_MX'
-person = json.loads(doc.ld)
-assert person['@type'] == 'Person' and person['url'] == canonical
+ld = json.loads(doc.ld)
+nodes = {node['@type']: node for node in ld['@graph']}
+assert {'ProfilePage', 'WebSite', 'Person', 'Organization'} <= set(nodes), set(nodes)
+person = nodes['Person']
+assert person['url'] == canonical and nodes['ProfilePage']['mainEntity']['@id'] == person['@id']
+assert nodes['Organization']['founder']['@id'] == person['@id']
+ids = {node['@id'] for node in ld['@graph']}
+def ld_refs(value, top=True):
+    # Every {"@id": ...} object below the top-level nodes, at any depth and inside lists.
+    if isinstance(value, dict):
+        if not top and '@id' in value:
+            yield value['@id']
+        for v in value.values():
+            yield from ld_refs(v, False)
+    elif isinstance(value, list):
+        for v in value:
+            yield from ld_refs(v, False)
+refs = [r for node in ld['@graph'] for r in ld_refs(node)]
+assert refs, 'JSON-LD graph should link its nodes'
+assert all(r in ids for r in refs), f'Dangling JSON-LD references: {set(refs) - ids}'
+# Omnia is the company Eduardo founded: modelled as Organization.founder, never as employment.
+assert 'worksFor' not in person and 'employee' not in nodes['Organization'], 'founder relation must not be presented as employment'
+# V4: evidence is served as WebP, fonts are self-hosted and preloaded
+assert not [p for p in doc.paths if p.startswith('assets/projects/') and not p.endswith('.webp')], 'project evidence should be WebP'
+assert not list((ROOT / 'assets/projects').glob('*.png')), 'PNG originals should not be published'
+for font in ('geist-latin-var', 'geist-mono-latin-var', 'instrument-serif-latin-italic'):
+    assert (ROOT / f'assets/fonts/{font}.woff2').is_file(), font
+assert (ROOT / 'assets/fonts/OFL.txt').is_file(), 'font license must ship with the fonts'
+import re
+stylesheets = [p for p in doc.paths if p.endswith('.css')]
+assert {'style.css', 'css/gallery.css', 'css/v4.css'} <= set(stylesheets), stylesheets
+for sheet in stylesheets:
+    css_path = ROOT / sheet
+    # Quoted urls are consumed whole, so url(...) text inside an inline SVG data URI is never read as a path.
+    found = re.finditer(r'url\(\s*(?:"([^"]*)"|\'([^\']*)\'|([^)\'"]*))\s*\)', css_path.read_text(encoding='utf-8'))
+    for url in (next(g for g in m.groups() if g is not None).strip() for m in found):
+        if url.startswith(('data:', '#', 'http:', 'https:')):
+            continue
+        # CSS urls resolve against the stylesheet's own folder.
+        assert (css_path.parent / url.split('?')[0].split('#')[0]).resolve().is_file(), f'{sheet}: url missing: {url}'
 assert not (ROOT / 'script.js').exists(), 'obsolete script.js should not be shipped'
-print('Static paths (incl. srcset), fragments, unique IDs, heading, 25 gallery slides, social metadata and JSON-LD: OK')
+print('Static paths (incl. srcset), fragments, unique IDs, heading, 25 gallery slides, social metadata, JSON-LD graph, WebP evidence and fonts: OK')
