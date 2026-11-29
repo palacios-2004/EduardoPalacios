@@ -126,10 +126,11 @@ async function interactionChecks(b, name) {
   // showcase
   await p.evaluate(() => { const e = document.getElementById('app'); scrollTo(0, e.getBoundingClientRect().top + scrollY - 90); });
   await p.waitForTimeout(600);
-  const st = () => p.evaluate(() => ({ sel: document.querySelector('#appTabs [aria-selected="true"]').id, auto: document.getElementById('app').getAttribute('data-autoplay') }));
+  const st = () => p.evaluate(() => ({ sel: document.querySelector('#appTabs [aria-selected="true"]').id, auto: document.getElementById('app').getAttribute('data-autoplay'), state: document.getElementById('app').getAttribute('data-autoplay-state') }));
   const s0 = await st(); await p.waitForTimeout(11800); const s1 = await st();
   // focus into app with Tab only (no click): does autoplay keep changing under focus?
-  await p.focus('#appTabs [aria-selected="true"]'); const sf0 = await st(); await p.waitForTimeout(11800); const sf1 = await st();
+  // real keyboard focus (Tab from the tour control): only keyboard focus holds the tour since V4.1
+  await p.focus('#appAuto'); await p.keyboard.press('Tab'); const sf0 = await st(); await p.waitForTimeout(11800); const sf1 = await st();
   // click a tab -> takeover
   await p.locator('#tab-rep').scrollIntoViewIfNeeded(); const blocker = await p.evaluate(() => { const r = document.getElementById('tab-rep').getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return e && !document.getElementById('tab-rep').contains(e) ? (e.id || e.className).toString().slice(0, 40) : 'none'; }); log(`[${name}] element over #tab-rep: ${blocker}`); await p.click('#tab-rep', { timeout: 5000 }); await p.waitForTimeout(300); const sc = await st(); await p.waitForTimeout(12000); const sc2 = await st();
   // keyboard roving

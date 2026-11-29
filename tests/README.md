@@ -11,6 +11,8 @@ node tests/e2e-v3.cjs <playwright> <out> [browsers]  # CRM mobile, tour pause, m
 node tests/e2e-anchors-seo.cjs <playwright> [browsers]  # anchors with content-visibility, CLS, CV, SEO
 node tests/e2e-v4.cjs <playwright> [browsers]       # V4: fonts, LCP/CLS, image weight, progress, active nav, footer
 node tests/e2e-nav-restore.cjs <playwright> [browsers]  # hash load, reload/back-forward restore, manual scroll, bad hashes, keyboard, gallery, hover
+node tests/e2e-showcase-autoplay.cjs <playwright> [browsers]  # tour: touch/wheel scroll, visibility, manual choice, resume, pause, focus, hidden, reduced, timers
+node tests/e2e-mobile-hero.cjs <playwright> [browsers]  # hero 360–430px: lede + CTA in first screen, compact card, targets
 node tests/a11y-audit.cjs <playwright>           # accessibility tree + DOM rules (axe-core not bundled)
 node tests/perf-compare.cjs <playwright>         # needs a baseline build served on port 8766
 ```
