@@ -73,7 +73,7 @@ html[data-header-tone="dark"] .site-header .header-cta { background: #fff; color
 
 .hero[data-tone="dark"] .pill { background: rgba(255, 255, 255, .06); border-color: rgba(158, 192, 245, .2); color: #D6E3F8; box-shadow: none; }
 .hero[data-tone="dark"] .eyebrow { color: var(--sky); }
-.hero[data-tone="dark"] h1 { color: #fff; text-shadow: 0 2px 40px rgba(3, 10, 23, .6); }
+.hero[data-tone="dark"] h1 { color: #fff; }
 .hero[data-tone="dark"] h1 em { background: linear-gradient(100deg, #DCE8FC 0%, var(--sky) 40%, var(--azure) 75%, var(--sky) 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero[data-tone="dark"] .lede { color: #B7C8E6; }
 .hero[data-tone="dark"] .btn-primary { background: #fff; color: var(--night); box-shadow: 0 22px 50px -18px rgba(76, 134, 240, .75), inset 0 0 0 1px rgba(255, 255, 255, .6); }
@@ -327,3 +327,10 @@ html[data-header-tone="dark"] .site-header .header-cta { background: #fff; color
 @media (max-width: 699px) {
   #casos .case-visual .zoom-hint { display: block; margin: 10px 2px 0; position: relative; font: 500 10.5px/1.4 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--sky); text-align: center; }
 }
+
+/* problem notes: one flowing composition at every width (no overlap on narrow desktops) */
+.art-problem { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 12px 14px; min-height: 0; padding: 6px 2px 4px; }
+.art-problem .note { position: relative; left: auto !important; top: auto !important; }
+.art-problem .n2 { margin-top: 10px; } .art-problem .n3 { margin-left: 18px; }
+/* the night stretch closes like a portal before the paper gallery */
+.v5-method[data-tone="dark"] { border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px); }
