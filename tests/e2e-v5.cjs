@@ -92,6 +92,36 @@ async function run(name) {
     await c.close();
   }
 
+  // ---------- Keyboard focus: every stop visible, not under the header, ring >= 3:1 on its ground ----------
+  for (const [w, h] of [[1440, 900], [390, 844]]) {
+    const c = await b.newContext({ viewport: { width: w, height: h } }); const p = await c.newPage();
+    await p.goto(BASE, { waitUntil: 'load' }); await p.addStyleTag({ content: 'html{scroll-behavior:auto!important}' }); await wait(800);
+    const stops = [], seen = new Set();
+    for (let i = 0; i < 160; i++) {
+      await p.keyboard.press('Tab'); await wait(100);
+      const r = await p.evaluate(() => {
+        const e = document.activeElement; if (!e || e === document.body) return null;
+        const cs = getComputedStyle(e), q = e.getBoundingClientRect(), hb = document.getElementById('header').getBoundingClientRect().bottom;
+        const zone = e.closest('#header') ? (document.documentElement.dataset.headerTone || 'light') : (e.closest('.case.dark, .biz, .final, .ph-mobile, .app') ? 'dark' : (e.closest('[data-tone]')?.dataset.tone || 'light'));
+        return { k: [...document.querySelectorAll('*')].indexOf(e), name: (e.id || e.className || e.tagName).toString().slice(0, 24), os: cs.outlineStyle, ow: parseFloat(cs.outlineWidth), oc: cs.outlineColor, zone,
+          covered: !e.closest('#header') && !e.classList.contains('skip') && q.top < hb - 2 && q.bottom > 0, offscreen: q.bottom < 0 || q.top > innerHeight };
+      });
+      if (!r) continue; if (seen.has(r.k)) break; seen.add(r.k); stops.push(r);
+    }
+    const lumc = s2 => lum(s2), ground = { dark: 'rgb(3,10,23)', light: 'rgb(246,248,251)' };
+    const ratio = (a, c2) => { const x = lumc(a), y = lumc(c2); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+    const bad = stops.filter(r => r.os === 'none' || r.ow < 2 || ratio(r.oc, ground[r.zone]) < 3 || r.covered || r.offscreen).map(r => ({ ...r, ratio: +ratio(r.oc, ground[r.zone]).toFixed(2) }));
+    check(`${T} ${w}px keyboard focus: ${stops.length} stops visible, uncovered, ring >= 3:1`, stops.length > 40 && bad.length === 0, bad.slice(0, 6));
+    await c.close();
+  }
+  // ---------- No paper gaps between adjacent night zones ----------
+  { const c = await b.newContext({ viewport: { width: 1440, height: 900 } }); const p = await c.newPage();
+    await p.goto(BASE, { waitUntil: 'load' }); await wait(500);
+    const gaps = await p.evaluate(() => { const g = (a, z) => Math.round(document.querySelector(z).getBoundingClientRect().top - document.querySelector(a).getBoundingClientRect().bottom);
+      return { heroEnfoque: g('#inicio', '.enfoque'), enfoqueMetodo: g('.enfoque', '#metodo'), contactoFooter: g('#contacto', '.site-footer') }; });
+    check(`${T} night zones are contiguous (no paper strip between them)`, Object.values(gaps).every(v => v === 0), gaps);
+    await c.close(); }
+
   // ---------- Global motion control lives in the navigation ----------
   { const c = await b.newContext({ viewport: { width: 1440, height: 900 } }); const p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(BASE, { waitUntil: 'load' }); await wait(800);
