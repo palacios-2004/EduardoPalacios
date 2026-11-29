@@ -478,7 +478,6 @@
     }
     if (opts.focus) tabs[m].focus({ preventScroll: true });
   }
-  tabList.addEventListener('pointerdown', function () { takeover(); });
   tabList.addEventListener('click', function (e) { var t = e.target.closest('[role="tab"]'); if (t) activate(t.dataset.mod); });
   tabList.addEventListener('keydown', function (e) {
     var ft = e.target.closest('[role="tab"]');
@@ -492,7 +491,7 @@
 
   /* ----- Autoplay: CRM → POS → Reports → Admin → CRM ----- */
   var autoBtn = $('appAuto'), prog = $('appProg');
-  var auto = motionOK(), userTook = false, appVisible = false, vt = 0, stepI = 0;
+  var auto = motionOK(), appVisible = false, vt = 0, stepI = 0;
   var DWELL = { crm: 10000, pos: 11500, rep: 10000, adm: 11500 };
   var SCRIPTS = {
     crm: [[900, function () { spotLead('L4'); }], [2000, function () { advance('L4', true); }], [4100, function () { spotLead('L2'); }], [5000, function () { advance('L2', true); }], [7000, function () { spotLead('L3'); }], [7900, function () { advance('L3', true); }]],
@@ -501,7 +500,24 @@
     adm: [[1000, function () { setFilter('p'); }], [2400, function () { var p = S.movs.filter(function (m) { return m.st === 'p'; }); S.autoTarget = p.length ? p[p.length - 1].id : null; if (S.autoTarget) setStatus(S.autoTarget, 'r', 'inició revisión de'); }], [3900, function () { setFilter('r'); }], [5300, function () { if (S.autoTarget) setStatus(S.autoTarget, 'a', 'aprobó'); }], [6800, function () { if (movById('MOV-1043') && movById('MOV-1043').st === 'r') setStatus('MOV-1043', 'a', 'aprobó'); }], [8300, function () { setFilter('all'); }]]
   };
   function setProgress(p) { prog.style.transform = 'scaleX(' + Math.max(0, Math.min(1, p)).toFixed(3) + ')'; }
+  /* Tour state. The tour is ON unless the visitor paused it with its own control (sticky) or interacted
+     with the simulator (released once the section leaves the viewport, so the next visit tours again).
+     It only *runs* while ON, visible, the tab is visible, motion is allowed and keyboard focus is not inside.
+     Scrolling the page never counts as interaction: only clicks/taps that activate a control (a click is not
+     fired after a scroll gesture) and keyboard activation do. Hovering does not pause it. */
+  var pausedByUser = false, interacted = false, focusInside = false;
+  function tourOn() { return motionOK() && !pausedByUser && !interacted; }
+  function tourState() {
+    if (!motionOK()) return 'reduced';
+    if (pausedByUser) return 'paused-user';
+    if (interacted) return 'paused-interaction';
+    if (!appVisible) return 'paused-offscreen';
+    if (document.hidden) return 'paused-hidden';
+    if (focusInside) return 'paused-focus';
+    return 'running';
+  }
   function updateAutoBtn() {
+    auto = tourOn();
     autoBtn.setAttribute('aria-pressed', String(auto));
     autoBtn.disabled = !motionOK();
     autoBtn.querySelector('.ap-txt').textContent = !motionOK() ? 'Recorrido desactivado' : auto ? 'Recorrido automático' : 'Reanudar recorrido';
@@ -511,14 +527,26 @@
     syncAutoTimer();
   }
   function goAuto(m) { activate(m); vt = 0; stepI = 0; setProgress(0); }
-  function takeover() { if (!auto) return; auto = false; userTook = true; updateAutoBtn(); kanban.querySelectorAll('.spot').forEach(function (n) { n.classList.remove('spot'); }); hlBar(-1); }
-  function startAuto() { if (!motionOK()) return; auto = true; userTook = false; resetAll(); vt = 0; stepI = 0; updateAutoBtn(); }
-  app.addEventListener('click', function (e) { if (e.target.closest('#appAuto')) return; if (e.target.closest('button')) takeover(); }, true);
-  // Keyboard focus or a pointer inside the simulator pauses the tour; it only resumes from its own control.
-  app.addEventListener('focusin', function (e) { if (!e.target.closest('#appAuto')) takeover(); });
-  app.addEventListener('pointerenter', function () { takeover(); });
+  function clearSpots() { kanban.querySelectorAll('.spot').forEach(function (n) { n.classList.remove('spot'); }); hlBar(-1); }
+  // The visitor chose something: keep their tab and data; the tour stands by until the section is left.
+  function takeover() { if (interacted || pausedByUser) return; interacted = true; clearSpots(); updateAutoBtn(); }
+  // Resume from where the visitor is: the current module gets a full dwell before moving on, and its scripted
+  // steps are skipped so nothing the visitor changed is replayed or overwritten.
+  function resumeHere() { vt = 0; stepI = (SCRIPTS[current] || []).length; setProgress(0); }
+  function startAuto() { if (!motionOK()) return; pausedByUser = false; interacted = false; resetAll(); vt = 0; stepI = 0; updateAutoBtn(); }
+  app.addEventListener('click', function (e) { if (e.target.closest('#appAuto')) return; if (e.target.closest('button, [role="tab"], [role="radio"]')) takeover(); }, true);
+  // Keyboard activation inside the simulator is a selection; plain Tab navigation only holds the tour while
+  // focus stays inside (focusin/focusout), so keyboard users are never interrupted mid-reading.
   app.addEventListener('keydown', function (e) { if (e.target.closest('#appAuto')) return; if (['Enter', ' ', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].indexOf(e.key) > -1) takeover(); }, true);
-  autoBtn.addEventListener('click', function () { if (auto) { auto = false; userTook = true; updateAutoBtn(); } else startAuto(); });
+  // Only keyboard focus holds it: a tap or click also focuses the control, which must not freeze the tour.
+  function keyboardFocus(el) { try { return el.matches(':focus-visible'); } catch (err) { return false; } }
+  app.addEventListener('focusin', function (e) { var was = focusInside; focusInside = !e.target.closest('#appAuto') && keyboardFocus(e.target); if (was !== focusInside) syncAutoTimer(); });
+  app.addEventListener('focusout', function (e) { if (!app.contains(e.relatedTarget)) { focusInside = false; syncAutoTimer(); } });
+  autoBtn.addEventListener('click', function () {
+    if (auto) { pausedByUser = true; updateAutoBtn(); }
+    else if (interacted && !pausedByUser) { interacted = false; resumeHere(); updateAutoBtn(); }
+    else startAuto();
+  });
   $('appReset').addEventListener('click', function () { resetAll(); });
   var autoTimer = null;
   function tickAuto() {
@@ -530,21 +558,29 @@
     if (vt >= DWELL[current]) { var nx = MODS[(MODS.indexOf(current) + 1) % MODS.length]; if (nx === 'crm') resetAll(); goAuto(nx); }
   }
   function syncAutoTimer() {
-    var shouldRun = auto && appVisible && !document.hidden && motionOK();
+    var shouldRun = tourState() === 'running';
+    app.setAttribute('data-autoplay-state', tourState());
     if (shouldRun && !autoTimer) autoTimer = setInterval(tickAuto, 100);
     if (!shouldRun && autoTimer) { clearInterval(autoTimer); autoTimer = null; }
   }
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (e) { appVisible = e[0].isIntersecting; app.setAttribute('data-visible', appVisible ? 'yes' : 'no'); syncAutoTimer(); }, { threshold: .3 }).observe(app);
+    // Runs while at least 30% of the simulator is on screen (capped by the viewport for a tall phone layout).
+    var visIO = new IntersectionObserver(function (e) {
+      var en = e[0], vh = window.innerHeight || document.documentElement.clientHeight;
+      var need = Math.min(.3, .3 * vh / Math.max(1, en.boundingClientRect.height));
+      appVisible = en.isIntersecting && en.intersectionRatio >= need - .001;
+      app.setAttribute('data-visible', appVisible ? 'yes' : 'no');
+      // Leaving the section completely ends an interaction hold: the next visit tours again from the
+      // module on screen (an explicit pause with the tour's own control is kept).
+      if (!en.isIntersecting && interacted && !pausedByUser) { interacted = false; resumeHere(); updateAutoBtn(); }
+      syncAutoTimer();
+    }, { threshold: [0, .05, .1, .15, .2, .25, .3] });
+    visIO.observe(app);
     new IntersectionObserver(function (e) { document.body.classList.toggle('show-focus', e[0].isIntersecting); }, { threshold: .25 }).observe(biz);
   } else {
-    auto = false;
-    userTook = true;
+    pausedByUser = true;
   }
-  document.addEventListener('motionchange', function () {
-    if (!motionOK()) { auto = false; } else if (!userTook) { auto = true; }
-    updateAutoBtn(); orsRun();
-  });
+  document.addEventListener('motionchange', function () { updateAutoBtn(); orsRun(); });
   document.addEventListener('visibilitychange', function () { orsRun(); syncAutoTimer(); });
 
   /* ----- Portrait parallax (translation only, the photo is never rotated or scaled) ----- */
