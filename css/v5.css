@@ -11,7 +11,7 @@
   --night-3: #0A1E44;
   --d-ink: #EAF1FD;
   --d-muted: #A3B6D8;
-  --d-faint: rgba(163, 182, 216, .62);
+  --d-faint: #9AAED2; /* opaque: >= 5:1 on every dark panel (REV-V5 contrast audit) */
   --d-line: rgba(158, 192, 245, .14);
   --d-glass: rgba(255, 255, 255, .045);
   --azure: #4C86F0;
@@ -374,3 +374,19 @@ html[data-header-tone="dark"] .site-header .nav-motion:focus-visible { outline-c
   html[data-header-tone="dark"] .nav.open .nav-motion:hover { background: rgba(255, 255, 255, .06); }
 }
 @media (prefers-reduced-motion: reduce) { .nav-motion, .nav-motion .mc-switch, .nav-motion .mc-switch i { transition: none; } }
+
+/* =====================================================================================
+   Hardening (REV-V5): rendered-pixel contrast audit and focus visibility on dark grounds
+   ===================================================================================== */
+.enfoque[data-tone="dark"] .ors-cap .mono, .enfoque[data-tone="dark"] .ors-cap .ors-hint { color: var(--d-muted); }
+#casos .case.dark .case-index .n { color: var(--sky); }
+#casos .case.dark .pipe-head { color: #B4C6E4; }
+#app .app-tabs [role="tab"] small { color: var(--d-faint); }
+/* the light header stays readable when it passes over a dark card inside a light section */
+.site-header.scrolled { background: rgba(246, 248, 251, .92); }
+/* focus ring: the global blue ring is < 3:1 on night grounds (WCAG 1.4.11); dark zones use the sky ring */
+[data-tone="dark"] :focus-visible, html[data-header-tone="dark"] .site-header :focus-visible,
+[data-tone="dark"] .nav-motion:focus-visible { outline-color: var(--sky); }
+.case.dark :focus-visible { outline-color: var(--sky); }
+/* the footer contains its own top margin (it collapsed outside and showed a paper strip under the night close) */
+.site-footer { display: flow-root; }
