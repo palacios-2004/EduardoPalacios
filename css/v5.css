@@ -334,3 +334,43 @@ html[data-header-tone="dark"] .site-header .header-cta { background: #fff; color
 .art-problem .n2 { margin-top: 10px; } .art-problem .n3 { margin-left: 18px; }
 /* the night stretch closes like a portal before the paper gallery */
 .v5-method[data-tone="dark"] { border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px); }
+
+/* =====================================================================================
+   Global motion control inside the navigation (no standalone round button in the header).
+   Desktop: a discreet glyph at the end of the nav pill. Phones: a labelled switch row in the menu.
+   The accessible name stays "Pausar animaciones"; aria-pressed carries the state.
+   ===================================================================================== */
+.nav-sep { flex: none; align-self: center; width: 1px; height: 18px; margin: 0 4px; background: rgba(10, 35, 80, .14); }
+.nav-motion { all: unset; box-sizing: border-box; position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 36px; height: 36px; border-radius: 999px; cursor: pointer; color: var(--muted); transition: color .35s var(--ease-out), background .35s var(--ease-out); }
+.nav-motion svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.nav-motion .mi-play { display: none; fill: currentColor; stroke-width: 1.4; }
+.nav-motion[aria-pressed="true"] .mi-pause { display: none; }
+.nav-motion[aria-pressed="true"] .mi-play { display: block; }
+.nav-motion .mc-label, .nav-motion .mc-switch { display: none; }
+.nav-motion:hover { color: var(--ink); background: rgba(255, 255, 255, .9); }
+.nav-motion[aria-pressed="true"] { color: var(--blue); }
+.nav-motion:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.nav-motion:disabled { opacity: .5; cursor: default; }
+html[data-header-tone="dark"] .site-header .nav-sep { background: rgba(158, 192, 245, .22); }
+html[data-header-tone="dark"] .site-header .nav-motion { color: #9FB3D6; }
+html[data-header-tone="dark"] .site-header .nav-motion:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+html[data-header-tone="dark"] .site-header .nav-motion[aria-pressed="true"] { color: var(--sky); }
+html[data-header-tone="dark"] .site-header .nav-motion:focus-visible { outline-color: var(--sky); }
+@media (min-width: 921px) and (max-width: 1010px) { .nav-sep { margin: 0 2px; } .nav-motion { width: 32px; } }
+
+@media (max-width: 920px) {
+  .nav.open .nav-sep { width: auto; height: 1px; margin: 6px 8px; align-self: stretch; }
+  .nav.open .nav-motion { width: 100%; height: auto; min-height: 48px; justify-content: space-between; padding: 12px 16px; border-radius: 14px; color: var(--ink); font: 500 15px/1.2 var(--f-text); }
+  .nav.open .nav-motion svg { display: none; }
+  .nav.open .nav-motion .mc-label { display: block; }
+  .nav.open .nav-motion .mc-switch { display: block; position: relative; width: 42px; height: 24px; border-radius: 999px; background: rgba(10, 35, 80, .14); transition: background .3s var(--ease-out); }
+  .nav.open .nav-motion .mc-switch i { position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(6, 19, 42, .25); transition: transform .3s var(--ease-out); }
+  .nav.open .nav-motion[aria-pressed="true"] .mc-switch { background: var(--blue); }
+  .nav.open .nav-motion[aria-pressed="true"] .mc-switch i { transform: translateX(18px); }
+  .nav.open .nav-motion:hover { background: rgba(36, 86, 200, .06); }
+  html[data-header-tone="dark"] .nav.open .nav-motion { color: #fff; }
+  html[data-header-tone="dark"] .nav.open .nav-motion .mc-switch { background: rgba(158, 192, 245, .22); }
+  html[data-header-tone="dark"] .nav.open .nav-motion[aria-pressed="true"] .mc-switch { background: var(--azure); }
+  html[data-header-tone="dark"] .nav.open .nav-motion:hover { background: rgba(255, 255, 255, .06); }
+}
+@media (prefers-reduced-motion: reduce) { .nav-motion, .nav-motion .mc-switch, .nav-motion .mc-switch i { transition: none; } }

@@ -18,6 +18,9 @@
     motionBtn.setAttribute('aria-label', label);
     motionBtn.title = reduce.matches ? label : motionAllowed() ? 'Pausar animaciones' : 'Reanudar animaciones';
     motionBtn.disabled = reduce.matches;
+    // V5: the control lives in the navigation menu with a visible label that must match its accessible name.
+    var mcLabel = motionBtn.querySelector('.mc-label');
+    if (mcLabel) mcLabel.textContent = reduce.matches ? 'Animaciones reducidas' : 'Pausar animaciones';
     if (worldReady) { if (motionAllowed()) startFlow(); else stopFlow(); }
     updateRail();
     document.dispatchEvent(new CustomEvent('motionchange', { detail: motionAllowed() }));

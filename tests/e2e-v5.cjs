@@ -92,13 +92,40 @@ async function run(name) {
     await c.close();
   }
 
+  // ---------- Global motion control lives in the navigation ----------
+  { const c = await b.newContext({ viewport: { width: 1440, height: 900 } }); const p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.goto(BASE, { waitUntil: 'load' }); await wait(800);
+    const d = await p.evaluate(() => { const m = document.getElementById('motionBtn'), r = m.getBoundingClientRect(); return { inNav: !!m.closest('#nav'), inActions: !!m.closest('.header-actions'), round: !!document.querySelector('.header-actions .motion-control'), visible: !!m.getClientRects().length, w: Math.round(r.width), h: Math.round(r.height), name: m.getAttribute('aria-label'), pressed: m.getAttribute('aria-pressed'), autoInApp: !!document.getElementById('appAuto').closest('#app') }; });
+    // keyboard: Tab from the last nav link reaches it; Enter toggles the global pause and the state is exposed
+    await p.focus('#nav a[href="#contacto"]'); await p.keyboard.press('Tab'); const focused = await p.evaluate(() => document.activeElement.id);
+    await p.keyboard.press('Enter'); await wait(250);
+    const on = await p.evaluate(() => ({ pressed: document.getElementById('motionBtn').getAttribute('aria-pressed'), noMotion: document.documentElement.classList.contains('no-motion'), name: document.getElementById('motionBtn').getAttribute('aria-label') }));
+    await p.keyboard.press('Space'); await wait(250);
+    const off = await p.evaluate(() => ({ pressed: document.getElementById('motionBtn').getAttribute('aria-pressed'), noMotion: document.documentElement.classList.contains('no-motion') }));
+    check(`${T} 1440 motion control: in the nav (no round header button), named, keyboard toggles, state announced`, d.inNav && !d.inActions && !d.round && d.visible && d.w >= 24 && d.h >= 24 && d.name === 'Pausar animaciones' && d.pressed === 'false' && d.autoInApp && focused === 'motionBtn' && on.pressed === 'true' && on.noMotion && on.name === 'Pausar animaciones' && off.pressed === 'false' && !off.noMotion && !errs.length, { d, focused, on, off, errs });
+    await c.close(); }
+  for (const [w, h] of [[360, 800], [390, 844]]) {
+    const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, ...(name !== 'firefox' ? { isMobile: true } : {}) }); const p = await c.newPage();
+    await p.goto(BASE, { waitUntil: 'load' }); await wait(800);
+    const closed = await p.evaluate(() => { const m = document.getElementById('motionBtn'); const acts = [...document.querySelectorAll('.header-actions > *')].filter(e => e.getClientRects().length).map(e => e.id || e.className); return { hidden: !m.getClientRects().length, actions: acts }; });
+    await p.tap('#menuBtn'); await wait(300);
+    const open = await p.evaluate(() => { const m = document.getElementById('motionBtn'), r = m.getBoundingClientRect(); return { visible: !!m.getClientRects().length && r.bottom <= innerHeight, h: Math.round(r.height), w: Math.round(r.width), label: m.querySelector('.mc-label').textContent, labelShown: getComputedStyle(m.querySelector('.mc-label')).display !== 'none' }; });
+    await p.tap('#motionBtn'); await wait(300);
+    const after = await p.evaluate(() => ({ pressed: document.getElementById('motionBtn').getAttribute('aria-pressed'), noMotion: document.documentElement.classList.contains('no-motion'), menuOpen: document.getElementById('nav').classList.contains('open') }));
+    await p.keyboard.press('Escape'); await wait(200);
+    const esc = await p.evaluate(() => ({ open: document.getElementById('nav').classList.contains('open'), focus: document.activeElement.id }));
+    check(`[${name}] ${w}x${h} motion control in the menu: header shows only "Menú", switch row >= 44px, tap toggles, menu stays, Escape returns focus`, closed.hidden && closed.actions.length === 1 && open.visible && open.h >= 44 && open.labelShown && open.label === 'Pausar animaciones' && after.pressed === 'true' && after.noMotion && after.menuOpen && !esc.open && esc.focus === 'menuBtn', { closed, open, after, esc });
+    await c.close(); }
+
   // ---------- Reduced motion ----------
   { const c = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const p = await c.newPage();
     await p.goto(BASE, { waitUntil: 'load' }); await wait(800);
     const r = await p.evaluate(() => ({ sky: [...document.querySelectorAll('.v5-sky *')].reduce((n, e) => n + e.getAnimations().length, 0), light: getComputedStyle(document.getElementById('heroLight')).display }));
     await goTo(p, '#vm', 0); const span = await p.evaluate(() => { const v = document.getElementById('vm'); return v.getBoundingClientRect().top + scrollY + (v.offsetHeight - innerHeight) * .7; }); await p.evaluate(y => scrollTo(0, y), Math.round(span)); await wait(300);
     const step = await p.evaluate(() => ({ step: document.getElementById('vm').dataset.step, trans: getComputedStyle(document.querySelector('.vm-panel.is-active')).transitionDuration }));
+    const mc = await p.evaluate(() => { const m = document.getElementById('motionBtn'); return { disabled: m.disabled, name: m.getAttribute('aria-label'), label: m.querySelector('.mc-label').textContent }; });
     check(`${T} reduced motion: no ambient animation, stages switch without transitions`, r.sky === 0 && r.light === 'none' && step.step === '3' && /^0s/.test(step.trans), { ...r, ...step });
+    check(`${T} reduced motion: nav control disabled, name and visible label explain why`, mc.disabled && mc.name.startsWith(mc.label) && mc.label === 'Animaciones reducidas', mc);
     await c.close(); }
   await b.close();
 }

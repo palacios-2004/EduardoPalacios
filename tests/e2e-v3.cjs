@@ -82,7 +82,7 @@ const toApp = p => p.evaluate(() => { const e = document.getElementById('app'); 
       await p.keyboard.press('Escape'); await p.waitForTimeout(150);
       const esc = await p.evaluate(() => ({ expanded: document.getElementById('menuBtn').getAttribute('aria-expanded'), focus: document.activeElement.id }));
       await p.click('#menuBtn'); await p.waitForTimeout(150);
-      await p.focus('#nav a:last-child'); await p.keyboard.press('Tab'); await p.keyboard.press('Tab'); await p.keyboard.press('Tab'); await p.waitForTimeout(150);
+      await p.focus('#nav a:last-of-type'); await p.keyboard.press('Tab'); await p.keyboard.press('Tab'); await p.keyboard.press('Tab'); await p.waitForTimeout(150);
       const tabOut = await p.evaluate(() => ({ expanded: document.getElementById('menuBtn').getAttribute('aria-expanded'), navOpen: document.getElementById('nav').classList.contains('open'), focus: (document.activeElement.id || document.activeElement.className).toString().slice(0, 24) }));
       await p.click('#menuBtn'); await p.waitForTimeout(150); await p.click('#nav a[href="#contacto"]'); await p.waitForTimeout(800);
       const nav = await p.evaluate(() => ({ hash: location.hash, top: Math.round(document.getElementById('contacto').getBoundingClientRect().top), expanded: document.getElementById('menuBtn').getAttribute('aria-expanded') }));
