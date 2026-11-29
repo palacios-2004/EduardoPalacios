@@ -36,6 +36,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="css/gallery.css">
 <link rel="stylesheet" href="css/v4.css">
+<link rel="stylesheet" href="css/v5.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -124,7 +125,7 @@
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<div class="world" aria-hidden="true"><div class="halo h1"></div><div class="halo h2"></div><div class="halo h3"></div><div class="halo h4"></div><div class="w-grid"></div><canvas id="world"></canvas><div class="w-glare"></div></div>
+<div class="world" aria-hidden="true"><div class="halo h1"></div><div class="halo h2"></div><div class="halo h3"></div><div class="halo h4"></div><div class="w-grid"></div><div class="w-glare"></div></div>
 
 <div id="root" data-variant="con-foto">
 
@@ -152,7 +153,8 @@
 <main id="contenido">
 
 <!-- ================= HERO ================= -->
-<section class="hero" id="inicio" aria-labelledby="hero-title" data-scene="hero">
+<section class="hero" id="inicio" aria-labelledby="hero-title" data-scene="hero" data-tone="dark">
+  <div class="v5-sky" aria-hidden="true"><span class="sky-pool p1"></span><span class="sky-pool p2"></span><span class="sky-pool p3"></span><span class="sky-beam"></span><span class="sky-floor"></span><span class="sky-light" id="heroLight"></span></div>
   <div class="hero-atmos" aria-hidden="true">
     <div class="beam"></div>
     <div class="orbits"><span class="o1"></span><span class="o2"></span><span class="o3"></span></div>
@@ -218,7 +220,7 @@
 </section>
 
 <!-- ================= MANIFESTO ================= -->
-<section class="section spot-sec enfoque" aria-labelledby="man-title" data-scene="hero">
+<section class="section spot-sec enfoque" aria-labelledby="man-title" data-scene="hero" data-tone="dark">
   <span id="sobre-mi" tabindex="-1"></span>
   <div class="wrap enfoque-grid">
     <div class="enfoque-copy">
@@ -267,76 +269,92 @@
 
 <!-- ================= PROCESS ================= -->
 <div class="wrap" aria-hidden="true"><div class="divider"><span></span><i></i></div></div>
-<section class="section process band" id="metodo" aria-labelledby="proc-title" data-scene="proceso">
-  <div class="scan" aria-hidden="true"><i></i></div>
-  <div class="wrap process-grid">
-    <div class="process-intro">
+<section class="section v5-method" id="metodo" aria-labelledby="proc-title" data-scene="proceso" data-tone="dark">
+  <div class="wrap">
+    <div class="vm-head">
       <p class="kicker mono reveal">Cómo trabajo</p>
-      <h2 class="h2 reveal" id="proc-title" style="--rd:1">De la operación real <em class="acc">al sistema que la sostiene.</em></h2>
-      <p class="sub reveal" style="--rd:2">Tres fases que se repiten en cada proyecto. El orden importa: primero se entiende cómo opera el negocio, después se escribe código.</p>
+      <h2 class="h2 reveal" id="proc-title" style="--rd:1">De una necesidad operativa <em class="acc">a un sistema que funciona.</em></h2>
+      <p class="sub reveal" style="--rd:2">Cinco etapas que se repiten en cada proyecto. El orden importa: primero se entiende cómo opera el negocio, después se escribe código.</p>
     </div>
-
-    <div class="phases" id="phases">
-      <div class="p-rail" aria-hidden="true"><i></i></div>
-
-      <article class="phase reveal" aria-labelledby="ph1">
-        <span class="node-dot" aria-hidden="true"></span>
-        <span class="ph-num" aria-hidden="true">01</span>
-        <p class="ph-label mono">Fase 01 · Problema</p>
-        <h3 id="ph1">Entender el problema y la operación.</h3>
-        <p>Sesiones con quien opera el negocio para levantar procesos, reglas, excepciones y riesgos antes de proponer pantallas.</p>
-        <div class="artifact">
-          <div class="questions">
-            <div class="q"><span>Cobro</span>¿Cómo se cobra hoy?</div>
-            <div class="q"><span>Control</span>¿Quién autoriza una excepción?</div>
-            <div class="q"><span>Cierre</span>¿Cuándo se cierra el día?</div>
-            <div class="q"><span>Auditoría</span>¿Qué debe quedar registrado?</div>
-          </div>
-          <p class="artifact-note mono">Levantamiento · casos de uso · reglas de negocio</p>
+    <div class="vm" id="vm">
+      <div class="vm-pin">
+        <ol class="vm-steps" aria-label="Etapas del proceso">
+          <li><button type="button" class="vm-step" data-step="0" aria-controls="vm-p0"><span class="mono">01</span><b>Problema operativo</b><small>Lo que hoy cuesta tiempo, dinero o control.</small></button></li>
+          <li><button type="button" class="vm-step" data-step="1" aria-controls="vm-p1"><span class="mono">02</span><b>Análisis</b><small>Procesos, actores, excepciones y riesgos.</small></button></li>
+          <li><button type="button" class="vm-step" data-step="2" aria-controls="vm-p2"><span class="mono">03</span><b>Reglas de negocio</b><small>Cómo decide, calcula y autoriza el negocio.</small></button></li>
+          <li><button type="button" class="vm-step" data-step="3" aria-controls="vm-p3"><span class="mono">04</span><b>Arquitectura</b><small>Interfaz, API, reglas, datos e integraciones.</small></button></li>
+          <li><button type="button" class="vm-step" data-step="4" aria-controls="vm-p4"><span class="mono">05</span><b>Sistema funcional</b><small>Entregas pequeñas, probadas con flujos reales.</small></button></li>
+        </ol>
+        <div class="vm-stage">
+          <div class="vm-meter" aria-hidden="true"><i></i></div>
+          <article class="vm-panel" id="vm-p0" data-panel="0" aria-labelledby="vm-t0">
+            <p class="vm-k mono">01 · Problema operativo</p>
+            <h3 id="vm-t0">La operación vive en libretas, mensajes y hojas sueltas.</h3>
+            <p>Antes de proponer pantallas se identifica qué se pierde hoy: control, tiempo o trazabilidad.</p>
+            <div class="vm-art art-problem" aria-hidden="true"><span class="note n1">Cobros anotados a mano</span><span class="note n2">Autorizaciones por mensaje</span><span class="note n3">Cierres de caja sin conciliar</span><span class="note n4">Reportes armados al final del mes</span></div>
+            <p class="vm-foot mono">Ejemplos ilustrativos de problemas frecuentes</p>
+          </article>
+          <article class="vm-panel" id="vm-p1" data-panel="1" aria-labelledby="vm-t1">
+            <p class="vm-k mono">02 · Análisis</p>
+            <h3 id="vm-t1">Preguntas antes que pantallas.</h3>
+            <p>Sesiones con quien opera el negocio para levantar procesos, reglas, excepciones y riesgos.</p>
+            <div class="vm-art art-questions" aria-hidden="true">
+              <div class="q"><span>Cobro</span>¿Cómo se cobra hoy?</div>
+              <div class="q"><span>Control</span>¿Quién autoriza una excepción?</div>
+              <div class="q"><span>Cierre</span>¿Cuándo se cierra el día?</div>
+              <div class="q"><span>Auditoría</span>¿Qué debe quedar registrado?</div>
+            </div>
+            <p class="vm-foot mono">Levantamiento · casos de uso · reglas de negocio</p>
+          </article>
+          <article class="vm-panel" id="vm-p2" data-panel="2" aria-labelledby="vm-t2">
+            <p class="vm-k mono">03 · Reglas de negocio</p>
+            <h3 id="vm-t2">Las reglas se definen antes que la interfaz.</h3>
+            <p>Entidades, estados, permisos y cálculos se diseñan para que el sistema refleje cómo decide el negocio.</p>
+            <div class="vm-art art-rules">
+              <div class="rule"><span class="t">Cierre de cajón · Palacios Barber System</span><span class="k">cuando</span><span class="v">el barbero declara su cierre</span><span class="k">entonces</span><span class="v"><b>revisión administrativa</b> antes de cerrar el día</span></div>
+              <div class="rule"><span class="t">Solicitud de préstamo · AQER</span><span class="k">calcula</span><span class="v">interés, total a pagar y parcialidades</span><span class="k">decide</span><span class="v"><b>aprobación manual</b> con expediente y límite</span></div>
+            </div>
+            <p class="vm-foot mono">Ejemplos de casos reales publicados en este portafolio</p>
+          </article>
+          <article class="vm-panel" id="vm-p3" data-panel="3" aria-labelledby="vm-t3">
+            <p class="vm-k mono">04 · Arquitectura</p>
+            <h3 id="vm-t3">Capas claras, listas para crecer.</h3>
+            <p>Interfaz, API, reglas y datos separados, preparados para integraciones, varias empresas o líneas de servicio y automatización.</p>
+            <div class="vm-art art-arch" aria-hidden="true">
+              <div class="arch-stack">
+                <div class="arch-l"><span class="mono">Interfaz</span><b>Web · móvil · panel administrativo</b></div>
+                <div class="arch-l"><span class="mono">API</span><b>Autenticación · validación · permisos</b></div>
+                <div class="arch-l"><span class="mono">Reglas</span><b>Cálculos · aprobaciones · automatización</b></div>
+                <div class="arch-l"><span class="mono">Datos</span><b>PostgreSQL · Prisma · bitácora</b></div>
+                <i class="pk k1"></i><i class="pk k2"></i><i class="pk k3"></i>
+              </div>
+              <div class="arch-side"><span class="mono">Integraciones e IA</span><b>Servicios externos y asistentes con validación técnica</b></div>
+            </div>
+            <p class="vm-foot mono">Stack habitual: Next.js · TypeScript · Node.js · PostgreSQL · Prisma</p>
+          </article>
+          <article class="vm-panel" id="vm-p4" data-panel="4" aria-labelledby="vm-t4">
+            <p class="vm-k mono">05 · Sistema funcional</p>
+            <h3 id="vm-t4">Entregas pequeñas, probadas con flujos reales.</h3>
+            <p>Cada entrega se revisa con ventas, cierres, pagos y aprobaciones, y se ajusta con el uso diario del negocio.</p>
+            <div class="vm-art art-system">
+              <ul class="sys-feed" aria-hidden="true"><li><i></i>Venta registrada</li><li><i></i>Cierre enviado a revisión</li><li><i></i>Pago aprobado</li><li><i></i>Bitácora actualizada</li></ul>
+              <ul class="sys-list">
+                <li><b>Entregas pequeñas</b> con alcance claro y revisables por el negocio.</li>
+                <li><b>Pruebas con flujos reales</b>: ventas, cierres, pagos y aprobaciones.</li>
+                <li><b>Ajustes por uso real</b> y documentación de cada cambio.</li>
+              </ul>
+            </div>
+            <a class="vm-link" href="#biz">Probar el laboratorio interactivo <span aria-hidden="true">→</span></a>
+          </article>
         </div>
-      </article>
-
-      <article class="phase reveal" aria-labelledby="ph2">
-        <span class="node-dot" aria-hidden="true"></span>
-        <span class="ph-num" aria-hidden="true">02</span>
-        <p class="ph-label mono">Fase 02 · Diseño</p>
-        <h3 id="ph2">Diseñar reglas y soluciones.</h3>
-        <p>Entidades, estados, permisos y cálculos se definen antes de la interfaz, para que el sistema refleje cómo decide el negocio.</p>
-        <div class="artifact">
-          <div class="rules">
-            <div class="rules-bar mono"><span>Reglas de negocio</span><span>Ejemplos de casos reales</span></div>
-            <div class="rule"><span class="t">Cierre de cajón · Palacios Barber System</span><span class="k">cuando</span><span class="v">el barbero declara su cierre</span><span class="k">entonces</span><span class="v"><b>revisión administrativa</b> antes de cerrar el día</span></div>
-            <div class="rule"><span class="t">Solicitud de préstamo · AQER</span><span class="k">calcula</span><span class="v">interés, total a pagar y parcialidades</span><span class="k">decide</span><span class="v"><b>aprobación manual</b> con expediente y límite</span></div>
-          </div>
-        </div>
-      </article>
-
-      <article class="phase reveal" aria-labelledby="ph3">
-        <span class="node-dot" aria-hidden="true"></span>
-        <span class="ph-num" aria-hidden="true">03</span>
-        <p class="ph-label mono">Fase 03 · Entrega</p>
-        <h3 id="ph3">Construir, verificar y mejorar.</h3>
-        <p>Entregas pequeñas que se prueban con flujos reales y se ajustan con el uso diario del negocio.</p>
-        <div class="artifact loop">
-          <div class="ring" aria-hidden="true">
-            <svg viewBox="0 0 164 164"><circle cx="82" cy="82" r="67" fill="none" stroke="#C9D7EE" stroke-width="1.5" stroke-dasharray="3 6"/><circle cx="82" cy="82" r="48" fill="#FFFFFF" stroke="#E2E9F4"/></svg>
-            <span class="orbit"></span>
-            <span class="center">Construir<br>Verificar<br>Mejorar</span>
-          </div>
-          <ul>
-            <li><span><b>Entregas pequeñas</b> con alcance claro y revisables por el negocio.</span></li>
-            <li><span><b>Pruebas con flujos reales</b>: ventas, cierres, pagos y aprobaciones.</span></li>
-            <li><span><b>Ajustes por uso real</b> y documentación de cada cambio.</span></li>
-          </ul>
-        </div>
-      </article>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ================= CASES ================= -->
 <div class="wrap" aria-hidden="true"><div class="divider"><span></span><i></i></div></div>
-<section class="section" id="casos" tabindex="-1" aria-labelledby="casos-title" data-scene="casos">
+<section class="section" id="casos" tabindex="-1" aria-labelledby="casos-title" data-scene="casos" data-tone="light">
   <span id="proyectos" tabindex="-1"></span>
   <div class="wrap">
     <div class="cases-head">
@@ -364,6 +382,7 @@
           <button class="tlink project-details-btn" type="button" data-modal-target="modal-pos">Explorar el caso <span class="tlink-count">12 capturas</span> <i aria-hidden="true">→</i></button>
         </div>
         <div class="case-visual">
+          <p class="zoom-hint" aria-hidden="true">Toca una captura para verla completa</p>
           <div class="stage stage-pos" data-tilt>
             <div class="stage-inner">
               <div class="glow-floor"></div>
@@ -400,6 +419,7 @@
           <button class="tlink project-details-btn" type="button" data-modal-target="modal-aqer">Explorar el caso <span class="tlink-count">13 capturas</span> <i aria-hidden="true">→</i></button>
         </div>
         <div class="case-visual">
+          <p class="zoom-hint" aria-hidden="true">Toca una captura para verla completa</p>
           <div class="stage stage-aqer" data-tilt>
             <div class="stage-inner">
               <div class="glow-floor"></div>
@@ -464,7 +484,7 @@
 
 <!-- ================= CAPABILITIES ================= -->
 <div class="wrap" aria-hidden="true"><div class="divider"><span></span><i></i></div></div>
-<section class="section band band-cap" id="capacidades" aria-labelledby="cap-title" data-scene="capacidades">
+<section class="section band band-cap" id="capacidades" aria-labelledby="cap-title" data-scene="capacidades" data-tone="dark">
   <span id="habilidades" tabindex="-1"></span>
   <div class="wrap">
     <p class="kicker mono reveal">Capacidades</p>
@@ -604,7 +624,7 @@
 
 <!-- ================= METHOD ================= -->
 <div class="wrap" aria-hidden="true"><div class="divider"><span></span><i></i></div></div>
-<section class="section band band-tra" id="trayectoria" aria-labelledby="tra-title" data-scene="trayectoria">
+<section class="section band band-tra" id="trayectoria" aria-labelledby="tra-title" data-scene="trayectoria" data-tone="light">
   <span id="experiencia" tabindex="-1"></span><span id="educacion" tabindex="-1"></span>
   <div class="wrap">
     <p class="kicker mono reveal">Trayectoria</p>
@@ -623,7 +643,7 @@
 </section>
 
 <!-- ================= FINAL CTA ================= -->
-<section class="final" id="contacto" aria-labelledby="final-title" data-scene="contacto">
+<section class="final" id="contacto" aria-labelledby="final-title" data-scene="contacto" data-tone="dark">
   <div class="ambient" aria-hidden="true"><div class="aurora a1"></div><div class="aurora a2"></div><div class="gridlines"></div><div class="stars"></div><div class="stars s2"></div><div class="final-glow"></div></div>
   <div class="wrap">
     <p class="kicker mono reveal">Contacto</p>
@@ -927,7 +947,7 @@
       </div>
     </dialog>
 </main>
-<footer class="site-footer">
+<footer class="site-footer" data-tone="dark">
   <div class="wrap foot-grid">
     <div class="foot-brand">
       <a class="brand" href="#inicio" aria-label="Eduardo Palacios, volver al inicio"><span class="mark" aria-hidden="true">EP</span><span><b>Eduardo Palacios</b><small>Ingeniero de software · Fundador de Omnia Dev Systems</small></span></a>
@@ -957,5 +977,6 @@
 <script defer src="js/showcase.js"></script>
 <script defer src="js/gallery.js"></script>
 <script defer src="js/nav.js"></script>
+<script defer src="js/v5.js"></script>
 </body>
 </html>

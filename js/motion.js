@@ -24,11 +24,13 @@
   }
 
   /* ---------- Process rail + active phase ---------- */
+  // V5: the process section is a narrative (js/v5.js); the legacy rail runs only if its markup exists.
   var phasesEl = document.getElementById('phases');
-  var phaseEls = phasesEl.querySelectorAll('.phase');
+  var phaseEls = phasesEl ? phasesEl.querySelectorAll('.phase') : [];
   var railTick = false, railNear = false;
   function updateRail() {
     railTick = false;
+    if (!phasesEl) return;
     if (!motionAllowed()) { phasesEl.style.setProperty('--p', 1); return; }
     if (!railNear) return;
     var r = phasesEl.getBoundingClientRect(), vh = window.innerHeight;
@@ -36,7 +38,7 @@
     phasesEl.style.setProperty('--p', Math.max(0, Math.min(1, p)).toFixed(3));
   }
   window.addEventListener('scroll', function () { if (railNear && !railTick) { railTick = true; requestAnimationFrame(updateRail); } }, { passive: true });
-  if ('IntersectionObserver' in window) {
+  if (phasesEl && 'IntersectionObserver' in window) {
     // The rail is only measured while the process section is near the viewport.
     new IntersectionObserver(function (e) { railNear = e[0].isIntersecting; if (railNear) updateRail(); }, { rootMargin: '200px 0px' }).observe(phasesEl);
     var phIO = new IntersectionObserver(function (entries) {
@@ -140,7 +142,8 @@
   });
 
   /* ---------- Global ambient world (fixed canvas: depth nodes + technical traces) ---------- */
-  var canvas = document.getElementById('world'), ctx = canvas.getContext('2d'), worldReady = false;
+  // V5 replaces the canvas with CSS atmospheres; the canvas code only runs if the element is present.
+  var canvas = document.getElementById('world'), ctx = canvas ? canvas.getContext('2d') : null, worldReady = false;
   var W = 0, H = 0, dpr = 1, nodes = [], traces = [], raf = 0, t0 = performance.now(), lastFrame = 0, frameGap = 33, linkD = 150;
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function buildTrace(side) {
@@ -243,7 +246,7 @@
   function stopFlow() { if (raf) cancelAnimationFrame(raf); raf = 0; if (!motionAllowed()) draw(0, true); }
   // The canvas starts after the first paint so it never competes with the hero's initial render.
   function initWorld() {
-    if (worldReady) return;
+    if (worldReady || !canvas) return;
     worldReady = true;
     resize();
     if (motionAllowed()) startFlow(); else draw(0, true);
