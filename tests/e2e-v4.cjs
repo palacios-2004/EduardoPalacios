@@ -56,14 +56,14 @@ async function run(browserName) {
 
     // Semantics + layout
     const sem = await p.evaluate(() => {
-      const j = document.querySelector('#trayectoria .journey');
+      const lists = [...document.querySelectorAll('#trayectoria .journey')];
       const foot = document.querySelector('.site-footer nav[aria-label]');
       const small = [...document.querySelectorAll('.site-footer a, .tra-cv, .tlink')].filter(e => e.offsetParent).map(e => e.getBoundingClientRect()).filter(r => r.width < 24 || r.height < 24).length;
-      return { listItems: j.tagName === 'OL' && [...j.children].every(c => c.tagName === 'LI'), items: j.children.length, footerNav: !!foot, small,
+      return { listItems: lists.length === 2 && lists.every(j => j.tagName === 'OL' && [...j.children].every(c => c.tagName === 'LI')), items: lists.map(j => j.children.length).join('+'), footerNav: !!foot, small,
         overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         counts: [...document.querySelectorAll('.tlink-count')].map(e => e.textContent) };
     });
-    check(`${tag} trayectoria is an ordered list`, sem.listItems && sem.items === 4, sem);
+    check(`${tag} trayectoria: experience and education as ordered lists (3 + 3, per CV)`, sem.listItems && sem.items === '3+3', sem);
     check(`${tag} footer navigation + 24px targets + no overflow`, sem.footerNav && sem.small === 0 && sem.overflowX === 0, sem);
     check(`${tag} evidence counts match galleries`, JSON.stringify(sem.counts) === JSON.stringify(['12 capturas', '13 capturas']), sem.counts);
 

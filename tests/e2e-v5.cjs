@@ -2,6 +2,8 @@
 // Usage: node tests/e2e-v5.cjs <playwright> [chromium,...]
 const pw = require(process.argv[2]); const ONLY = process.argv[3] || 'chromium';
 const BASE = 'http://127.0.0.1:8765/EduardoPalacios/';
+// hero · perfil · enfoque · método (night) · casos (gallery) · competencias (lab) · experiencia (paper) · contacto · footer
+const EXPECTED_RHYTHM = 'dark,dark,dark,dark,light,dark,light,dark,dark';
 let failures = 0;
 const check = (name, ok, detail) => { if (!ok) failures++; console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${detail !== undefined ? ' ' + JSON.stringify(detail) : ''}`); };
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -21,7 +23,7 @@ async function run(name) {
     const tones = await p.evaluate(() => [...document.querySelectorAll('main > section[data-tone], footer[data-tone]')].map(s => ({ id: s.id || s.className.split(' ')[0], tone: s.dataset.tone, bg: getComputedStyle(s).backgroundColor, img: getComputedStyle(s).backgroundImage !== 'none' })));
     const rhythm = tones.map(t => t.tone).join(',');
     const darkOk = tones.filter(t => t.tone === 'dark').every(t => t.img || lum(t.bg) < .05);
-    check(`${T} atmosphere rhythm night·night·night·gallery·lab·paper·night`, rhythm === 'dark,dark,dark,light,dark,light,dark,dark' && darkOk, tones.map(t => t.id + ':' + t.tone));
+    check(`${T} atmosphere rhythm matches the declared V5 sequence`, rhythm === EXPECTED_RHYTHM && darkOk, tones.map(t => t.id + ':' + t.tone));
     check(`${T} no canvas world (CSS atmospheres only)`, await p.evaluate(() => !document.querySelector('canvas')));
 
     // header tone follows the section under it
@@ -118,7 +120,7 @@ async function run(name) {
   { const c = await b.newContext({ viewport: { width: 1440, height: 900 } }); const p = await c.newPage();
     await p.goto(BASE, { waitUntil: 'load' }); await wait(500);
     const gaps = await p.evaluate(() => { const g = (a, z) => Math.round(document.querySelector(z).getBoundingClientRect().top - document.querySelector(a).getBoundingClientRect().bottom);
-      return { heroEnfoque: g('#inicio', '.enfoque'), enfoqueMetodo: g('.enfoque', '#metodo'), contactoFooter: g('#contacto', '.site-footer') }; });
+      return { heroPerfil: g('#inicio', '#perfil'), perfilEnfoque: g('#perfil', '.enfoque'), enfoqueMetodo: g('.enfoque', '#metodo'), contactoFooter: g('#contacto', '.site-footer') }; });
     check(`${T} night zones are contiguous (no paper strip between them)`, Object.values(gaps).every(v => v === 0), gaps);
     await c.close(); }
 

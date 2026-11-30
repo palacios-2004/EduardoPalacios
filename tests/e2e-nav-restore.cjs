@@ -117,8 +117,10 @@ async function run(name) {
       navLines: Math.max(...[...document.querySelectorAll('#nav a')].map(a => a.getClientRects().length)),
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       // Timeline cards form one row or one column, never a wrapped grid (wrapped nodes overlap cards).
-      timeline: (() => { const r = [...document.querySelectorAll('.journey > li')].map(e => e.getBoundingClientRect());
-        return r.every(x => Math.abs(x.top - r[0].top) < 1) ? 'row' : r.every(x => Math.abs(x.left - r[0].left) < 1) ? 'column' : 'wrapped'; })(),
+      // each timeline (experience, education) is one row or one column, never a wrapped grid
+      timeline: (() => { const kinds = [...document.querySelectorAll('.journey')].map(j => { const r = [...j.children].map(e => e.getBoundingClientRect());
+        return r.every(x => Math.abs(x.top - r[0].top) < 1) ? 'row' : r.every(x => Math.abs(x.left - r[0].left) < 1) ? 'column' : 'wrapped'; });
+        return kinds.every(k => k === kinds[0]) ? kinds[0] : kinds.join('/'); })(),
       nav: getComputedStyle(document.getElementById('nav')).display !== 'none' }));
     const navOk = !r.nav || r.navLines === 1;
     check(`${T} ${w}px footer subtitle visible, nav single line, timeline not wrapped`, r.footSub && navOk && r.overflowX === 0 && r.timeline === (w >= 1000 ? 'row' : 'column'), r);

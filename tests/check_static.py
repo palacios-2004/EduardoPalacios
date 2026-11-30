@@ -124,4 +124,33 @@ for sheet in stylesheets:
         # CSS urls resolve against the stylesheet's own folder.
         assert (css_path.parent / url.split('?')[0].split('#')[0]).resolve().is_file(), f'{sheet}: url missing: {url}'
 assert not (ROOT / 'script.js').exists(), 'obsolete script.js should not be shipped'
+
+# ---- V5.2 professional positioning and editorial decisions ----
+page = (ROOT / 'index.html').read_text(encoding='utf-8')
+CV_PATH = 'assets/docs/CV_Eduardo_Palacios_FullStack_Developer.pdf'
+assert 'epalaciosmx' not in page, 'personal Instagram must not appear in the professional portfolio'
+assert not re.search(r'\+?52[\s-]?81\d{2}[\s-]?\d{3}[\s-]?\d{3,4}|8131342191', page), 'phone number must not be published'
+assert 'contratación' not in page and 'Tecnología que trabaja para tu negocio' not in page, 'no commercial hiring copy for Omnia'
+title = re.search(r'<title>(.*?)</title>', page).group(1)
+assert 'Eduardo Palacios' in title and 'Full-Stack' in title, title
+h1 = re.sub(r'<[^>]+>', ' ', re.search(r'<h1[^>]*>(.*?)</h1>', page, re.S).group(1))
+assert 'Eduardo Palacios' in h1 and 'Full-Stack' in h1, h1
+hero = page[page.index('id="inicio"'):page.index('</section>', page.index('id="inicio"'))]
+assert re.search(r'class="hero-actions".*?href="' + re.escape(CV_PATH) + '"', hero, re.S), 'CV must be a hero action'
+header = page[page.index('<header'):page.index('</header>')]
+assert header.count('href="' + CV_PATH + '"') >= 2, 'CV must be reachable from the header CTA and the navigation menu'
+exp = page[page.index('journey-exp'):page.index('</ol>', page.index('journey-exp'))]
+exp_items = re.findall(r'<span class="mono">(.*?)</span><b>(.*?)</b>', exp)
+assert [b for _, b in exp_items] == ['Desarrollador de Software Full-Stack · Independiente', 'Project Management Intern · Order Management System (OMS)', 'Desarrollador de Aplicaciones Móviles'], exp_items
+# dates and roles in the timeline must match the published CV (verified when pdftotext is available)
+import shutil, subprocess
+if shutil.which('pdftotext'):
+    cv = subprocess.run(['pdftotext', str(ROOT / CV_PATH), '-'], capture_output=True, text=True).stdout
+    flat = re.sub(r'\s+', ' ', cv)
+    for needle in ['Desarrollador de Software Full-Stack | Independiente · Abr 2026 – Actualidad', 'Ago – Dic 2025', 'Desarrollador de Aplicaciones Móviles', 'May – Ago 2024',
+                   'Septiembre 2024 – Abril 2026', 'Carrera finalizada', 'Septiembre 2022 – Agosto 2024', 'Inglés: Intermedio']:
+        assert needle in flat, f'CV no longer contains: {needle}'
+    print('CV cross-check: timeline dates and roles found in the published CV')
+else:
+    print('CV cross-check skipped: pdftotext not available')
 print('Static paths (incl. srcset), fragments, unique IDs, heading, 25 gallery slides, social metadata, JSON-LD graph, WebP evidence and fonts: OK')
