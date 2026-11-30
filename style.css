@@ -1266,31 +1266,32 @@ em.acc, .acc { font-family: var(--f-accent); font-style: italic; font-weight: 40
   .enfoque, #metodo, #casos, #capacidades, #laboratorio, #trayectoria, #contacto { content-visibility: auto; }
   /* Fragment navigation needs exact positions: before any anchor jump the skipping is switched off. */
   .cv-off .enfoque, .cv-off #metodo, .cv-off #casos, .cv-off #capacidades, .cv-off #laboratorio, .cv-off #trayectoria, .cv-off #contacto { content-visibility: visible; }
-  /* V5.2: measured rendered heights per layout (390 / 768 / 1440 px) */
-  .enfoque { contain-intrinsic-size: auto 1220px; }
-  #metodo { contain-intrinsic-size: auto 1150px; }
-  #casos { contain-intrinsic-size: auto 7590px; }
-  #capacidades { contain-intrinsic-size: auto 4480px; }
-  #laboratorio { contain-intrinsic-size: auto 1710px; }
-  #trayectoria { contain-intrinsic-size: auto 2360px; }
-  #contacto { contain-intrinsic-size: auto 1310px; }
+  /* V5.2: measured content-box heights (padding excluded) per layout: 390 / 768 / 1440 px */
+  .enfoque { contain-intrinsic-size: auto 1060px; }
+  #metodo { contain-intrinsic-size: auto 1040px; }
+  #casos { contain-intrinsic-size: auto 7430px; }
+  #capacidades { contain-intrinsic-size: auto 4360px; }
+  #laboratorio { contain-intrinsic-size: auto 1600px; }
+  #trayectoria { contain-intrinsic-size: auto 2210px; }
+  #contacto { contain-intrinsic-size: auto 1160px; }
   @media (min-width: 560px) {
-    .enfoque { contain-intrinsic-size: auto 900px; }
-    #metodo { contain-intrinsic-size: auto 870px; }
-    #casos { contain-intrinsic-size: auto 5900px; }
-    #capacidades { contain-intrinsic-size: auto 3100px; }
-    #laboratorio { contain-intrinsic-size: auto 1630px; }
-    #trayectoria { contain-intrinsic-size: auto 1830px; }
-    #contacto { contain-intrinsic-size: auto 1070px; }
+    .enfoque { contain-intrinsic-size: auto 710px; }
+    #metodo { contain-intrinsic-size: auto 760px; }
+    #casos { contain-intrinsic-size: auto 5710px; }
+    #capacidades { contain-intrinsic-size: auto 2970px; }
+    #laboratorio { contain-intrinsic-size: auto 1520px; }
+    #trayectoria { contain-intrinsic-size: auto 1660px; }
+    #contacto { contain-intrinsic-size: auto 930px; }
   }
   @media (min-width: 1000px) {
-    .enfoque { contain-intrinsic-size: auto 760px; }
-    #metodo { contain-intrinsic-size: auto 1050px; }
-    #casos { contain-intrinsic-size: auto 4720px; }
-    #capacidades { contain-intrinsic-size: auto 2410px; }
-    #laboratorio { contain-intrinsic-size: auto 1490px; }
-    #trayectoria { contain-intrinsic-size: auto 1370px; }
-    #contacto { contain-intrinsic-size: auto 1180px; }
+    .enfoque { contain-intrinsic-size: auto 420px; }
+    #metodo { contain-intrinsic-size: auto 870px; }
+    #casos { contain-intrinsic-size: auto 4390px; }
+    #capacidades { contain-intrinsic-size: auto 2170px; }
+    #laboratorio { contain-intrinsic-size: auto 1290px; }
+    #trayectoria { contain-intrinsic-size: auto 1070px; }
+    #contacto { contain-intrinsic-size: auto 930px; }
   }
 }
+
 

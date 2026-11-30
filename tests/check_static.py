@@ -163,7 +163,7 @@ assert 'class="bento"' not in page
 order = [m.group(1) for m in re.finditer(r'<section[^>]*?\bid="([^"]+)"', page)]
 order = [i for i in order if i in ('inicio', 'perfil', 'casos', 'trayectoria', 'capacidades', 'laboratorio', 'metodo', 'contacto')]
 assert order == ['inicio', 'perfil', 'casos', 'trayectoria', 'capacidades', 'laboratorio', 'metodo', 'contacto'], order
-assert page.index('class="section spot-sec enfoque"') > page.index('id="laboratorio"') and page.index('class="section spot-sec enfoque"') < page.index('id="metodo"'), 'enfoque opens "Cómo trabajo"'
+assert page.index('id="metodo"') < page.index('class="section spot-sec enfoque"') < page.index('id="contacto"'), 'enfoque closes "Cómo trabajo" before contact'
 for legacy in ('proyectos', 'experiencia', 'educacion', 'idiomas', 'habilidades', 'sobre-mi', 'biz', 'omnia', 'omnia-case'):
     assert f'id="{legacy}"' in page, f'legacy anchor #{legacy} must keep working'
 assert 'href="#laboratorio"' in page

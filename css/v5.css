@@ -480,8 +480,8 @@ html[data-header-tone="dark"] .site-header .nav-motion:focus-visible { outline-c
    cómo trabajo (enfoque + método) · contacto. Night chapters open and close with rounded edges.
    ===================================================================================== */
 .v5-profile[data-tone="dark"] { border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px); }
-.enfoque[data-tone="dark"] { margin-top: clamp(40px, 6vw, 96px); border-radius: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 0 0; background: radial-gradient(70% 60% at 15% 0%, rgba(29, 79, 180, .28), transparent 60%), linear-gradient(180deg, var(--night) 0%, #040E22 100%); }
-.v5-method[data-tone="dark"] { border-radius: 0; padding-top: clamp(24px, 3vw, 48px); }
+.v5-method[data-tone="dark"] { margin-top: clamp(40px, 6vw, 96px); border-radius: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 0 0; padding-bottom: clamp(32px, 4vw, 64px); }
+.enfoque[data-tone="dark"] { background: linear-gradient(180deg, var(--night) 0%, #040E22 100%); }
 /* below the two-column layout the screenshots follow the case title, before modules and specs,
    so real evidence appears early on phones and tablets (DOM and reading order are unchanged for AT) */
 @media (max-width: 999px) {
