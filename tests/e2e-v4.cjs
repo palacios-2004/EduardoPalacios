@@ -63,7 +63,7 @@ async function run(browserName) {
         overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         counts: [...document.querySelectorAll('.tlink-count')].map(e => e.textContent) };
     });
-    check(`${tag} trayectoria: experience and education as ordered lists (3 + 3, per CV)`, sem.listItems && sem.items === '3+3', sem);
+    check(`${tag} trayectoria: experience and education as ordered lists (6 + 3, confirmed trajectory)`, sem.listItems && sem.items === '6+3', sem);
     check(`${tag} footer navigation + 24px targets + no overflow`, sem.footerNav && sem.small === 0 && sem.overflowX === 0, sem);
     check(`${tag} evidence counts match galleries`, JSON.stringify(sem.counts) === JSON.stringify(['12 capturas', '13 capturas']), sem.counts);
 

@@ -29,7 +29,7 @@ async function run(name) {
 
     // header tone follows the section under it
     const toneAt = async sel => { await goTo(p, sel, 0); await wait(300); return p.evaluate(() => document.documentElement.dataset.headerTone); };
-    const ht = { hero: await p.evaluate(() => document.documentElement.dataset.headerTone), casos: await toneAt('#casos'), lab: await toneAt('#capacidades .cap-grid'), tra: await toneAt('#trayectoria .journey'), contacto: await toneAt('#contacto .paths') };
+    const ht = { hero: await p.evaluate(() => document.documentElement.dataset.headerTone), casos: await toneAt('#casos'), lab: await toneAt('#capacidades .comp-matrix'), tra: await toneAt('#trayectoria .journey'), contacto: await toneAt('#contacto .paths') };
     check(`${T} header tone adapts (dark/light/dark/light/dark)`, ht.hero === 'dark' && ht.casos === 'light' && ht.lab === 'dark' && ht.tra === 'light' && ht.contacto === 'dark', ht);
 
     // ambient motion: running at the top, paused offscreen, idle without rAF loops
