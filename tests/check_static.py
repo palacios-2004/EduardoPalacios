@@ -159,6 +159,14 @@ n_suites = len([f for f in (ROOT / 'tests').iterdir() if f.suffix in ('.cjs', '.
 assert f'{n_suites} suites' in caps, f'quality block must state the real number of suites ({n_suites})'
 assert 'id="laboratorio"' in page and page.index('id="laboratorio"') < page.index('id="biz"'), 'simulator lives in its own lab section'
 assert 'class="bento"' not in page
+# ---- V5.2 stage 3: information architecture (the order the recruiter reads) ----
+order = [m.group(1) for m in re.finditer(r'<section[^>]*?\bid="([^"]+)"', page)]
+order = [i for i in order if i in ('inicio', 'perfil', 'casos', 'trayectoria', 'capacidades', 'laboratorio', 'metodo', 'contacto')]
+assert order == ['inicio', 'perfil', 'casos', 'trayectoria', 'capacidades', 'laboratorio', 'metodo', 'contacto'], order
+assert page.index('class="section spot-sec enfoque"') > page.index('id="laboratorio"') and page.index('class="section spot-sec enfoque"') < page.index('id="metodo"'), 'enfoque opens "Cómo trabajo"'
+for legacy in ('proyectos', 'experiencia', 'educacion', 'idiomas', 'habilidades', 'sobre-mi', 'biz', 'omnia', 'omnia-case'):
+    assert f'id="{legacy}"' in page, f'legacy anchor #{legacy} must keep working'
+assert 'href="#laboratorio"' in page
 # dates and roles in the timeline must match the published CV (verified when pdftotext is available)
 import shutil, subprocess
 if shutil.which('pdftotext'):

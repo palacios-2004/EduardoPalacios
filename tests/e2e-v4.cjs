@@ -40,7 +40,7 @@ async function run(browserName) {
     // Reading progress + active section
     await p.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
     const states = [];
-    for (const id of ['metodo', 'casos', 'capacidades', 'trayectoria']) {
+    for (const id of ['casos', 'trayectoria', 'capacidades', 'metodo']) {
       await p.evaluate(id => { const t = document.getElementById(id); scrollTo(0, t.getBoundingClientRect().top + scrollY + 40); }, id);
       await p.waitForTimeout(250);
       states.push(await p.evaluate(() => ({ cur: document.querySelector('#nav a[aria-current]')?.hash || null, p: +getComputedStyle(document.getElementById('readProgress')).getPropertyValue('--p') })));
@@ -48,7 +48,7 @@ async function run(browserName) {
     await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await p.waitForTimeout(300);
     const end = await p.evaluate(() => ({ cur: document.querySelector('#nav a[aria-current]')?.hash || null, p: +getComputedStyle(document.getElementById('readProgress')).getPropertyValue('--p') }));
     const order = states.map(s => s.cur);
-    check(`${tag} active nav follows scroll`, JSON.stringify(order) === JSON.stringify(['#metodo', '#casos', '#capacidades', '#trayectoria']) && end.cur === '#contacto', { order, end: end.cur });
+    check(`${tag} active nav follows scroll`, JSON.stringify(order) === JSON.stringify(['#casos', '#trayectoria', '#capacidades', '#metodo']) && end.cur === '#contacto', { order, end: end.cur });
     check(`${tag} progress grows monotonically to 1`, states.every((s, i) => i === 0 || s.p >= states[i - 1].p) && end.p > 0.99, states.map(s => s.p).concat(end.p));
     await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(250);
     const top = await p.evaluate(() => document.querySelectorAll('#nav a[aria-current]').length);

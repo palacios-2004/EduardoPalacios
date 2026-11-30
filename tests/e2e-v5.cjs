@@ -3,7 +3,8 @@
 const pw = require(process.argv[2]); const ONLY = process.argv[3] || 'chromium';
 const BASE = 'http://127.0.0.1:8765/EduardoPalacios/';
 // hero · perfil · enfoque · método (night) · casos (gallery) · competencias (lab) · experiencia (paper) · contacto · footer
-const EXPECTED_RHYTHM = 'dark,dark,dark,dark,light,dark,dark,light,dark,dark';
+// hero · perfil · casos · experiencia · competencias · laboratorio · enfoque · método · contacto · footer
+const EXPECTED_RHYTHM = 'dark,dark,light,light,dark,dark,dark,dark,dark,dark';
 let failures = 0;
 const check = (name, ok, detail) => { if (!ok) failures++; console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${detail !== undefined ? ' ' + JSON.stringify(detail) : ''}`); };
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -44,12 +45,11 @@ async function run(name) {
     await p.click('#motionBtn'); await wait(400); const g2 = await amb();
     check(`${T} global pause stops the ambience and resume restores it`, g.anims === 0 && g.pressed === 'true' && g2 === 'running', { g, g2 });
 
-    // method narrative: scroll-driven on desktop
-    const vm = () => p.evaluate(() => { const act = document.querySelector('.vm-panel.is-active'); return { step: +document.getElementById('vm').dataset.step, cur: document.querySelector('.vm-step[aria-current="step"]')?.dataset.step, hiddenOthers: [...document.querySelectorAll('.vm-panel:not(.is-active)')].every(x => x.inert && x.getAttribute('aria-hidden') === 'true'), visible: act && act.getBoundingClientRect().top < innerHeight && act.getBoundingClientRect().bottom > 0, scroll: document.getElementById('vm').classList.contains('is-scroll') }; });
-    const seen = [];
-    const span = await p.evaluate(() => { const v = document.getElementById('vm'); return { top: v.getBoundingClientRect().top + scrollY, h: v.offsetHeight - innerHeight }; });
-    for (let k = 0; k < 5; k++) { await p.evaluate(y => scrollTo(0, y), Math.round(span.top + span.h * (k + .5) / 5)); await wait(450); seen.push(await vm()); }
-    check(`${T} method: scrolling walks the five stages with the stage pinned in view`, seen.map(s => s.step).join() === '0,1,2,3,4' && seen.every(s => s.cur === String(s.step) && s.hiddenOthers && s.visible && s.scroll), seen);
+    // method: compact stepper (V5.2) — no scroll pinning, the whole stage fits about one screen
+    const vm = () => p.evaluate(() => { const act = document.querySelector('.vm-panel.is-active'); return { step: +document.getElementById('vm').dataset.step, cur: document.querySelector('.vm-step[aria-current="step"]')?.dataset.step, hiddenOthers: [...document.querySelectorAll('.vm-panel:not(.is-active)')].every(x => x.inert && x.getAttribute('aria-hidden') === 'true'), visible: act && act.getBoundingClientRect().top < innerHeight && act.getBoundingClientRect().bottom > 0, scroll: document.getElementById('vm').classList.contains('is-scroll'), h: Math.round(document.getElementById('vm').offsetHeight) }; });
+    await goTo(p, '#vm', 80); await wait(300); const seen = [];
+    for (let k = 0; k < 5; k++) { await p.click(`.vm-step[data-step="${k}"]`); await wait(450); seen.push(await vm()); }
+    check(`${T} method: compact stepper walks the five stages without scroll pinning`, seen.map(s => s.step).join() === '0,1,2,3,4' && seen.every(s => s.cur === String(s.step) && s.hiddenOthers && s.visible && !s.scroll && s.h < 900 * 1.1), seen);
     await p.click('.vm-step[data-step="1"]'); await wait(700); const c1 = await vm();
     await p.focus('.vm-step[data-step="1"]'); await p.keyboard.press('ArrowDown'); await wait(700); const c2 = await vm();
     check(`${T} method: steps work with click and arrow keys`, c1.step === 1 && c2.step === 2 && await p.evaluate(() => document.activeElement.dataset.step === '2'), { c1, c2 });
@@ -120,7 +120,7 @@ async function run(name) {
   { const c = await b.newContext({ viewport: { width: 1440, height: 900 } }); const p = await c.newPage();
     await p.goto(BASE, { waitUntil: 'load' }); await wait(500);
     const gaps = await p.evaluate(() => { const g = (a, z) => Math.round(document.querySelector(z).getBoundingClientRect().top - document.querySelector(a).getBoundingClientRect().bottom);
-      return { heroPerfil: g('#inicio', '#perfil'), perfilEnfoque: g('#perfil', '.enfoque'), enfoqueMetodo: g('.enfoque', '#metodo'), capLab: g('#capacidades', '#laboratorio'), contactoFooter: g('#contacto', '.site-footer') }; });
+      return { heroPerfil: g('#inicio', '#perfil'), capLab: g('#capacidades', '#laboratorio'), enfoqueMetodo: g('.enfoque', '#metodo'), metodoContacto: g('#metodo', '#contacto'), contactoFooter: g('#contacto', '.site-footer') }; });
     check(`${T} night zones are contiguous (no paper strip between them)`, Object.values(gaps).every(v => v === 0), gaps);
     await c.close(); }
 
@@ -153,7 +153,7 @@ async function run(name) {
   { const c = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const p = await c.newPage();
     await p.goto(BASE, { waitUntil: 'load' }); await wait(800);
     const r = await p.evaluate(() => ({ sky: [...document.querySelectorAll('.v5-sky *')].reduce((n, e) => n + e.getAnimations().length, 0), light: getComputedStyle(document.getElementById('heroLight')).display }));
-    await goTo(p, '#vm', 0); const span = await p.evaluate(() => { const v = document.getElementById('vm'); return v.getBoundingClientRect().top + scrollY + (v.offsetHeight - innerHeight) * .7; }); await p.evaluate(y => scrollTo(0, y), Math.round(span)); await wait(300);
+    await goTo(p, '#vm', 80); await p.click('.vm-step[data-step="3"]'); await wait(300);
     const step = await p.evaluate(() => ({ step: document.getElementById('vm').dataset.step, trans: getComputedStyle(document.querySelector('.vm-panel.is-active')).transitionDuration }));
     const mc = await p.evaluate(() => { const m = document.getElementById('motionBtn'); return { disabled: m.disabled, name: m.getAttribute('aria-label'), label: m.querySelector('.mc-label').textContent }; });
     check(`${T} reduced motion: no ambient animation, stages switch without transitions`, r.sky === 0 && r.light === 'none' && step.step === '3' && /^0s/.test(step.trans), { ...r, ...step });

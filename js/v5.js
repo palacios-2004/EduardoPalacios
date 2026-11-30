@@ -32,8 +32,7 @@
     const steps = [...vm.querySelectorAll('.vm-step')];
     const panels = [...vm.querySelectorAll('.vm-panel')];
     const meter = vm.querySelector('.vm-meter');
-    const wide = matchMedia('(min-width: 960px)');
-    let current = -1, near = false, queued = false;
+    let current = -1;
 
     function show(i) {
       i = Math.max(0, Math.min(panels.length - 1, i));
@@ -48,30 +47,8 @@
       if (meter) meter.style.setProperty('--vp', ((i + 1) / panels.length).toFixed(3));
       vm.dataset.step = String(i);
     }
-    const scrollMode = () => wide.matches;
-    function layout() { vm.classList.toggle('is-scroll', scrollMode()); sync(); }
-    function progress() {
-      const r = vm.getBoundingClientRect(), span = r.height - innerHeight;
-      return span > 0 ? Math.max(0, Math.min(.9999, -r.top / span)) : 0;
-    }
-    function sync() { queued = false; if (scrollMode()) show(Math.floor(progress() * panels.length)); }
-    addEventListener('scroll', () => { if (near && scrollMode() && !queued) { queued = true; requestAnimationFrame(sync); } }, { passive: true });
-    if ('IntersectionObserver' in window) new IntersectionObserver(e => { near = e[0].isIntersecting; if (near) sync(); }, { rootMargin: '100px 0px' }).observe(vm);
-    else near = true;
-    steps.forEach((b, i) => b.addEventListener('click', () => {
-      if (scrollMode()) {
-        // scroll to the middle of the step's band; the pinned stage follows
-        const top = vm.getBoundingClientRect().top + scrollY, span = vm.offsetHeight - innerHeight;
-        const prev = doc.style.scrollBehavior;
-        if (!motionOK()) doc.style.scrollBehavior = 'auto';
-        scrollTo(0, Math.round(top + span * ((i + .5) / panels.length)));
-        doc.style.scrollBehavior = prev;
-        show(i);
-      } else {
-        show(i);
-        b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-      }
-    }));
+    // V5.2: a compact stepper at every width (no scroll pinning): a click or tap shows the stage
+    steps.forEach((b, i) => b.addEventListener('click', () => { show(i); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }));
     // arrow keys move between steps (the list behaves like a stepper)
     vm.querySelector('.vm-steps').addEventListener('keydown', e => {
       const k = steps.indexOf(document.activeElement); if (k < 0) return;
@@ -80,9 +57,7 @@
       if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = Math.max(0, k - 1);
       if (n !== null) { e.preventDefault(); steps[n].focus(); steps[n].click(); }
     });
-    wide.addEventListener('change', layout);
     show(0);
-    layout();
   }
 
   /* ---------- Reveal safety net ----------

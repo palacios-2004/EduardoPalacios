@@ -1263,29 +1263,34 @@ em.acc, .acc { font-family: var(--f-accent); font-style: italic; font-weight: 40
 @supports (content-visibility: auto) {
   /* Intrinsic sizes approximate each section's rendered height per layout, so anchors and the
      scrollbar stay stable before a section is rendered for the first time ("auto" then remembers it). */
-  .enfoque, #metodo, #casos, #capacidades, #trayectoria, #contacto { content-visibility: auto; }
+  .enfoque, #metodo, #casos, #capacidades, #laboratorio, #trayectoria, #contacto { content-visibility: auto; }
   /* Fragment navigation needs exact positions: before any anchor jump the skipping is switched off. */
-  .cv-off .enfoque, .cv-off #metodo, .cv-off #casos, .cv-off #capacidades, .cv-off #trayectoria, .cv-off #contacto { content-visibility: visible; }
-  .enfoque { contain-intrinsic-size: auto 1210px; }
-  #metodo { contain-intrinsic-size: auto 2470px; }
-  #casos { contain-intrinsic-size: auto 4830px; }
-  #capacidades { contain-intrinsic-size: auto 3750px; }
-  #trayectoria { contain-intrinsic-size: auto 1350px; } /* V4: measured content heights (timeline cards) */
-  #contacto { contain-intrinsic-size: auto 1380px; }
+  .cv-off .enfoque, .cv-off #metodo, .cv-off #casos, .cv-off #capacidades, .cv-off #laboratorio, .cv-off #trayectoria, .cv-off #contacto { content-visibility: visible; }
+  /* V5.2: measured rendered heights per layout (390 / 768 / 1440 px) */
+  .enfoque { contain-intrinsic-size: auto 1220px; }
+  #metodo { contain-intrinsic-size: auto 1150px; }
+  #casos { contain-intrinsic-size: auto 7590px; }
+  #capacidades { contain-intrinsic-size: auto 4480px; }
+  #laboratorio { contain-intrinsic-size: auto 1710px; }
+  #trayectoria { contain-intrinsic-size: auto 2360px; }
+  #contacto { contain-intrinsic-size: auto 1310px; }
   @media (min-width: 560px) {
-    .enfoque { contain-intrinsic-size: auto 940px; }
-    #metodo { contain-intrinsic-size: auto 1900px; }
-    #casos { contain-intrinsic-size: auto 4300px; }
-    #capacidades { contain-intrinsic-size: auto 3200px; }
-    #trayectoria { contain-intrinsic-size: auto 1080px; }
-    #contacto { contain-intrinsic-size: auto 1110px; }
-  }
-  @media (min-width: 1000px) {
-    .enfoque { contain-intrinsic-size: auto 720px; }
-    #metodo { contain-intrinsic-size: auto 1780px; }
-    #casos { contain-intrinsic-size: auto 3340px; }
-    #capacidades { contain-intrinsic-size: auto 2250px; }
-    #trayectoria { contain-intrinsic-size: auto 600px; }
+    .enfoque { contain-intrinsic-size: auto 900px; }
+    #metodo { contain-intrinsic-size: auto 870px; }
+    #casos { contain-intrinsic-size: auto 5900px; }
+    #capacidades { contain-intrinsic-size: auto 3100px; }
+    #laboratorio { contain-intrinsic-size: auto 1630px; }
+    #trayectoria { contain-intrinsic-size: auto 1830px; }
     #contacto { contain-intrinsic-size: auto 1070px; }
   }
+  @media (min-width: 1000px) {
+    .enfoque { contain-intrinsic-size: auto 760px; }
+    #metodo { contain-intrinsic-size: auto 1050px; }
+    #casos { contain-intrinsic-size: auto 4720px; }
+    #capacidades { contain-intrinsic-size: auto 2410px; }
+    #laboratorio { contain-intrinsic-size: auto 1490px; }
+    #trayectoria { contain-intrinsic-size: auto 1370px; }
+    #contacto { contain-intrinsic-size: auto 1180px; }
+  }
 }
+

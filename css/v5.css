@@ -205,8 +205,6 @@ html[data-header-tone="dark"] .site-header .header-cta { background: #fff; color
   .vm-meter { display: block; position: absolute; left: -22px; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; background: var(--d-line); }
   .vm-meter i { display: block; width: 100%; height: 100%; transform-origin: 50% 0; transform: scaleY(var(--vp, .2)); background: linear-gradient(180deg, var(--sky), var(--azure)); border-radius: inherit; transition: transform .4s var(--ease-out); }
   /* scroll-driven: the container is tall, the stage is pinned */
-  .js .vm.is-scroll { height: calc(100vh + 5 * 52vh); }
-  .js .vm.is-scroll .vm-pin { position: sticky; top: max(96px, calc(50vh - 300px)); }
 }
 @media (max-width: 959px) {
   .vm-steps { grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; }
@@ -472,3 +470,25 @@ html[data-header-tone="dark"] .site-header .nav-motion:focus-visible { outline-c
 #laboratorio { padding-top: clamp(48px, 6vw, 88px); }
 #laboratorio .biz { margin-top: clamp(28px, 4vw, 48px); }
 #casos .other { align-content: start; }
+/* competencias + laboratorio read as one night panel: rounded top on the first, rounded bottom on the second */
+#capacidades[data-tone="dark"] { border-bottom-left-radius: 0; border-bottom-right-radius: 0; padding-bottom: clamp(40px, 5vw, 72px); }
+#laboratorio[data-tone="dark"] { margin-inline: clamp(8px, 1.4vw, 20px); border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px); padding-bottom: clamp(64px, 8vw, 112px); background: radial-gradient(60% 40% at 90% 30%, rgba(76, 134, 240, .14), transparent 70%), var(--night); box-shadow: 1px 0 0 rgba(158, 192, 245, .1), -1px 0 0 rgba(158, 192, 245, .1), 0 1px 0 rgba(158, 192, 245, .1); }
+#laboratorio .kicker { color: var(--sky); }
+
+/* =====================================================================================
+   V5.2 · Stage 3 — order: hero · perfil · casos · experiencia · competencias · laboratorio ·
+   cómo trabajo (enfoque + método) · contacto. Night chapters open and close with rounded edges.
+   ===================================================================================== */
+.v5-profile[data-tone="dark"] { border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px); }
+.enfoque[data-tone="dark"] { margin-top: clamp(40px, 6vw, 96px); border-radius: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 0 0; background: radial-gradient(70% 60% at 15% 0%, rgba(29, 79, 180, .28), transparent 60%), linear-gradient(180deg, var(--night) 0%, #040E22 100%); }
+.v5-method[data-tone="dark"] { border-radius: 0; padding-top: clamp(24px, 3vw, 48px); }
+/* below the two-column layout the screenshots follow the case title, before modules and specs,
+   so real evidence appears early on phones and tablets (DOM and reading order are unchanged for AT) */
+@media (max-width: 999px) {
+  #casos .case-grid { row-gap: 0; }
+  #casos .case-copy { display: contents; }
+  #casos .case-copy > * { grid-column: 1 / -1; min-width: 0; order: 3; }
+  #casos .case-copy > .case-index, #casos .case-copy > .case-type, #casos .case-copy > h3, #casos .case-copy > .problem { order: 1; }
+  #casos .case-visual { order: 2; margin: 26px 0 6px; }
+  #casos .case-copy > .modules { margin-top: 22px; }
+}
