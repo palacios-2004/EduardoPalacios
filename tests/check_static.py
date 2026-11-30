@@ -142,6 +142,23 @@ assert header.count('href="' + CV_PATH + '"') >= 2, 'CV must be reachable from t
 exp = page[page.index('journey-exp'):page.index('</ol>', page.index('journey-exp'))]
 exp_items = re.findall(r'<span class="mono">(.*?)</span><b>(.*?)</b>', exp)
 assert [b for _, b in exp_items] == ['Desarrollador de Software Full-Stack · Independiente', 'Project Management Intern · Order Management System (OMS)', 'Desarrollador de Aplicaciones Móviles'], exp_items
+# ---- V5.2 stage 2: evidence ----
+def article(cid):
+    i = page.index(f'aria-labelledby="{cid}"'); return page[i:page.index('</article>', i)]
+pos, aqer, omnia = article('c1'), article('c2'), article('c3')
+assert 'App móvil Android' in pos and 'Arquitectura web' in pos, 'POS case must explain the Android → web evolution'
+assert 'Playwright' in pos and 'Playwright' not in aqer and 'Playwright' not in omnia, 'Playwright only where the CV states E2E tests'
+for a in (pos, aqer, omnia): assert 'class="case-type"' in a and 'class="case-deep"' in a and 'Código privado' in a
+assert 'Producto propio' in omnia and 'Proyecto académico' in page
+caps = page[page.index('id="capacidades"'):page.index('</section>', page.index('id="capacidades"'))]
+areas = re.findall(r'<li class="reveal[^"]*"[^>]*><h3>(.*?)</h3>', caps)
+assert areas == ['Frontend', 'Backend', 'Bases de datos', 'Integraciones', 'Infraestructura y despliegue', 'Automatización', 'IA aplicada', 'Pruebas automatizadas', 'Análisis de procesos'], areas
+assert not re.search(r'\d+\s*%', re.sub(r'<[^>]+>', ' ', caps)), 'no percentage scores for skills'
+assert 'Calidad verificable' in caps and 'tree/main/tests' in caps
+n_suites = len([f for f in (ROOT / 'tests').iterdir() if f.suffix in ('.cjs', '.py') and f.stem not in ('serve', 'perf-compare', 'contrast_pixels')])
+assert f'{n_suites} suites' in caps, f'quality block must state the real number of suites ({n_suites})'
+assert 'id="laboratorio"' in page and page.index('id="laboratorio"') < page.index('id="biz"'), 'simulator lives in its own lab section'
+assert 'class="bento"' not in page
 # dates and roles in the timeline must match the published CV (verified when pdftotext is available)
 import shutil, subprocess
 if shutil.which('pdftotext'):
@@ -150,6 +167,15 @@ if shutil.which('pdftotext'):
     for needle in ['Desarrollador de Software Full-Stack | Independiente · Abr 2026 – Actualidad', 'Ago – Dic 2025', 'Desarrollador de Aplicaciones Móviles', 'May – Ago 2024',
                    'Septiembre 2024 – Abril 2026', 'Carrera finalizada', 'Septiembre 2022 – Agosto 2024', 'Inglés: Intermedio']:
         assert needle in flat, f'CV no longer contains: {needle}'
+    # every stack shown in a case must be the stack the CV lists for that project
+    for case_stack, cv_stack in [('Node.js · Express · PostgreSQL · Prisma · Firebase Auth · Playwright', 'Node.js · Express · PostgreSQL · Prisma ORM · Firebase Auth · Playwright'),
+                                 ('Next.js · TypeScript · PostgreSQL · Prisma · Render', 'Next.js · TypeScript · PostgreSQL · Prisma ORM · Render'),
+                                 ('Next.js · TypeScript · React · Tailwind CSS · PostgreSQL · Prisma · Railway', 'Next.js · TypeScript · React · Tailwind CSS · PostgreSQL · Prisma ORM · Railway'),
+                                 ('Next.js · TypeScript · Node.js · PostgreSQL · Firebase Auth · Playwright', 'Next.js · TypeScript · Node.js · PostgreSQL · Firebase Auth · Playwright'),
+                                 ('HTML · CSS · JavaScript · Firebase · MercadoPago Sandbox', 'HTML · CSS · JavaScript · Firebase · MercadoPago Sandbox')]:
+        assert case_stack in page, f'case stack missing: {case_stack}'
+        assert cv_stack in flat, f'CV no longer lists: {cv_stack}'
+    assert 'inicialmente como aplicación móvil y posteriormente modernizado hacia una arquitectura web' in flat
     print('CV cross-check: timeline dates and roles found in the published CV')
 else:
     print('CV cross-check skipped: pdftotext not available')

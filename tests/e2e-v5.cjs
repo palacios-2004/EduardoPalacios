@@ -3,7 +3,7 @@
 const pw = require(process.argv[2]); const ONLY = process.argv[3] || 'chromium';
 const BASE = 'http://127.0.0.1:8765/EduardoPalacios/';
 // hero · perfil · enfoque · método (night) · casos (gallery) · competencias (lab) · experiencia (paper) · contacto · footer
-const EXPECTED_RHYTHM = 'dark,dark,dark,dark,light,dark,light,dark,dark';
+const EXPECTED_RHYTHM = 'dark,dark,dark,dark,light,dark,dark,light,dark,dark';
 let failures = 0;
 const check = (name, ok, detail) => { if (!ok) failures++; console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${detail !== undefined ? ' ' + JSON.stringify(detail) : ''}`); };
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -120,7 +120,7 @@ async function run(name) {
   { const c = await b.newContext({ viewport: { width: 1440, height: 900 } }); const p = await c.newPage();
     await p.goto(BASE, { waitUntil: 'load' }); await wait(500);
     const gaps = await p.evaluate(() => { const g = (a, z) => Math.round(document.querySelector(z).getBoundingClientRect().top - document.querySelector(a).getBoundingClientRect().bottom);
-      return { heroPerfil: g('#inicio', '#perfil'), perfilEnfoque: g('#perfil', '.enfoque'), enfoqueMetodo: g('.enfoque', '#metodo'), contactoFooter: g('#contacto', '.site-footer') }; });
+      return { heroPerfil: g('#inicio', '#perfil'), perfilEnfoque: g('#perfil', '.enfoque'), enfoqueMetodo: g('.enfoque', '#metodo'), capLab: g('#capacidades', '#laboratorio'), contactoFooter: g('#contacto', '.site-footer') }; });
     check(`${T} night zones are contiguous (no paper strip between them)`, Object.values(gaps).every(v => v === 0), gaps);
     await c.close(); }
 

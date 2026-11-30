@@ -391,12 +391,13 @@
       <div class="case-grid">
         <div class="case-copy">
           <div class="case-index"><span class="n">01</span><span class="line"></span><span class="mono">Operación interna</span></div>
+          <p class="case-type"><span>Proyecto real</span><span>Código privado</span></p>
           <h3 id="c1">Palacios Barber System</h3>
           <p class="problem">Una barbería donde cada barbero administra su caja, ventas y cierre de turno. El sistema concentra la operación diaria con control administrativo y trazabilidad completa.</p>
           <div class="modules"><span>Día operativo</span><span>Cajones</span><span>Terminal de venta</span><span>Portal del barbero</span><span>Reportes</span><span>Bitácora</span><span>Incidencias</span></div>
           <dl class="spec">
-            <div><dt>Rol</dt><dd>Diseño y desarrollo full stack</dd></div>
-            <div><dt>Stack</dt><dd>Node.js · Express · PostgreSQL · Prisma · Android</dd></div>
+            <div><dt>Rol</dt><dd>Análisis, diseño y desarrollo full stack</dd></div>
+            <div><dt>Stack</dt><dd>Node.js · Express · PostgreSQL · Prisma · Firebase Auth · Playwright</dd></div>
             <div><dt>Código</dt><dd>Privado · proyecto comercial</dd></div>
 
           </dl>
@@ -421,6 +422,15 @@
           </div>
         </div>
       </div>
+    
+      <div class="case-evo" aria-label="Evolución del sistema">
+        <p class="mono">Evolución</p>
+        <ol>
+          <li><span class="mono">2024 · Estadías TSU</span><b>App móvil Android</b><span>Java y Android Studio, con Firebase Realtime Database y Authentication: ventas, servicios, productos, inventario y usuarios.</span></li>
+          <li><span class="mono">Modernización</span><b>Arquitectura web</b><span>APIs REST con Node.js y Express, datos en PostgreSQL con Prisma ORM y autenticación con Firebase Auth.</span></li>
+        </ol>
+      </div>
+      <dl class="case-deep"><div class="cd-item"><dt>Responsabilidad</dt><dd>Análisis de requerimientos y procesos operativos, diseño de la solución y desarrollo completo.</dd></div><div class="cd-item cd-wide"><dt>Decisiones técnicas</dt><dd>APIs REST con validaciones y permisos según rol; caja por barbero con revisión administrativa antes de cerrar el día; bitácora operativa, incidencias y trazabilidad de correcciones.</dd></div><div class="cd-item"><dt>Calidad y pruebas</dt><dd>Pruebas automatizadas E2E con Playwright para flujos administrativos y operativos.</dd></div><div class="cd-item"><dt>Estado</dt><dd>Proyecto comercial con código privado. Evidencia pública: 12 capturas autorizadas.</dd></div></dl>
     </article>
 
     <!-- Case 2 -->
@@ -428,12 +438,13 @@
       <div class="case-grid">
         <div class="case-copy">
           <div class="case-index"><span class="n">02</span><span class="line"></span><span class="mono">Préstamos personales</span></div>
+          <p class="case-type"><span>Proyecto real</span><span>Código privado</span></p>
           <h3 id="c2">AQER</h3>
           <p class="problem">Clientes, préstamos, pagos y cobranza adaptados a la operación real del negocio, con cálculo automático de interés y parcialidades, y un portal móvil para el cliente.</p>
           <div class="modules"><span>Expediente</span><span>Aprobación manual</span><span>Cobranza filtrable</span><span>Registro de pagos</span><span>Portal cliente</span></div>
           <dl class="spec">
             <div><dt>Rol</dt><dd>Diseño y desarrollo full stack</dd></div>
-            <div><dt>Stack</dt><dd>Next.js · TypeScript · PostgreSQL · Prisma</dd></div>
+            <div><dt>Stack</dt><dd>Next.js · TypeScript · PostgreSQL · Prisma · Render</dd></div>
             <div><dt>Código</dt><dd>Privado · proyecto comercial</dd></div>
 
           </dl>
@@ -462,6 +473,8 @@
           </div>
         </div>
       </div>
+    
+      <dl class="case-deep"><div class="cd-item"><dt>Responsabilidad</dt><dd>Diseño y desarrollo full stack del panel administrativo y del portal del cliente.</dd></div><div class="cd-item"><dt>Arquitectura</dt><dd>Aplicación Next.js con TypeScript; datos en PostgreSQL mediante Prisma ORM; despliegue en Render.</dd></div><div class="cd-item"><dt>Reglas de negocio</dt><dd>Cálculo automático de intereses, total a pagar y calendario de parcialidades; aprobación manual con expediente y límite.</dd></div><div class="cd-item cd-wide"><dt>Decisiones técnicas</dt><dd>Control de versiones de expedientes y revisión de evidencias documentales; portal cliente separado con saldos, notificaciones y solicitudes; cobranza filtrable por fecha y estado.</dd></div><div class="cd-item"><dt>Estado</dt><dd>Proyecto comercial con código privado. Evidencia pública: 13 capturas autorizadas.</dd></div></dl>
     </article>
 
     <!-- Case 3 -->
@@ -469,12 +482,13 @@
       <div class="case-grid">
         <div class="case-copy">
           <div class="case-index"><span class="n">03</span><span class="line"></span><span class="mono">Plataforma para PyMEs</span></div>
+          <p class="case-type"><span>Producto propio · Omnia Dev Systems</span><span>Código privado</span></p>
           <h3 id="c3">Omnia Business Sites</h3>
           <p class="problem">Crear, administrar y publicar sitios comerciales para pequeños negocios, con control de versiones antes de que el cliente final vea los cambios.</p>
           <div class="modules"><span>Panel de clientes</span><span>Editor por secciones</span><span>Versiones</span><span>Runtime público</span></div>
           <dl class="spec">
             <div><dt>Rol</dt><dd>Arquitectura y desarrollo</dd></div>
-            <div><dt>Stack</dt><dd>Next.js · TypeScript · PostgreSQL · Railway</dd></div>
+            <div><dt>Stack</dt><dd>Next.js · TypeScript · React · Tailwind CSS · PostgreSQL · Prisma · Railway</dd></div>
             <div><dt>Código</dt><dd>Privado · producto de Omnia</dd></div>
 
           </dl>
@@ -494,11 +508,13 @@
           </div>
         </div>
       </div>
+    
+      <dl class="case-deep"><div class="cd-item cd-wide"><dt>Arquitectura</dt><dd>Panel administrativo y runtime público separados; contenido por secciones reutilizables y versiones revisadas antes de publicarse.</dd></div><div class="cd-item"><dt>Reglas de negocio</dt><dd>Lógica comercial para sitios administrados y servicios por suscripción.</dd></div><div class="cd-item"><dt>Estado</dt><dd>Producto propio con código privado; las capturas están pendientes de aprobación.</dd></div></dl>
     </article>
 
     <div class="others">
-      <article class="other spot reveal" style="--rd:0"><span class="mono">Fidelización</span><h4>Club Palacios Barber</h4><p>Registro, perfil, QR personal, puntos, recompensas y promociones conectados a reglas reales del negocio.</p><span class="mono" style="color:var(--muted)">Next.js · Prisma · Firebase Auth</span><p><button class="tlink project-details-btn" type="button" data-modal-target="modal-club">Explorar el caso <i aria-hidden="true">→</i></button></p></article>
-      <article class="other spot reveal" style="--rd:1"><span class="mono">Comercio electrónico · simulación</span><h4>Tienda web</h4><p>Catálogo dinámico, carrito, autenticación y pago simulado con MercadoPago Sandbox.</p><span class="mono" style="color:var(--muted)">JavaScript · Firebase</span></article>
+      <article class="other spot reveal" style="--rd:0"><span class="mono">Fidelización · proyecto real · código privado</span><h4>Club Palacios Barber</h4><p>Registro, QR personal, puntos, recompensas y promociones integrados con el punto de venta; reglas de acumulación y canje, y prevención de operaciones duplicadas.</p><p class="other-qa"><b>Calidad:</b> pruebas E2E de autenticación, navegación, QR y flujos de fidelización. Capturas no publicadas.</p><span class="mono" style="color:var(--muted)">Next.js · TypeScript · Node.js · PostgreSQL · Firebase Auth · Playwright</span><p><button class="tlink project-details-btn" type="button" data-modal-target="modal-club">Explorar el caso <i aria-hidden="true">→</i></button></p></article>
+      <article class="other spot reveal" style="--rd:1"><span class="mono">Proyecto académico · pago simulado</span><h4>Tienda web</h4><p>Catálogo dinámico, carrito, autenticación y simulación de pagos con MercadoPago Sandbox, con registro de órdenes.</p><span class="mono" style="color:var(--muted)">HTML · CSS · JavaScript · Firebase · MercadoPago Sandbox</span></article>
     </div>
   </div>
 </section>
@@ -508,10 +524,38 @@
 <section class="section band band-cap" id="capacidades" aria-labelledby="cap-title" data-scene="capacidades" data-tone="dark">
   <span id="habilidades" tabindex="-1"></span>
   <div class="wrap">
-    <p class="kicker mono reveal">Capacidades</p>
-    <h2 class="h2 reveal" id="cap-title" style="--rd:1">Del proceso del negocio <em class="acc">al sistema en uso.</em></h2>
-    <p class="sub reveal cap-lead" style="--rd:2">Cada negocio opera distinto: primero entiendo sus procesos y después construyo el software que necesita. Experiencia en proyectos públicos y privados; los confidenciales no se detallan.</p>
-    <ul class="cap-grid" aria-label="Capacidades profesionales">
+    <p class="kicker mono reveal">Competencias técnicas</p>
+    <h2 class="h2 reveal" id="cap-title" style="--rd:1">Competencias técnicas <em class="acc">y calidad.</em></h2>
+    <p class="sub reveal cap-lead" style="--rd:2">Tecnologías que uso en proyectos reales, agrupadas por área y conectadas con el caso donde se aplican. Sin porcentajes: la evidencia está en los casos y en las pruebas.</p>
+    <ul class="comp-matrix" aria-label="Competencias técnicas por área">
+      <li class="reveal"><h3>Frontend</h3><p>HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS y diseño responsivo.</p><span class="comp-ev mono">Aplicado en: AQER · Omnia Business Sites</span></li>
+      <li class="reveal" style="--rd:1"><h3>Backend</h3><p>Node.js, Express y APIs REST; autenticación, autorización por roles, validación de datos y arquitectura modular.</p><span class="comp-ev mono">Aplicado en: Palacios Barber System</span></li>
+      <li class="reveal" style="--rd:2"><h3>Bases de datos</h3><p>PostgreSQL, SQL, Prisma ORM, Firebase Realtime Database y modelado relacional.</p><span class="comp-ev mono">Aplicado en: POS · AQER · Omnia Business Sites</span></li>
+      <li class="reveal"><h3>Integraciones</h3><p>APIs REST entre servicios, Firebase Authentication y pagos simulados con MercadoPago Sandbox.</p><span class="comp-ev mono">Aplicado en: POS · Club Palacios Barber · Tienda web</span></li>
+      <li class="reveal" style="--rd:1"><h3>Infraestructura y despliegue</h3><p>Railway, Render, Cloudflare R2, Git y GitHub, Postman y terminal.</p><span class="comp-ev mono">Aplicado en: AQER (Render) · Omnia Business Sites (Railway)</span></li>
+      <li class="reveal" style="--rd:2"><h3>Automatización</h3><p>Cálculos, validaciones y aprobaciones dentro del sistema; scripts CMD y PowerShell para tareas repetitivas.</p><span class="comp-ev mono">Aplicado en: AQER · POS</span></li>
+      <li class="reveal"><h3>IA aplicada</h3><p>Asistentes de programación y herramientas de IA locales y en la nube para análisis técnico, desarrollo asistido, documentación y depuración, con validación técnica en cada entrega.</p><span class="comp-ev mono">Aplicado en: flujo de trabajo diario</span></li>
+      <li class="reveal comp-key" style="--rd:1"><h3>Pruebas automatizadas</h3><p>Playwright para pruebas funcionales y E2E de flujos completos: autenticación, navegación, operación y administración.</p><span class="comp-ev mono">Aplicado en: POS · Club Palacios Barber · este portafolio</span></li>
+      <li class="reveal" style="--rd:2"><h3>Análisis de procesos</h3><p>Levantamiento de requerimientos, reglas de negocio, documentación funcional, análisis de procesos y seguimiento de proyectos.</p><span class="comp-ev mono">Aplicado en: prácticas profesionales · todos los casos</span></li>
+    </ul>
+
+    <div class="qa-proof reveal" id="calidad">
+      <div class="qa-head">
+        <p class="mono">Calidad verificable</p>
+        <h3>Este portafolio se prueba como un producto.</h3>
+        <p>Antes de cada cambio se ejecutan 11 suites automatizadas, escritas con Playwright y Python, que puedes revisar en el repositorio público. Su alcance es este sitio; los proyectos comerciales tienen código privado y sus pruebas no se publican.</p>
+        <a class="btn btn-ghost btn-sm qa-link" href="https://github.com/palacios-2004/EduardoPalacios/tree/main/tests" target="_blank" rel="noopener noreferrer" aria-label="Ver las pruebas del portafolio en GitHub (abre en una pestaña nueva)">Ver las pruebas en GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <ul class="qa-list">
+        <li><b>Flujos E2E</b><span>Navegación, enlaces profundos, galerías, lightbox y simulador en escritorio y móvil.</span></li>
+        <li><b>Accesibilidad</b><span>Recorrido completo con teclado, foco visible, landmarks y movimiento reducido.</span></li>
+        <li><b>Contraste por píxel</b><span>Cada texto visible se compara con los píxeles reales de su fondo según WCAG.</span></li>
+        <li><b>Rendimiento y SEO</b><span>LCP, CLS, peso de imágenes, datos estructurados y metadatos.</span></li>
+      </ul>
+    </div>
+
+    <h3 class="tra-group mono cap-sub">Tipos de sistemas que he construido o analizado</h3>
+    <ul class="cap-grid" aria-label="Tipos de sistemas">
       <li class="reveal"><b>CRM y gestión comercial</b><span>Prospectos, etapas, seguimiento y actividades.</span></li>
       <li class="reveal" style="--rd:1"><b>ERP y sistemas administrativos</b><span>Inventario, caja, usuarios, permisos y control interno.</span></li>
       <li class="reveal" style="--rd:2"><b>Logística y gestión operativa</b><span>Pedidos, estados, entregas y trazabilidad de la operación.</span></li>
@@ -523,6 +567,14 @@
       <li class="reveal" style="--rd:2"><b>Desarrollo Full-Stack</b><span>Next.js, React, TypeScript, Node.js, PostgreSQL y Prisma.</span></li>
       <li class="reveal"><b>IA aplicada</b><span>Asistentes y automatizaciones con IA, con validación técnica en cada entrega.</span></li>
     </ul>
+  </div>
+</section>
+
+<!-- ================= LAB ================= -->
+<section class="section band band-lab" id="laboratorio" aria-labelledby="lab-title" data-scene="capacidades" data-tone="dark">
+  <div class="wrap">
+    <p class="kicker mono reveal">Laboratorio interactivo</p>
+    <h2 class="h2 reveal" id="lab-title" style="--rd:1">Un sistema de operación, <em class="acc">en vivo.</em></h2>
     <!-- ===== Interactive business system showcase ===== -->
     <div class="biz reveal" id="biz">
       <div class="biz-glow" aria-hidden="true"></div>
@@ -631,14 +683,6 @@
         </div>
       </div>
       <p class="biz-disclaimer mono">Simulación interactiva con datos ficticios · no representa un producto desplegado ni información de clientes reales</p>
-    </div>
-
-    <div class="bento">
-      <div class="cap spot reveal" style="--rd:1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13 5l-2 14"/></svg></span><h3>APIs y backend</h3><p>APIs REST con Node.js y Express, validación, manejo de errores y autenticación con Firebase.</p><div class="tags"><span>Express</span><span>REST</span></div></div>
-      <div class="cap spot reveal" style="--rd:2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><h3>Datos y nube</h3><p>Modelado en PostgreSQL con Prisma y despliegue en Railway y Render.</p><div class="tags"><span>PostgreSQL</span><span>Prisma</span></div></div>
-      <div class="cap spot reveal" style="--rd:1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9L18 15z"/></svg></span><h3>IA aplicada</h3><p>Automatización de pruebas, documentación y resúmenes, siempre con validación humana.</p><div class="tags"><span>Automatización</span></div></div>
-      <div class="cap spot reveal" style="--rd:2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><h3>Móvil</h3><p>Android con Java para módulos de ventas, caja y reportes conectados a APIs.</p><div class="tags"><span>Android</span><span>Java</span></div></div>
-      <div class="cap spot reveal" style="--rd:3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 4h6M5 8h14M7 12h10M9 16h6M11 20h2"/></svg></span><h3>Análisis y gestión</h3><p>Requerimientos, casos de uso, reglas de negocio, minutas y seguimiento de riesgos.</p><div class="tags"><span>Discovery</span></div></div>
     </div>
   </div>
 </section>
