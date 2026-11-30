@@ -40,7 +40,7 @@ async function run(browserName) {
     // Reading progress + active section
     await p.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
     const states = [];
-    for (const id of ['metodo', 'casos', 'capacidades', 'trayectoria']) {
+    for (const id of ['casos', 'trayectoria', 'capacidades', 'metodo']) {
       await p.evaluate(id => { const t = document.getElementById(id); scrollTo(0, t.getBoundingClientRect().top + scrollY + 40); }, id);
       await p.waitForTimeout(250);
       states.push(await p.evaluate(() => ({ cur: document.querySelector('#nav a[aria-current]')?.hash || null, p: +getComputedStyle(document.getElementById('readProgress')).getPropertyValue('--p') })));
@@ -48,7 +48,7 @@ async function run(browserName) {
     await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await p.waitForTimeout(300);
     const end = await p.evaluate(() => ({ cur: document.querySelector('#nav a[aria-current]')?.hash || null, p: +getComputedStyle(document.getElementById('readProgress')).getPropertyValue('--p') }));
     const order = states.map(s => s.cur);
-    check(`${tag} active nav follows scroll`, JSON.stringify(order) === JSON.stringify(['#metodo', '#casos', '#capacidades', '#trayectoria']) && end.cur === '#contacto', { order, end: end.cur });
+    check(`${tag} active nav follows scroll`, JSON.stringify(order) === JSON.stringify(['#casos', '#trayectoria', '#capacidades', '#metodo']) && end.cur === '#contacto', { order, end: end.cur });
     check(`${tag} progress grows monotonically to 1`, states.every((s, i) => i === 0 || s.p >= states[i - 1].p) && end.p > 0.99, states.map(s => s.p).concat(end.p));
     await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(250);
     const top = await p.evaluate(() => document.querySelectorAll('#nav a[aria-current]').length);
@@ -56,14 +56,14 @@ async function run(browserName) {
 
     // Semantics + layout
     const sem = await p.evaluate(() => {
-      const j = document.querySelector('#trayectoria .journey');
+      const lists = [...document.querySelectorAll('#trayectoria .journey')];
       const foot = document.querySelector('.site-footer nav[aria-label]');
       const small = [...document.querySelectorAll('.site-footer a, .tra-cv, .tlink')].filter(e => e.offsetParent).map(e => e.getBoundingClientRect()).filter(r => r.width < 24 || r.height < 24).length;
-      return { listItems: j.tagName === 'OL' && [...j.children].every(c => c.tagName === 'LI'), items: j.children.length, footerNav: !!foot, small,
+      return { listItems: lists.length === 2 && lists.every(j => j.tagName === 'OL' && [...j.children].every(c => c.tagName === 'LI')), items: lists.map(j => j.children.length).join('+'), footerNav: !!foot, small,
         overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         counts: [...document.querySelectorAll('.tlink-count')].map(e => e.textContent) };
     });
-    check(`${tag} trayectoria is an ordered list`, sem.listItems && sem.items === 4, sem);
+    check(`${tag} trayectoria: experience and education as ordered lists (6 + 3, confirmed trajectory)`, sem.listItems && sem.items === '6+3', sem);
     check(`${tag} footer navigation + 24px targets + no overflow`, sem.footerNav && sem.small === 0 && sem.overflowX === 0, sem);
     check(`${tag} evidence counts match galleries`, JSON.stringify(sem.counts) === JSON.stringify(['12 capturas', '13 capturas']), sem.counts);
 

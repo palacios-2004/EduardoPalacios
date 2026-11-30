@@ -14,10 +14,12 @@
 
     // Active section: the last one whose top has passed 35% of the viewport.
     const line = innerHeight * 0.35;
-    let current = null;
-    for (const t of targets) if (t.getBoundingClientRect().top <= line) current = t;
-    // At the very bottom, the last section is the one being read.
-    if (max > 0 && scrollY >= max - 2) current = targets[targets.length - 1];
+    // The section being read is the one whose top passed the line most recently, i.e. the passed section
+    // with the greatest top. This does not depend on the order of the menu links (V5.2 reorders them).
+    let current = null, best = -Infinity;
+    for (const t of targets) { const top = t.getBoundingClientRect().top; if (top <= line && top > best) { best = top; current = t; } }
+    // At the very bottom, the last section in the document is the one being read.
+    if (max > 0 && scrollY >= max - 2) current = targets.reduce((a, t) => (t.getBoundingClientRect().top > a.getBoundingClientRect().top ? t : a), targets[0]);
     for (const a of links) {
       const on = current && a.hash === '#' + current.id;
       if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');

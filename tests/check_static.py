@@ -124,4 +124,107 @@ for sheet in stylesheets:
         # CSS urls resolve against the stylesheet's own folder.
         assert (css_path.parent / url.split('?')[0].split('#')[0]).resolve().is_file(), f'{sheet}: url missing: {url}'
 assert not (ROOT / 'script.js').exists(), 'obsolete script.js should not be shipped'
+
+# ---- V5.2 professional positioning and editorial decisions ----
+page = (ROOT / 'index.html').read_text(encoding='utf-8')
+CV_PATH = 'assets/docs/CV_Eduardo_Palacios_FullStack_Developer.pdf'
+assert 'epalaciosmx' not in page, 'personal Instagram must not appear in the professional portfolio'
+assert not re.search(r'\+?52[\s-]?81\d{2}[\s-]?\d{3}[\s-]?\d{3,4}|8131342191', page), 'phone number must not be published'
+assert 'contratación' not in page and 'Tecnología que trabaja para tu negocio' not in page, 'no commercial hiring copy for Omnia'
+title = re.search(r'<title>(.*?)</title>', page).group(1)
+assert 'Eduardo Palacios' in title and 'Full-Stack' in title, title
+h1 = re.sub(r'<[^>]+>', ' ', re.search(r'<h1[^>]*>(.*?)</h1>', page, re.S).group(1))
+assert 'Eduardo Palacios' in h1 and 'Full-Stack' in h1, h1
+hero = page[page.index('id="inicio"'):page.index('</section>', page.index('id="inicio"'))]
+assert re.search(r'class="hero-actions".*?href="' + re.escape(CV_PATH) + '"', hero, re.S), 'CV must be a hero action'
+header = page[page.index('<header'):page.index('</header>')]
+assert header.count('href="' + CV_PATH + '"') >= 2, 'CV must be reachable from the header CTA and the navigation menu'
+exp = page[page.index('journey-exp'):page.index('</ol>', page.index('journey-exp'))]
+exp_items = re.findall(r'<span class="mono">(.*?)</span><b>(.*?)</b>', exp)
+# V5.2.1: trajectory confirmed by the owner (Nov 2026). It supersedes the CV PDF, which is not edited without
+# authorization; the differences are reported below as CV discrepancies, never silently reconciled.
+CONFIRMED_TIMELINE = [
+    ('Nov 2026 – Actualidad', 'Desarrollador de Software Full-Stack'),
+    ('Actividad vigente', 'Fundador y desarrollador de software'),
+    ('Abr – Nov 2026', 'Desarrollador de Software Full-Stack · Independiente'),
+    ('Ene – Abr 2026', 'Evolución del POS · Palacios Barber Shop'),
+    ('Ago – Dic 2025', 'Project Management Intern · Order Management System (OMS)'),
+    ('May – Ago 2024', 'Desarrollador de Aplicaciones Móviles'),
+]
+assert exp_items == CONFIRMED_TIMELINE, exp_items
+exp_text = re.sub(r'<[^>]+>', ' ', exp)
+assert 'Agencia de marketing digital' in exp_text and 'Omnia Dev Systems' in exp_text
+# confidentiality: the agency stays unnamed; Omnia gets no invented founding date
+assert not re.search(r'(fundad[ao]|desde)\s+(en\s+)?(\w+\s+(de\s+)?)?20\d\d', re.sub(r'<[^>]+>', ' ', page), re.I), 'no founding date for Omnia'
+assert 'foundingDate' not in page and 'worksFor' not in page
+for needle in ('cajero', 'portal por barbero', 'terminal central', 'Arquitectura modular'):
+    assert needle in exp_text or needle.lower() in exp_text.lower(), needle
+# business scope visible early: in the profile section, before the first case
+perfil = page[page.index('id="perfil"'):page.index('</section>', page.index('id="perfil"'))]
+scope = re.findall(r'<li><b>(.*?)</b><span>(.*?)</span></li>', perfil)
+assert [b for b, _ in scope] == ['ERP', 'CRM', 'SaaS', 'POS', 'Automatización', 'Agentes IA', 'Comercio electrónico', 'Finanzas', 'Logística', 'Plataformas web e integraciones'], scope
+assert all(src for _, src in scope), 'each scope area states where it comes from'
+for area in ('Sistemas empresariales', 'Automatización e IA', 'Arquitectura y Full-Stack', 'Productos y emprendimiento'):
+    assert f'<h3>{area}</h3>' in perfil, area
+hero_text = re.sub(r'<[^>]+>', ' ', page[page.index('id="inicio"'):page.index('id="perfil"')])
+for kw in ('ERP', 'CRM', 'SaaS', 'agentes de IA'):
+    assert kw in hero_text, f'hero must name {kw}'
+# ---- V5.2 stage 2: evidence ----
+def article(cid):
+    i = page.index(f'aria-labelledby="{cid}"'); return page[i:page.index('</article>', i)]
+pos, aqer, omnia = article('c1'), article('c2'), article('c3')
+evo = re.findall(r'<li><span class="mono">(.*?)</span><b>(.*?)</b>', pos[pos.index('case-evo'):])
+assert [m for m, _ in evo] == ['2024 · Estadías TSU', 'Ene – Abr 2026 · Estadías de Ingeniería', 'Abr – Jul 2026 (aprox.) · Modernización'], evo
+assert 'centralizada' in evo[0][1] and 'descentralizada' in evo[1][1] and 'web' in evo[2][1].lower(), 'POS generations must not be mixed'
+assert 'Playwright' in pos and 'Playwright' not in aqer and 'Playwright' not in omnia, 'Playwright only where the CV states E2E tests'
+for a in (pos, aqer, omnia): assert 'class="case-type"' in a and 'class="case-deep"' in a and 'Código privado' in a
+assert 'Producto propio' in omnia and 'Proyecto académico' in page
+caps = page[page.index('id="capacidades"'):page.index('</section>', page.index('id="capacidades"'))]
+areas = re.findall(r'<li class="reveal[^"]*"[^>]*><h3>(.*?)</h3>', caps)
+assert areas == ['Frontend', 'Backend', 'Bases de datos', 'Integraciones', 'Infraestructura y despliegue', 'Automatización', 'IA aplicada y agentes', 'Pruebas automatizadas', 'Análisis de procesos'], areas
+assert not re.search(r'\d+\s*%', re.sub(r'<[^>]+>', ' ', caps)), 'no percentage scores for skills'
+assert 'Calidad verificable' in caps and 'tree/main/tests' in caps
+n_suites = len([f for f in (ROOT / 'tests').iterdir() if f.suffix in ('.cjs', '.py') and f.stem not in ('serve', 'perf-compare', 'contrast_pixels')])
+assert f'{n_suites} suites' in caps, f'quality block must state the real number of suites ({n_suites})'
+assert 'id="laboratorio"' in page and page.index('id="laboratorio"') < page.index('id="biz"'), 'simulator lives in its own lab section'
+assert 'class="bento"' not in page
+# ---- V5.2 stage 3: information architecture (the order the recruiter reads) ----
+order = [m.group(1) for m in re.finditer(r'<section[^>]*?\bid="([^"]+)"', page)]
+order = [i for i in order if i in ('inicio', 'perfil', 'casos', 'trayectoria', 'capacidades', 'laboratorio', 'metodo', 'contacto')]
+assert order == ['inicio', 'perfil', 'casos', 'trayectoria', 'capacidades', 'laboratorio', 'metodo', 'contacto'], order
+assert page.index('id="metodo"') < page.index('class="section spot-sec enfoque"') < page.index('id="contacto"'), 'enfoque closes "Cómo trabajo" before contact'
+for legacy in ('proyectos', 'experiencia', 'educacion', 'idiomas', 'habilidades', 'sobre-mi', 'biz', 'omnia', 'omnia-case'):
+    assert f'id="{legacy}"' in page, f'legacy anchor #{legacy} must keep working'
+assert 'href="#laboratorio"' in page
+# dates and roles in the timeline must match the published CV (verified when pdftotext is available)
+import shutil, subprocess
+if shutil.which('pdftotext'):
+    cv = subprocess.run(['pdftotext', str(ROOT / CV_PATH), '-'], capture_output=True, text=True).stdout
+    flat = re.sub(r'\s+', ' ', cv)
+    # entries the confirmed trajectory and the CV still share
+    for needle in ['Ago – Dic 2025', 'Desarrollador de Aplicaciones Móviles', 'May – Ago 2024',
+                   'Septiembre 2024 – Abril 2026', 'Carrera finalizada', 'Septiembre 2022 – Agosto 2024', 'Inglés: Intermedio']:
+        assert needle in flat, f'CV no longer contains: {needle}'
+    # known discrepancies between the CV PDF and the confirmed trajectory (the PDF is not edited without authorization)
+    gaps = []
+    if 'Abr 2026 – Actualidad' in flat: gaps.append('CV: Independiente "Abr 2026 – Actualidad"; confirmado: Abr – Nov 2026')
+    if 'Nov 2026' not in flat: gaps.append('CV sin el empleo actual (agencia de marketing digital, Nov 2026 – Actualidad)')
+    if 'Omnia' not in flat: gaps.append('CV sin Omnia Dev Systems (fundador, actividad vigente)')
+    if 'Ene' not in flat or 'Estadías de Ingeniería' not in flat and 'Ingeniería [' not in flat: gaps.append('CV sin las estadías de Ingeniería (Ene – Abr 2026)')
+    if 'descentraliz' not in flat: gaps.append('CV: POS en dos etapas (móvil → web); confirmado: tres generaciones')
+    if 'agente' not in flat.lower(): gaps.append('CV: IA solo como asistentes; sin agentes de IA ni automatizaciones empresariales')
+    if 'ERP' not in flat: gaps.append('CV sin ERP, CRM ni SaaS multiempresa')
+    print('CV discrepancies vs confirmed trajectory (%d):' % len(gaps)); [print('  - ' + g) for g in gaps]
+    # every stack shown in a case must be the stack the CV lists for that project
+    for case_stack, cv_stack in [('Node.js · Express · PostgreSQL · Prisma · Firebase Auth · Playwright', 'Node.js · Express · PostgreSQL · Prisma ORM · Firebase Auth · Playwright'),
+                                 ('Next.js · TypeScript · PostgreSQL · Prisma · Render', 'Next.js · TypeScript · PostgreSQL · Prisma ORM · Render'),
+                                 ('Next.js · TypeScript · React · Tailwind CSS · PostgreSQL · Prisma · Railway', 'Next.js · TypeScript · React · Tailwind CSS · PostgreSQL · Prisma ORM · Railway'),
+                                 ('Next.js · TypeScript · Node.js · PostgreSQL · Firebase Auth · Playwright', 'Next.js · TypeScript · Node.js · PostgreSQL · Firebase Auth · Playwright'),
+                                 ('HTML · CSS · JavaScript · Firebase · MercadoPago Sandbox', 'HTML · CSS · JavaScript · Firebase · MercadoPago Sandbox')]:
+        assert case_stack in page, f'case stack missing: {case_stack}'
+        assert cv_stack in flat, f'CV no longer lists: {cv_stack}'
+    assert 'inicialmente como aplicación móvil y posteriormente modernizado hacia una arquitectura web' in flat
+    print('CV cross-check: shared entries, case stacks and POS origin found in the published CV')
+else:
+    print('CV cross-check skipped: pdftotext not available')
 print('Static paths (incl. srcset), fragments, unique IDs, heading, 25 gallery slides, social metadata, JSON-LD graph, WebP evidence and fonts: OK')
